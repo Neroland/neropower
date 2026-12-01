@@ -42,8 +42,8 @@
 
 - **The build IS the repo root.** `common/` (shared source spliced into every node), `neoforge/`
   (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle.kts`,
-  `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; there is
-  no root `build.gradle.kts`), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
+  `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; the
+  root `build.gradle.kts` is a comment-only file kept for Dependabot), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   for every `<loader>` in `fabric neoforge forge` and every `<mc>` in
