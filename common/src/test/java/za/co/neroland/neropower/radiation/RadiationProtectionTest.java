@@ -105,7 +105,7 @@ class RadiationProtectionTest {
 
     private static String read(String rel) throws IOException {
         Path dir = Path.of("").toAbsolutePath();
-        while (dir != null && !Files.exists(dir.resolve("stonecutter.gradle"))) {
+        while (dir != null && !Files.exists(dir.resolve("stonecutter.gradle.kts"))) {
             dir = dir.getParent();
         }
         assertTrue(dir != null, "repository root not found");

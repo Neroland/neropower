@@ -96,7 +96,7 @@ class LogPrivacySweepTest {
     private static Path repoRoot() {
         Path dir = Path.of("").toAbsolutePath();
         while (dir != null) {
-            if (Files.exists(dir.resolve("stonecutter.gradle")) && Files.isDirectory(dir.resolve("common"))) {
+            if (Files.exists(dir.resolve("stonecutter.gradle.kts")) && Files.isDirectory(dir.resolve("common"))) {
                 return dir;
             }
             dir = dir.getParent();
