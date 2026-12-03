@@ -5,10 +5,13 @@ All notable changes to **NeroPower** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.7.3] - 2026-12-03
 
 ### Changed
 
+- Build: the Gradle scripts use neroland-gradle 0.2.0. Maven Central dependencies are fetched through Google's
+  mirror first, so release builds stall less often when Maven Central is slow (`-Pneroland.centralMirror=false`
+  turns the mirror off).
 - The GitHub wiki copy of each page now opens with a link to the same page on nerolandmc.net (wiki publish workflow only; the mod is unchanged).
 
 ## [0.7.2] - 2026-12-02
