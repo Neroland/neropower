@@ -44,7 +44,7 @@ above any NeroPower machine screen) walks through the same ground step by step.
 - [Configuration](Configuration.md) — every `neropower.properties` key
 - [Link Module](Link-Module.md) — what the NeroLink companion app can see and do (link schema 2)
 - [Privacy](Privacy.md) — what the mod stores about players and how to erase it
-- [Create Compatibility](Create-Compatibility.md) — which NeroPower blocks Create contraptions leave in place (0.9.0)
+- [Create Compatibility](Create-Compatibility.md) — which NeroPower blocks Create contraptions leave in place
 - [Quest Chapter](Quest-Chapter.md) — the *Reactor Log* quests shown when NeroQuests is installed
 
 ### Other integrations
