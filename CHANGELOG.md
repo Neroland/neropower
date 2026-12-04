@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.8.0] - 2026-12-04
 
-"Power House." Written, not yet built or run in a game client.
+"Power House."
 
 ### Added
 
