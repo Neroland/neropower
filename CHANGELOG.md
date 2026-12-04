@@ -5,6 +5,24 @@ All notable changes to **NeroPower** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-04
+
+### Added
+
+- Optional Create compatibility (data only, loaded only when Create is installed; Create ships for Forge 1.20.1,
+  Fabric 1.20.1 and NeoForge 1.21.1): the Fission Reactor, Steam Turbine and Storage Ring with every block of
+  their structures, and the beam blocks that hold or receive links (Beam Transmitter, Beam Relay, Beam Splitter,
+  Phased Array Emitter, Beam Receiver, Orbital Receiver), are tagged `create:non_movable`, so a contraption never
+  carries a part out of a formed structure or away from its beam link. NeroPower has no ores, ingots or plates of
+  its own, so it adds no Create recipes. Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Requires Neroland Core 1.26.4 (was 1.25.0) and NeroTech 0.12.3 (was 0.11.0).
+- Build: newer loader patches on the same Minecraft lines: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and
+  26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1, 0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2,
+  0.161.1+26.2 and 0.169.0+26.3.
+
 ## [0.7.3] - 2026-12-03
 
 ## [0.8.0] - 2026-12-04
