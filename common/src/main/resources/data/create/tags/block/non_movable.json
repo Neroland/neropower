@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "neropower:fission_core",
+    "neropower:fission_casing",
+    "neropower:control_rod_assembly",
+    "neropower:europium_control_rod_assembly",
+    "neropower:graphite_moderator",
+    "neropower:moderator_tank",
+    "neropower:breeder_blanket",
+    "neropower:reactor_steam_port",
+    "neropower:reactor_control_computer",
+    "neropower:turbine_helm",
+    "neropower:turbine_shroud",
+    "neropower:turbine_spindle",
+    "neropower:turbine_stator",
+    "neropower:turbine_steam_port",
+    "neropower:smes_controller",
+    "neropower:smes_coil",
+    "neropower:beam_transmitter",
+    "neropower:beam_relay",
+    "neropower:beam_splitter",
+    "neropower:phased_array_emitter",
+    "neropower:beam_receiver",
+    "neropower:orbital_receiver"
+  ]
+}
