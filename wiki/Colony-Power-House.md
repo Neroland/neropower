@@ -5,8 +5,8 @@ With **NeroColonies** installed, a colony can build NeroPower's **Power House**:
 draws power from for its other buildings. NeroPower ships it as data only: without NeroColonies nothing
 changes, and nothing in NeroPower needs it or is locked behind it.
 
-The Power House needs NeroColonies 0.22.0 or later, which adds colony power sharing. An older NeroColonies
-still builds it and keeps its RTGs fuelled (0.21.0 or later), but shares no power from it.
+The Power House needs NeroColonies 1.0.0 or later, which adds machine tending and colony power sharing. An
+older NeroColonies does not build it.
 
 ## The three levels
 
