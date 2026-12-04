@@ -1,0 +1,87 @@
+{
+  "name": "blueprint.neropower.power_house_2",
+  "category": "industry",
+  "stage": "growing",
+  "priority": 52,
+  "max": 1,
+  "level": 2,
+  "upgrade_to": "neropower:power_house_3",
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:starsteel_block",
+    "B": "nerolandcore:void_crystal_block",
+    "C": "neropower:battery_cell_basic[facing=south]",
+    "D": "neropower:radioisotope_generator[facing=south]",
+    "E": "neropower:shielding_block",
+    "F": "neropower:shielding_glass",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "#########",
+      "#B##B####",
+      "#########",
+      "#######B#",
+      "##B######",
+      "#########",
+      "#B#######",
+      "####B####",
+      "#########"
+    ],
+    [
+      "AEEEEEEEA",
+      "E_______E",
+      "E__CDC__E",
+      "E_______E",
+      "E__CDC__E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "AEE___EEA"
+    ],
+    [
+      "AEFEFEFEA",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "F_______F",
+      "E_______E",
+      "AEE___EEA"
+    ],
+    [
+      "AEEEEEEEA",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "AEEEEEEEA"
+    ],
+    [
+      "AAAAAAAAA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AEEEEEEEA",
+      "AAAAAAAAA"
+    ]
+  ],
+  "materials": [
+    {"item": "neropower:shielding_block", "count": 54},
+    {"item": "nerolandcore:nero_alloy_block", "count": 34},
+    {"item": "nerolandcore:starsteel_block", "count": 20},
+    {"item": "nerolandcore:void_crystal_block", "count": 6},
+    {"item": "neropower:shielding_glass", "count": 5},
+    {"item": "neropower:battery_cell_basic", "count": 2},
+    {"item": "neropower:radioisotope_generator", "count": 1}
+  ],
+  "rotate": true
+}

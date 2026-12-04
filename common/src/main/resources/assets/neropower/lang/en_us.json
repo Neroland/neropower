@@ -1065,5 +1065,8 @@
   "gui.neropower.power_guide.back": "Back",
   "gui.neropower.power_guide.next": "Next",
   "gui.neropower.power_guide.previous": "Previous",
-  "gui.neropower.power_guide.page": "%s / %s"
+  "gui.neropower.power_guide.page": "%s / %s",
+  "blueprint.neropower.power_house_1": "Power House I",
+  "blueprint.neropower.power_house_2": "Power House II",
+  "blueprint.neropower.power_house_3": "Power House III"
 }

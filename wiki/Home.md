@@ -50,6 +50,7 @@ above any NeroPower machine screen) walks through the same ground step by step.
 
 - **Maps** — with a Neroland map installed, your own loaded reactors and beam endpoints near you, and live scorch zones, appear as map layers. Other players' machines and machines with no owner never do.
 - **Fluids** — Steam, Exhaust Steam and Heavy Water travel in pipes and tanks (tags `c:steam`, `neropower:exhaust_steam`, `c:heavy_water`); they cannot be placed in the world.
+- **Colonies** — with NeroColonies installed, a colony can build a [Power House](Colony-Power-House.md) of RTGs and Battery Cells that it keeps fuelled and shares power from.
 - **Trophies** — the milestone records listed on [Quest Chapter](Quest-Chapter.md) are what NeroTrophies keys its NeroPower trophies on.
 
 ## See also

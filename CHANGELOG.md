@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.7.3] - 2026-12-03
 
+## [0.8.0] - 2026-12-04
+
+"Power House."
+
+### Added
+
+- **The Power House for NeroColonies** (data only): three blueprint levels under
+  `data/neropower/nerocolonies/blueprints/` (`power_house_1` to `_3`, an upgrade chain, Settled, Growing and
+  Thriving) holding one, two and three Radioisotope Generators, each between two Basic Battery Cells, in a
+  Shielding Block hall; and a tending file `data/neropower/nerocolonies/tending/power_house.json` that keeps
+  each RTG stocked with one Isotope Pellet (NeroColonies 1.0.0+) and marks the cells as power sources sharing up
+  to 4,000 NE each per colony cycle (NeroColonies 1.0.0+). Only blocks that cannot fail: no reactor, steam,
+  coolant, beam or NeroTech block. No Java or manifest dependency on NeroColonies.
+- `tools/gen_colony_blueprints.py` (standard library only) generates and checks them; `--check` fails on drift.
+- `colony/ColonyBlueprintsTest` checks the files against NeroColonies' mod-building and tending rules.
+- `en_us` names for the three levels; wiki page `Colony-Power-House.md`.
+
 ### Changed
 
 - Build: the Gradle scripts use neroland-gradle 0.2.0. Maven Central dependencies are fetched through Google's

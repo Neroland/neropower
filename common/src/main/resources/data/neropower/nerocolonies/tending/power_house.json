@@ -1,0 +1,16 @@
+{
+  "buildings": ["neropower:power_house_1", "neropower:power_house_2", "neropower:power_house_3"],
+  "machines": [
+    {
+      "block": "neropower:radioisotope_generator",
+      "fuel": [
+        {"item": "neropower:isotope_pellet", "keep": 1, "reserve": 0, "face": "side"}
+      ],
+      "budget": 4
+    },
+    {
+      "block": "neropower:battery_cell_basic",
+      "power": {"share": 4000}
+    }
+  ]
+}

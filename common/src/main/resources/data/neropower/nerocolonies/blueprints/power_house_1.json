@@ -1,0 +1,77 @@
+{
+  "name": "blueprint.neropower.power_house_1",
+  "category": "industry",
+  "stage": "settled",
+  "priority": 51,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "neropower:power_house_2",
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:starsteel_block",
+    "B": "nerolandcore:void_crystal_block",
+    "C": "neropower:battery_cell_basic[facing=south]",
+    "D": "neropower:radioisotope_generator[facing=south]",
+    "E": "neropower:shielding_block",
+    "F": "neropower:shielding_glass",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "#######",
+      "#B##B##",
+      "#######",
+      "#######",
+      "#######",
+      "##B####",
+      "#######"
+    ],
+    [
+      "AEEEEEA",
+      "E_____E",
+      "E_CDC_E",
+      "E_____E",
+      "E_____E",
+      "E_____E",
+      "AE___EA"
+    ],
+    [
+      "AEFEFEA",
+      "E_____E",
+      "F_____F",
+      "E_____E",
+      "F_____F",
+      "E_____E",
+      "AE___EA"
+    ],
+    [
+      "AEEEEEA",
+      "E_____E",
+      "E_____E",
+      "E_____E",
+      "E_____E",
+      "E_____E",
+      "AEEEEEA"
+    ],
+    [
+      "AAAAAAA",
+      "AEEEEEA",
+      "AEEEEEA",
+      "AEEEEEA",
+      "AEEEEEA",
+      "AEEEEEA",
+      "AAAAAAA"
+    ]
+  ],
+  "materials": [
+    {"item": "neropower:shielding_block", "count": 33},
+    {"item": "nerolandcore:nero_alloy_block", "count": 21},
+    {"item": "nerolandcore:starsteel_block", "count": 17},
+    {"item": "nerolandcore:void_crystal_block", "count": 3},
+    {"item": "neropower:shielding_glass", "count": 3},
+    {"item": "neropower:battery_cell_basic", "count": 2},
+    {"item": "neropower:radioisotope_generator", "count": 1}
+  ],
+  "rotate": true
+}
