@@ -243,6 +243,15 @@ the companion app can see and do is deliberately narrow:
   endpoints, plus scorch zones, which are hazards with no owner. Since 0.4.0 there is no layer for
   other players' machines or for machines with no owner. A marker is an exact position, so another
   player's or an unowned machine never appears on your map.
+- **The map, since 0.9.0.** Beam links appear as lines only for the player recorded as the
+  transmitter's or relay's link owner, and only when both ends are in the same dimension. The
+  contamination map field is world data (a chunk and its level, the same for every viewer). While you
+  hold a Geiger Counter, NeroPower tells the map mod, once a second, that **you** took a reading around
+  your chunk, so the map can show you the field there; NeroPower keeps nothing about it (the map mod
+  records which chunks you measured, under its own privacy notes). When a machine you own (by NeroTech
+  attribution) becomes unstable or fails, the same owner who gets the NeroLink alert also gets a
+  located map alert at the machine, cleared when it recovers. It goes to nobody else and is never
+  stored by NeroPower.
 - **Your client never receives another block's absolute position from a beam.** The sync data a
   Beam Transmitter / Relay sends to nearby clients shows its target only when the target is within
   64 blocks in the same dimension. A farther target appears as a direction only, and a target in

@@ -19,6 +19,7 @@ import za.co.neroland.nerotech.api.MachineFailureEvents;
 
 import za.co.neroland.neropower.NeroPowerCommon;
 import za.co.neroland.neropower.link.NeroPowerLinkModule;
+import za.co.neroland.neropower.map.NeroPowerMapAlerts;
 import za.co.neroland.neropower.machine.NeroPowerMachineBlock;
 import za.co.neroland.neropower.machine.NeroPowerMachineBlockEntity;
 
@@ -33,7 +34,9 @@ import za.co.neroland.neropower.machine.NeroPowerMachineBlockEntity;
  *       model / renderer;</li>
  *   <li>a sound and a particle burst at the machine — escalating with the stage, one soft note on
  *       recovery;</li>
- *   <li>a Core link alert to the recorded owner: WARN on entering UNSTABLE, CRITICAL on FAILURE.</li>
+ *   <li>a Core link alert to the recorded owner: WARN on entering UNSTABLE, CRITICAL on FAILURE;</li>
+ *   <li>a located map alert (Core 1.27.0, {@link NeroPowerMapAlerts}) to the same owner on the same stages,
+ *       cleared when the machine falls back below UNSTABLE. Never stored.</li>
  * </ol>
  *
  * <p>Privacy (POPIA/GDPR): the owner UUID is used only to address the alert — it never enters the
@@ -111,6 +114,12 @@ public final class FailureTelegraph {
         if (rising && (to == FailureStage.UNSTABLE || to == FailureStage.FAILURE)) {
             be.owner().ifPresent(owner -> alertOwner(serverLevel.getServer(), owner, be.machineId(), pos, to));
         }
+        // (e) The same owner's located map alert: raised and replaced while UNSTABLE or worse, cleared below.
+        NeroPowerMapAlerts.Change change = NeroPowerMapAlerts.change(from, to);
+        if (change != NeroPowerMapAlerts.Change.NONE) {
+            be.owner().ifPresent(owner -> NeroPowerMapAlerts.apply(change, owner, serverLevel.dimension(), pos,
+                    mapAlertId(pos.asLong()), to));
+        }
     }
 
     private static void alertOwner(MinecraftServer server, UUID owner, String machineId, BlockPos pos,
@@ -144,10 +153,22 @@ public final class FailureTelegraph {
      * the last), but not reversible to a position. Pure apart from the process salt.
      */
     static String alertId(FailureStage stage, long packedPos) {
+        return "failure_" + stage.name().toLowerCase(java.util.Locale.ROOT) + "_" + saltedHex(packedPos);
+    }
+
+    /**
+     * The owner's located map alert id: {@code failure_<hex>}, one per machine whatever the stage, so a later
+     * stage replaces the alert and a recovery clears it. Same salted mix as {@link #alertId}.
+     */
+    static String mapAlertId(long packedPos) {
+        return "failure_" + saltedHex(packedPos);
+    }
+
+    private static String saltedHex(long packedPos) {
         long z = packedPos ^ ALERT_SALT;
         z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
         z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
         z ^= z >>> 31;
-        return "failure_" + stage.name().toLowerCase(java.util.Locale.ROOT) + "_" + Long.toHexString(z);
+        return Long.toHexString(z);
     }
 }

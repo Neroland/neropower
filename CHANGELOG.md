@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-05
+
 ### Added
 
+- **More on the map** (Neroland Core 1.27.0's map API; NeroMaps 1.0.0 draws it, with no dependency on any map
+  mod):
+  - **Beam links as lines** on the Power layer: from a Beam Transmitter or Beam Relay to its target, for the
+    recorded link owner only and only within one dimension, flowing while the beam moves energy, idle while linked
+    with nothing to send (or the target's chunk unloaded), stalled while blocked, out of range, refused, looping or
+    the target is full or gone. The line's tooltip is the transmitter's status.
+  - **The contamination field** `neropower:contamination`: each chunk's contamination in pall (0 to 1,000, clean
+    chunks as 0) on the radiation ramp, measured-only, the same for every viewer and read from memory only.
+    Offered only when `radiationMode` lets radiation run (decided at start-up), with no values while radiation is
+    off.
+  - **Geiger readings**: while radiation runs, a held Geiger Counter tells the map once a second that its holder
+    measured their chunk and the eight around it. Nothing is stored.
+  - **Located failure alerts**: the player who gets a machine's NeroLink alert (its recorded NeroTech owner) also
+    gets a map alert at the machine on entering *Unstable* (warning) or *Failure* (critical), replaced on a change
+    of stage and cleared when the machine falls back below *Unstable*. Nothing is stored.
+  - Wiki page `Maps.md`; Core's `MapLayerConformance` runs over the lines and the field.
 - Optional Create compatibility (data only, loaded only when Create is installed; Create ships for Forge 1.20.1,
   Fabric 1.20.1 and NeoForge 1.21.1): the Fission Reactor, Steam Turbine and Storage Ring with every block of
   their structures, and the beam blocks that hold or receive links (Beam Transmitter, Beam Relay, Beam Splitter,
@@ -18,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Requires Neroland Core 1.26.4 (was 1.25.0) and NeroTech 0.12.3 (was 0.11.0).
+- Requires Neroland Core 1.27.0 (was 1.25.0) and NeroTech 0.13.0 (was 0.11.0).
 - Build: newer loader patches on the same Minecraft lines: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and
   26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1, 0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2,
   0.161.1+26.2 and 0.169.0+26.3.

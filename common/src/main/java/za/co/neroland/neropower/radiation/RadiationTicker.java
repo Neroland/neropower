@@ -114,6 +114,11 @@ public final class RadiationTicker {
                 if (offGeiger) {
                     write(off, reading);
                 }
+                if (on) {
+                    // The holder took a reading: a map consumer may now show this player the contamination
+                    // field around their chunk (Core 1.27.0). Once a second, for the holder only; nothing kept.
+                    za.co.neroland.neropower.map.NeroPowerMapLayers.measured(player);
+                }
             }
             // A counter that left the hand keeps nothing.
             Container inv = player.getInventory();

@@ -106,5 +106,8 @@ See [Link Module](Link-Module.md) for the details. In short:
 - Failure notices go to nearby online players and are never pushed. A push goes only to a machine's
   recorded owner, under a category that is off by default.
 - On NeroMaps and the app's map, NeroPower draws only **your own** reactors and beam endpoints, plus
-  scorch zones (hazards with no owner).
+  scorch zones (hazards with no owner). Beam links are drawn only for their link owner. The
+  contamination field is the same for everyone; a held Geiger Counter tells the map mod you took a
+  reading near you, and NeroPower stores nothing about it. Located failure alerts go only to the
+  machine's recorded owner and are never stored. See [Maps](Maps.md).
 - Nearby clients never receive a beam's absolute target beyond 64 blocks or in another dimension.
