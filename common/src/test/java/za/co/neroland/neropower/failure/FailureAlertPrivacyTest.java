@@ -35,4 +35,15 @@ class FailureAlertPrivacyTest {
         assertFalse(id.contains(Long.toString(packed)), "the packed position is not in the id: " + id);
         assertFalse(id.contains(Long.toHexString(packed)), "nor its hex form: " + id);
     }
+
+    @Test
+    void mapAlertIdIsOnePerMachineWhateverTheStage() {
+        long packed = 274_877_906_944L + 64L * 4_096L + 17L;
+        String id = FailureTelegraph.mapAlertId(packed);
+        assertEquals(id, FailureTelegraph.mapAlertId(packed), "a later stage replaces, a recovery clears");
+        assertNotEquals(id, FailureTelegraph.mapAlertId(packed + 1), "one alert per machine");
+        assertTrue(id.matches("failure_[0-9a-f]{1,16}"), id);
+        assertFalse(id.contains(Long.toHexString(packed)), "not the packed position: " + id);
+        za.co.neroland.nerolandcore.map.MapAlerts.clear(java.util.UUID.randomUUID(), "neropower", id); // Core accepts it
+    }
 }

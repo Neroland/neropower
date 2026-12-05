@@ -77,6 +77,12 @@ hop ignores distance and line of sight and instead pays the flat `beamOrbitalHop
 dimensions, and the target chunk must already be loaded. In its own dimension an Orbital Receiver
 behaves exactly like a Beam Receiver.
 
+### On the map
+
+With a Neroland map mod installed, the link owner sees each of their transmitter and relay links as a
+line from source to target: flowing, idle or stalled. Same-dimension links only. See
+[Maps](Maps.md#beam-links).
+
 ## Recipes
 
 | Block | Recipe |

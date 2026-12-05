@@ -73,6 +73,9 @@ Both are in `#neropower:radiation_barrier`.
 
 See [Tools](Tools.md) for the Geiger Counter and Dosimeter Badge.
 
+With a Neroland map mod installed, contamination is also a map field: where you have held a Geiger
+Counter, the map shows each chunk's level as a heat map. See [Maps](Maps.md#contamination-field).
+
 ## Recipes
 
 | Result | How |

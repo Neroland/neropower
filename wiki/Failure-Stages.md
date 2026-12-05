@@ -77,6 +77,8 @@ Every transition is published on NeroTech's machine-failure event channel, so Ne
 and other mods can react (interlocks, sirens, dashboards). If the machine has a recorded owner (only
 when the server turned on NeroTech's per-player attribution), that player gets a NeroLink inbox alert
 on entering *Unstable* and *Failure*. The alert names the machine type and stage only, never a place.
+With a Neroland map mod installed, the same player also gets a located alert on the map at the
+machine, cleared once it falls back below *Unstable* (see [Maps](Maps.md#located-alerts)).
 
 NeroLink failure notices go to online players in that dimension within 8 chunks of the machine, and an
 owned machine's to its owner only — never to everyone, and never pushed. Only the recorded owner can

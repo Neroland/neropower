@@ -3,15 +3,15 @@
 Player- and contributor-facing documentation for **NeroPower**, an optional power-depth add-on to
 **NeroTech**, built on **Neroland Core**.
 
-> **Version:** `0.7.0` ("Power Station"). Keep this wiki updated alongside code changes (see the
+> **Version:** `0.9.0`. Keep this wiki updated alongside code changes (see the
 > repository's contributor notes).
 
 Minecraft 1.20 through 26.3 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards
 on NeoForge (1.21.3, 26.1 and 26.1.1 included). NeoForge 1.20.3, 1.20.5, 26.1 and 26.1.1 use beta loaders.
 Minecraft 1.20 through 1.20.4 uses Java 17. Later 1.20 builds use Java 21.
 
-All builds require **NeroTech 0.12.3** or newer (below 1.0) and
-**Neroland Core 1.26.4** or newer (below 2.0). Its machines share NeroTech's GUI, side configuration, presets, upgrades and thermal model;
+All builds require **NeroTech 0.13.0** or newer (below 1.0) and
+**Neroland Core 1.27.0** or newer (below 2.0). Its machines share NeroTech's GUI, side configuration, presets, upgrades and thermal model;
 the pages below cover only what NeroPower adds on top. In game, the **Power Guide** (the Guide button
 above any NeroPower machine screen) walks through the same ground step by step.
 
@@ -43,13 +43,14 @@ above any NeroPower machine screen) walks through the same ground step by step.
 - [Commands](Commands.md) — `/neropower gallery` (with `tour` and `clear`) and `/neropower budget`
 - [Configuration](Configuration.md) — every `neropower.properties` key
 - [Link Module](Link-Module.md) — what the NeroLink companion app can see and do (link schema 2)
+- [Maps](Maps.md) — map layers, beam-link lines, the contamination field and located failure alerts
 - [Privacy](Privacy.md) — what the mod stores about players and how to erase it
 - [Create Compatibility](Create-Compatibility.md) — which NeroPower blocks Create contraptions leave in place
 - [Quest Chapter](Quest-Chapter.md) — the *Reactor Log* quests shown when NeroQuests is installed
 
 ### Other integrations
 
-- **Maps** — with a Neroland map installed, your own loaded reactors and beam endpoints near you, and live scorch zones, appear as map layers. Other players' machines and machines with no owner never do.
+- **Maps** — with a Neroland map installed, your own loaded reactors and beam endpoints near you, your beam links, and live scorch zones appear on the map, with a contamination heat map where you took Geiger readings and located alerts for your failing machines. Other players' machines and machines with no owner never do. See [Maps](Maps.md).
 - **Fluids** — Steam, Exhaust Steam and Heavy Water travel in pipes and tanks (tags `c:steam`, `neropower:exhaust_steam`, `c:heavy_water`); they cannot be placed in the world.
 - **Colonies** — with NeroColonies installed, a colony can build a [Power House](Colony-Power-House.md) of RTGs and Battery Cells that it keeps fuelled and shares power from.
 - **Trophies** — the milestone records listed on [Quest Chapter](Quest-Chapter.md) are what NeroTrophies keys its NeroPower trophies on.

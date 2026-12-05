@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -17,23 +18,63 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 import za.co.neroland.neropower.beam.BeamEndpointBlockEntity;
+import za.co.neroland.neropower.beam.BeamTarget;
 import za.co.neroland.neropower.beam.BeamTransmitterBlockEntity;
 import za.co.neroland.neropower.fission.FissionCoreBlockEntity;
 import za.co.neroland.neropower.fission.ScorchZones;
 import za.co.neroland.neropower.link.LinkScope;
 import za.co.neroland.neropower.machine.NeroPowerMachineBlockEntity;
+import za.co.neroland.neropower.platform.IPlatformHelper;
+import za.co.neroland.neropower.platform.Services;
+import za.co.neroland.neropower.radiation.ContaminationMap;
+import za.co.neroland.neropower.radiation.ContaminationState;
+import za.co.neroland.neropower.radiation.RadiationConfig;
 
-/** The live source: block entities in chunks that are already loaded, and the scorch-zone store. */
+/**
+ * The live source: block entities in chunks that are already loaded, the scorch-zone store and the
+ * per-dimension contamination store (loaded every tick by the decay pass while radiation runs).
+ */
 final class ServerMapSource implements NeroPowerMapSource {
 
     @Override
     public Collection<Machine> machines(@Nullable MinecraftServer server, ResourceKey<Level> dimension,
             BlockPos around, int radius) {
+        List<Machine> out = new ArrayList<>();
+        forEachLoaded(server, dimension, around, radius, be -> {
+            Machine machine = machine(be);
+            if (machine != null) {
+                out.add(machine);
+            }
+        });
+        return out;
+    }
+
+    @Override
+    public Collection<BeamLink> beams(@Nullable MinecraftServer server, ResourceKey<Level> dimension,
+            BlockPos around, int radius) {
+        List<BeamLink> out = new ArrayList<>();
+        forEachLoaded(server, dimension, around, radius, be -> {
+            if (be instanceof BeamTransmitterBlockEntity source) { // relays too (a subclass)
+                BeamTarget target = source.target();
+                if (target != null) {
+                    out.add(new BeamLink(source.getBlockPos(), target.pos(), target.dimension(), source.linkOwner(),
+                            source.beamStatus()));
+                }
+            }
+        });
+        return out;
+    }
+
+    /**
+     * Visit every live block entity in an already-loaded chunk of {@code dimension} within {@code radius}
+     * blocks (horizontal) of {@code around}. Never loads a chunk ({@code getChunkNow}).
+     */
+    private static void forEachLoaded(@Nullable MinecraftServer server, ResourceKey<Level> dimension,
+            BlockPos around, int radius, Consumer<BlockEntity> visitor) {
         ServerLevel level = server == null ? null : server.getLevel(dimension);
         if (level == null) {
-            return List.of();
+            return;
         }
-        List<Machine> out = new ArrayList<>();
         int chunks = (radius + 15) >> 4;
         int cx = around.getX() >> 4;
         int cz = around.getZ() >> 4;
@@ -45,19 +86,17 @@ final class ServerMapSource implements NeroPowerMapSource {
                     continue;
                 }
                 for (BlockEntity be : chunk.getBlockEntities().values()) { // server thread, read-only
-                    Machine machine = be.isRemoved() ? null : machine(be);
-                    if (machine == null) {
+                    if (be.isRemoved()) {
                         continue;
                     }
-                    long ex = (long) machine.pos().getX() - around.getX();
-                    long ez = (long) machine.pos().getZ() - around.getZ();
+                    long ex = (long) be.getBlockPos().getX() - around.getX();
+                    long ez = (long) be.getBlockPos().getZ() - around.getZ();
                     if (ex * ex + ez * ez <= r2) {
-                        out.add(machine);
+                        visitor.accept(be);
                     }
                 }
             }
         }
-        return out;
     }
 
     @Nullable
@@ -88,5 +127,25 @@ final class ServerMapSource implements NeroPowerMapSource {
     @Override
     public long today() {
         return ScorchZones.todayEpochDay();
+    }
+
+    /** {@code radiationMode} resolved for this physical side: {@code auto} is off on a dedicated server. */
+    @Override
+    public boolean radiationDeclared() {
+        try {
+            return RadiationConfig.enabled(!Services.load(IPlatformHelper.class).isClient());
+        } catch (RuntimeException | LinkageError e) {
+            return false;
+        }
+    }
+
+    @Override
+    @Nullable
+    public ContaminationMap contamination(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+        if (server == null || !RadiationConfig.enabled(server.isDedicatedServer())) {
+            return null;
+        }
+        ServerLevel level = server.getLevel(dimension);
+        return level == null ? null : ContaminationState.get(level).map();
     }
 }

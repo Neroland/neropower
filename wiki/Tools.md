@@ -15,6 +15,10 @@ The reading is drawn in a screen corner you choose with the client setting `geig
 (`bottom_left`, `top_left`, `top_right` or `bottom_right`). Only your own client draws it, and the
 reading is cleared from a counter that is no longer in your hand. See [Radiation](Radiation.md).
 
+With a Neroland map mod installed, holding the counter also lets your map show the contamination
+field around you (your chunk and the eight around it), once a second while radiation runs. See
+[Maps](Maps.md#contamination-field).
+
 ### Dosimeter Badge
 
 Carry it, and it adds up the radiation it has been in. The reading is kept **on the badge and nowhere
