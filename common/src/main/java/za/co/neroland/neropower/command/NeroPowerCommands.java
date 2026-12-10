@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
 import za.co.neroland.neropower.NeroPowerCommon;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /neropower}: the creative gallery and the operator tick-budget probe. Player-only and
@@ -103,7 +104,7 @@ public final class NeroPowerCommands {
                                 .then(Commands.literal("tour")
                                         .executes(ctx -> runSafely(ctx.getSource(), "gallery tour",
                                                 () -> tour(ctx.getSource(), 1)))
-                                        .then(Commands.argument("stop", IntegerArgumentType.integer(1, stops))
+                                        .then(Commands.argument("stop", CommandArguments.integer(1, stops))
                                                 .executes(ctx -> runSafely(ctx.getSource(), "gallery tour",
                                                         () -> tour(ctx.getSource(),
                                                                 IntegerArgumentType.getInteger(ctx, "stop")))))))
@@ -113,7 +114,7 @@ public final class NeroPowerCommands {
                                 .then(Commands.literal("start")
                                         .executes(ctx -> budgetStart(ctx.getSource(), BudgetProbe.DEFAULT_TICKS))
                                         .then(Commands.argument("ticks",
-                                                        IntegerArgumentType.integer(1, BudgetProbe.MAX_TICKS))
+                                                        CommandArguments.integer(1, BudgetProbe.MAX_TICKS))
                                                 .executes(ctx -> budgetStart(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "ticks")))))));
     }
