@@ -387,7 +387,11 @@ public class BeamSplitterBlockEntity extends BeamEndpointBlockEntity implements 
 
     /** The client sync tag never carries a link's coordinates or dimension (contract §2). */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = super.getUpdateTag(registries);
         stripLinks(tag);
         return tag;

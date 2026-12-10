@@ -118,7 +118,11 @@ public class BeamSplitterRenderer
         boolean working = readout == PowerRenderHelper.READOUT_WORK;
         state.mask = state.lens && working ? splitter.linkMask() & 0xF : 0;
         for (int i = 0; i < 4; i++) {
+            //? if >=26.4 {
+            /*state.share[i] = Math.clamp(splitter.shareBucket(i), 0, 10);
+            *///?} else {
             state.share[i] = Mth.clamp(splitter.shareBucket(i), 0, 10);
+            //?}
         }
         state.prismTint = !state.lens ? 0x5A5A5A : working ? 0xFFFFFF : 0xB4B4B4;
         // Explicit null check (not folded into a flag) so ecj's null-flow analysis can track it.

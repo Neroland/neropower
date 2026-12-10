@@ -5,8 +5,10 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+//? if <26.4 {
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//? if >=1.20.4 {
+//?}
+//? if >=1.20.4 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 //?}
 //? if >=26.1 {
@@ -34,7 +36,9 @@ public final class NeoForgeClientSetup {
     }
 
     public static void init(IEventBus modEventBus) {
-        //? if >=1.20.4 {
+        //? if >=26.4 {
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
+        *///?} else if >=1.20.4 {
         modEventBus.addListener((RegisterMenuScreensEvent event) -> registerScreens(new za.co.neroland.neropower.client.NeroPowerClient.ScreenSink() {
             @Override
             public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
@@ -59,18 +63,25 @@ public final class NeoForgeClientSetup {
             }
         })));
         *///?}
+        //? if <26.4 {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
         // 0.4.0: particle providers, the Geiger HUD layer (under chat), the client tick, item-model properties.
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) ->
                 za.co.neroland.neropower.client.particle.PowerParticles.registerAll((type, factory) ->
                         event.registerSpriteSet(type, factory::apply)));
+        //?}
         //? if >=1.20.5 {
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) ->
                 event.registerBelow(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CHAT,
                         net.minecraft.resources.Identifier.fromNamespaceAndPath(
                                 za.co.neroland.neropower.NeroPowerCommon.MOD_ID, "geiger_hud"),
+                        //? if >=26.4 {
+                        /*graphics -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
+                                graphics.deltaTracker().getGameTimeDeltaPartialTick(false))));
+                        *///?} else {
                         (graphics, delta) -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
                                 delta.getGameTimeDeltaPartialTick(false))));
+                        //?}
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
                         za.co.neroland.neropower.client.NeroPowerClient.clientTick());
@@ -107,9 +118,15 @@ public final class NeoForgeClientSetup {
                     net.minecraft.resources.Identifier.fromNamespaceAndPath(za.co.neroland.neropower.NeroPowerCommon.MOD_ID, spec.stillTexture()));
             net.minecraft.client.resources.model.sprite.Material flow = new net.minecraft.client.resources.model.sprite.Material(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath(za.co.neroland.neropower.NeroPowerCommon.MOD_ID, spec.flowTexture()));
+            //? if >=26.4 {
+            /*event.register(za.co.neroland.neropower.fluid.NeroPowerFluids.get(spec),
+                    new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, still,
+                            net.neoforged.neoforge.client.fluid.FluidTintSources.constant(spec.tint())));
+            *///?} else {
             event.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(still, flow, still,
                             net.neoforged.neoforge.client.fluid.FluidTintSources.constant(spec.tint())),
                     za.co.neroland.neropower.fluid.NeroPowerFluids.get(spec));
+            //?}
         }
     }
     //?} else if >=1.21 {
@@ -118,6 +135,39 @@ public final class NeoForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*// 26.4 keeps menu screens, block-entity renderers and particle providers in client registries, filled
+    // through RegisterEvent on the mod bus.
+    private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
+        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper ->
+                registerScreens(new za.co.neroland.neropower.client.NeroPowerClient.ScreenSink() {
+                    @Override
+                    public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+                            U extends net.minecraft.client.gui.screens.Screen
+                                    & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
+                            net.minecraft.world.inventory.MenuType<? extends M> type,
+                            net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+                    }
+                }));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper ->
+                ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
+                    @Override
+                    public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                            BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type),
+                                provider);
+                    }
+                }));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, helper ->
+                za.co.neroland.neropower.client.particle.PowerParticles.registerAll((type, factory) ->
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+                                net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
+                                        type, factory::apply))));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                helper -> za.co.neroland.neropower.client.PowerItemProperties.selectTypes(helper::register));
+    }
+    *///?} else {
     /** Machine BERs through the shared cross-loader seam (NeroTech / Nerospace pattern). */
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
@@ -136,6 +186,7 @@ public final class NeoForgeClientSetup {
             *///?}
         });
     }
+    //?}
 
     private static void registerScreens(za.co.neroland.neropower.client.NeroPowerClient.ScreenSink sink) {
         sink.register(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);

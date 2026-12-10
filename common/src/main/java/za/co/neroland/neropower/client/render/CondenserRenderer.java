@@ -89,7 +89,11 @@ public class CondenserRenderer implements BlockEntityRenderer<CondenserBlockEnti
         state.facing = condenser.getBlockState().getValue(NeroTechMachineBlock.FACING);
         int readout = condenser.renderReadout();
         int sink = condenser.sink();
+        //? if >=26.4 {
+        /*int rate = Math.clamp(condenser.rateBucket(), 0, 4);
+        *///?} else {
         int rate = Mth.clamp(condenser.rateBucket(), 0, 4);
+        //?}
         PowerRenderHelper.lampExtract(state.lamp, readout, true, level, partialTick);
         boolean working = readout == PowerRenderHelper.READOUT_WORK;
         state.overlay = readout == PowerRenderHelper.READOUT_HOT ? OVERLAY_GLOW

@@ -37,7 +37,9 @@ public final class NeroPowerNeoForge {
         // the machine types with NeroTech; attach the registers to NeroPower's mod event bus.
         NeroPowerCommon.init();
         // The FluidTypes behind NeroPower's fluids: a NeoForge-only registry, created before the flush.
+        //? if <26.4 {
         NeoForgeFluidTypes.init();
+        //?}
         NeoForgeRegistrationFactory.registerAll(modEventBus);
         // Power cells on the item energy capability (block machines are wired by NeroTech's handler).
         //? if >=1.20.3 {

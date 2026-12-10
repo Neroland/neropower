@@ -138,7 +138,11 @@ public class FissionCoreRenderer
         state.heat = heat;
         state.shell = state.formed ? core.shellSize() : 0;
         state.mode = core.renderMode();
+        //? if >=26.4 {
+        /*state.breedStep = Math.clamp(core.renderBreedStep(), 0, 4);
+        *///?} else {
         state.breedStep = Mth.clamp(core.renderBreedStep(), 0, 4);
+        //?}
         PowerRenderHelper.lampExtract(state.lamp, core.renderReadout(), heat >= 0.9F, level, partialTick);
         state.dress = state.shell >= 3
                 && cameraPos.distanceToSqr(Vec3.atCenterOf(core.getBlockPos())) <= DRESS_RANGE * DRESS_RANGE;

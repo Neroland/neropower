@@ -75,7 +75,11 @@ public class BatteryCellRenderer
         state.facing = blockState.getValue(NeroTechMachineBlock.FACING);
         int bucket = blockState.hasProperty(BatteryCellBlock.CHARGE)
                 ? blockState.getValue(BatteryCellBlock.CHARGE) : 0;
+        //? if >=26.4 {
+        /*state.charge = Math.clamp(bucket / (float) PoolMath.CHARGE_LEVELS, 0.0F, 1.0F);
+        *///?} else {
         state.charge = Mth.clamp(bucket / (float) PoolMath.CHARGE_LEVELS, 0.0F, 1.0F);
+        //?}
         // Explicit null check (not folded into a flag) so ecj's null-flow analysis can track it.
         if (level == null || !MachineSettings.renderAnimationsEnabled()) {
             state.brightness = 1.0F; // static frame

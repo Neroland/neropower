@@ -309,7 +309,11 @@ public class BeamEndpointRenderer
         if (toStart > MAX_DRAWN && toEnd > MAX_DRAWN) {
             return;
         }
+        //? if >=26.4 {
+        /*float along = Math.clamp(cx * ux + cy * uy + cz * uz, 0.0F, len);
+        *///?} else {
         float along = Mth.clamp(cx * ux + cy * uy + cz * uz, 0.0F, len);
+        //?}
         float px = cx - ux * along;
         float py = cy - uy * along;
         float pz = cz - uz * along;
@@ -363,7 +367,11 @@ public class BeamEndpointRenderer
             float start = 0.0F;
             while (start < len - 1.0E-3F) {
                 float end = Math.min(len, start + SEGMENT);
+                //? if >=26.4 {
+                /*int repeats = Math.clamp(Math.round(end - start), 1, RAY_REPEATS);
+                *///?} else {
                 int repeats = Mth.clamp(Math.round(end - start), 1, RAY_REPEATS);
+                //?}
                 float v1 = v0 + repeats / (float) RAY_FRAMES;
                 strip(c, pose, light, core, sx, sy, sz, dirX, dirY, dirZ, start, end,
                         ax * RAY_HALF, ay * RAY_HALF, az * RAY_HALF, v0, v1);
