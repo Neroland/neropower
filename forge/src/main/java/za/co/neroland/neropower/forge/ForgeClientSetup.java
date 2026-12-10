@@ -129,7 +129,7 @@ public final class ForgeClientSetup {
                 net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
     }
 
-    /** Machine BERs through the shared cross-loader seam, straight into the client registry. */
+    // Machine BERs through the shared cross-loader seam, straight into the client registry.
     private static void registerRenderers() {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
             @Override
