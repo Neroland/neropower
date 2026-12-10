@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
-  (26.3), NeroTech 0.14.0, the Neroland convention plugins 0.3.0.
+  (26.3), NeroTech 0.15.0, the Neroland convention plugins 0.3.0.
 
 ## [0.9.0] - 2026-12-05
 
