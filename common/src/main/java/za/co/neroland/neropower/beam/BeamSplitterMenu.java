@@ -66,11 +66,21 @@ public class BeamSplitterMenu extends MachineMenu implements GaugeTailMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 43 + col * 18, 140 + row * 18,
+                        net.minecraft.world.inventory.Slot.Section.INVENTORY));
+                *///?} else {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 43 + col * 18, 140 + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*this.addSlot(new Slot(playerInventory, col, 43 + col * 18, 198,
+                    net.minecraft.world.inventory.Slot.Section.HOTBAR));
+            *///?} else {
             this.addSlot(new Slot(playerInventory, col, 43 + col * 18, 198));
+            //?}
         }
     }
 

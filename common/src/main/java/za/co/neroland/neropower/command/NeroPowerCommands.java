@@ -84,7 +84,13 @@ public final class NeroPowerCommands {
                 Commands.literal("neropower")
                         .requires(src -> src.getPlayer() != null
                                 //? if >=1.21.6 {
+                                //? if >=26.4 {
+                                /*&& Commands.hasPermission(
+                                        new net.minecraft.server.permissions.PermissionCheck.Require(
+                                        net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(src))
+                                *///?} else {
                                 && Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src))
+                                //?}
                                 //?} else {
                                 /*&& src.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 *///?}

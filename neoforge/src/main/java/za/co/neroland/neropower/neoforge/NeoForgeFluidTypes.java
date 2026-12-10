@@ -1,5 +1,7 @@
 package za.co.neroland.neropower.neoforge;
 
+// 26.4 has no FluidType registry: NeoForge reads a fluid's traits from Fluid.Properties instead.
+//? if <26.4 {
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -98,3 +100,4 @@ public final class NeoForgeFluidTypes {
     }
     *///?}
 }
+//?}

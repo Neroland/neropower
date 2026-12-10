@@ -79,7 +79,11 @@ public class SpentFuelPoolRenderer
         BlockEntityRenderer.super.extractRenderState(rack, state, partialTick, cameraPos, breakProgress);
         state.facing = rack.getBlockState().getValue(NeroTechMachineBlock.FACING);
         for (int slot = 0; slot < SLOTS; slot++) {
+            //? if >=26.4 {
+            /*state.step[slot] = Math.clamp(rack.renderCoolStep(slot), 0, 4);
+            *///?} else {
             state.step[slot] = Mth.clamp(rack.renderCoolStep(slot), 0, 4);
+            //?}
         }
         PowerRenderHelper.lampExtract(state.lamp, rack.renderReadout(), true, rack.getLevel(), partialTick);
         BlockPos pos = rack.getBlockPos();

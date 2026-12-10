@@ -85,7 +85,11 @@ public class MomentumWheelRenderer
         double distance = Math.sqrt(wheel.getBlockPos().distToCenterSqr(cameraPos.x, cameraPos.y, cameraPos.z));
         state.lod = distance <= FULL_DETAIL ? LOD_FULL : distance <= REDUCED_DETAIL ? LOD_REDUCED : LOD_NONE;
         PowerRenderHelper.lampExtract(state.lamp, wheel.readoutCode(), false, level, partialTick);
+        //? if >=26.4 {
+        /*int bucket = Math.clamp(wheel.chargeBucket(), 0, 20);
+        *///?} else {
         int bucket = Mth.clamp(wheel.chargeBucket(), 0, 20);
+        //?}
         state.blur = bucket >= BLUR_BUCKET && state.lamp.animate;
         // Explicit null check (not folded into a flag) so ecj's null-flow analysis can track it.
         if (level == null || !state.lamp.animate) {

@@ -36,7 +36,11 @@ public final class CoolantTank implements NeroFluidStorage {
     }
 
     private static Fluid normalize(Fluid fluid) {
+        //? if >=26.4 {
+        /*return fluid; // 26.4: one fluid per liquid, flowing is a state of it
+        *///?} else {
         return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+        //?}
     }
 
     /** Follow a config change of the tank size (clamps what it holds). */
