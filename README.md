@@ -31,7 +31,7 @@ each release shipped.
 
 ## Requirements
 
-- **Neroland Core** 1.29.0 or newer (below 2.0) and **NeroTech** 0.14.0 or newer (below 1.0).
+- **Neroland Core** 1.30.1 or newer (below 2.0) and **NeroTech** 0.14.0 or newer (below 1.0).
 - **Minecraft:** 1.20 through 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8 (also 1.21.7), 1.21.10 (also 1.21.9), 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3
   · **Loaders:** NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5), Fabric · **Java:** 17 for 1.20-1.20.4, 21 for 1.20.5-1.21.x, 25 for 26.x
 - Mod id: `neropower` · package `za.co.neroland.neropower`

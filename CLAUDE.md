@@ -22,7 +22,7 @@
   `colony/ColonyBlueprintsTest` checks them. Edit the Python, never the JSON. Only safe blocks (RTG, Basic
   Battery Cell, shielding, Core blocks; never a reactor, steam, coolant, beam or NeroTech block). No Java or
   manifest dependency on NeroColonies; no new block or item.
-- Dependencies: **Neroland Core 1.29.0** (`nerolandcore_version`) and **NeroTech 0.14.0**
+- Dependencies: **Neroland Core 1.30.1** (`nerolandcore_version`) and **NeroTech 0.14.0**
   (`nerotech_version`). Loader ranges are derived from the compiled pins, never hardcoded: NeoForge/Forge
   `[${nerolandcoreVersion},2.0)` and `[${nerotechVersion},1.0)`; Fabric `>=${nerolandcore_version} <2.0.0`
   and `>=${nerotech_version} <1.0.0`. Both are real `implementation` dependencies resolved from mavenLocal

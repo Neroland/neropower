@@ -11,7 +11,7 @@ on NeoForge (1.21.3, 26.1 and 26.1.1 included). NeoForge 1.20.3, 1.20.5, 26.1 an
 Minecraft 1.20 through 1.20.4 uses Java 17. Later 1.20 builds use Java 21.
 
 All builds require **NeroTech 0.14.0** or newer (below 1.0) and
-**Neroland Core 1.29.0** or newer (below 2.0). Its machines share NeroTech's GUI, side configuration, presets, upgrades and thermal model;
+**Neroland Core 1.30.1** or newer (below 2.0). Its machines share NeroTech's GUI, side configuration, presets, upgrades and thermal model;
 the pages below cover only what NeroPower adds on top. In game, the **Power Guide** (the Guide button
 above any NeroPower machine screen) walks through the same ground step by step.
 
