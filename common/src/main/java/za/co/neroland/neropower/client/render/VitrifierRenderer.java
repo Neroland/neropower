@@ -90,7 +90,11 @@ public class VitrifierRenderer implements BlockEntityRenderer<VitrifierBlockEnti
         PowerRenderHelper.lampExtract(state.lamp, readout, true, level, partialTick);
         state.melt = vitrifier.renderActive() && readout != PowerRenderHelper.READOUT_STALL;
 
+        //? if >=26.4 {
+        /*float progress = Math.clamp(vitrifier.progressFraction(partialTick), 0.0F, 1.0F);
+        *///?} else {
         float progress = Mth.clamp(vitrifier.progressFraction(partialTick), 0.0F, 1.0F);
+        //?}
         state.log = progress;
         state.logRgb = PowerRenderHelper.lerpColor(progress * 0.35F, LOG_HOT_RGB, LOG_COLD_RGB);
         // A finished log: the pulse counter moved. Show it whole while it sets, unless the next is well under way.

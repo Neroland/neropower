@@ -24,15 +24,40 @@ public class NeroPowerFluid extends Fluid {
 
     private final FluidSpec spec;
 
+    //? if >=26.4 {
+    /*public NeroPowerFluid(FluidSpec spec) {
+        this(spec, Fluid.Properties.of());
+    }
+
+    // 26.4 moved the fluid's traits (bucket, sounds, NeoForge's extended properties) into Fluid.Properties.
+    protected NeroPowerFluid(FluidSpec spec, Fluid.Properties properties) {
+        super(properties);
+        this.spec = spec;
+    }
+    *///?} else {
     public NeroPowerFluid(FluidSpec spec) {
         this.spec = spec;
     }
+    //?}
 
     /** Which of NeroPower's fluids this is. */
     public FluidSpec spec() {
         return this.spec;
     }
 
+    //? if >=26.4 {
+    /*// No bucket: Fluid.Properties defaults the bucket to air, so it is never bottled.
+    @Override
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
+            Direction direction) {
+        return true;
+    }
+
+    @Override
+    public boolean isFalling(FluidState state) {
+        return false;
+    }
+    *///?} else {
     @Override
     public Item getBucket() {
         return Items.AIR; // never placed, never bottled
@@ -43,6 +68,7 @@ public class NeroPowerFluid extends Fluid {
             Direction direction) {
         return true;
     }
+    //?}
 
     @Override
     protected Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {

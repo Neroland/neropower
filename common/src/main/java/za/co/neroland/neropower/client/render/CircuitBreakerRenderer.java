@@ -85,7 +85,11 @@ public class CircuitBreakerRenderer
         }
         boolean tripped = blockState.hasProperty(CircuitBreakerBlock.TRIPPED)
                 && blockState.getValue(CircuitBreakerBlock.TRIPPED);
+        //? if >=26.4 {
+        /*int step = Math.clamp(breaker.loadStep(), 0, 4);
+        *///?} else {
         int step = Mth.clamp(breaker.loadStep(), 0, 4);
+        //?}
         if (tripped || step < 2) {
             return;
         }

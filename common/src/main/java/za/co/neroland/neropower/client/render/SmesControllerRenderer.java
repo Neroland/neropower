@@ -129,8 +129,16 @@ public class SmesControllerRenderer
         // A formed ring is at least 5 on a side and has the controller on its rim.
         state.formed = ring[2] - ring[0] >= 4 && ring[3] - ring[1] >= 4
                 && (ring[0] == 0 || ring[2] == 0 || ring[1] == 0 || ring[3] == 0);
+        //? if >=26.4 {
+        /*state.charge = Math.clamp(controller.chargeBucket(), 0, GAUGE_CELLS);
+        *///?} else {
         state.charge = Mth.clamp(controller.chargeBucket(), 0, GAUGE_CELLS);
+        //?}
+        //? if >=26.4 {
+        /*state.warmth = Math.clamp(controller.warmthBucket(), 0, 10);
+        *///?} else {
         state.warmth = Mth.clamp(controller.warmthBucket(), 0, 10);
+        //?}
         state.lockout = controller.lockout();
         int readout = controller.readoutCode();
         PowerRenderHelper.lampExtract(state.lamp, readout, state.warmth >= 10, level, partialTick);
@@ -156,7 +164,11 @@ public class SmesControllerRenderer
         }
         long tick = level.getGameTime();
         state.tick = tick;
+        //? if >=26.4 {
+        /*float speed = Math.clamp(controller.ioBucket(), 0, 4) * TRAVEL_PER_BUCKET;
+        *///?} else {
         float speed = Mth.clamp(controller.ioBucket(), 0, 4) * TRAVEL_PER_BUCKET;
+        //?}
         if (!controller.displayInit) {
             controller.displayPos = controller.prevDisplayPos = 0.0D;
             controller.displayInit = true;

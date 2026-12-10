@@ -356,7 +356,11 @@ public class BeamTransmitterBlockEntity extends BeamEndpointBlockEntity {
      * this. Clients never need the owner — unlink authority is decided server side.
      */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = super.getUpdateTag(registries);
         tag.remove(LINK_OWNER_MOST);
         tag.remove(LINK_OWNER_LEAST);

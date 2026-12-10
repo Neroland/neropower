@@ -40,7 +40,9 @@ public final class PowerItemProperties {
             return;
         }
         registered = true;
-        //? if >=1.21.4 {
+        //? if >=26.4 {
+        /*// 26.4: the select property types are a client registry; each loader fills it through selectTypes.
+        *///?} else if >=1.21.4 {
         put(GEIGER_FRAME, GeigerFrame.TYPE);
         put(DOSIMETER_STEP, DosimeterStep.TYPE);
         //?} else {
@@ -50,6 +52,15 @@ public final class PowerItemProperties {
                 (stack, level, entity, seed) -> dosimeterStep(stack) / 4.0F);
         *///?}
     }
+
+    //? if >=26.4 {
+    /*// Hands both select property types to a loader's client registry (26.4 keeps them in a registry).
+    public static void selectTypes(java.util.function.BiConsumer<Identifier,
+            net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty.Type<?, ?>> sink) {
+        sink.accept(GEIGER_FRAME, GeigerFrame.TYPE);
+        sink.accept(DOSIMETER_STEP, DosimeterStep.TYPE);
+    }
+    *///?}
 
     //? if >=1.21.4 {
     /**

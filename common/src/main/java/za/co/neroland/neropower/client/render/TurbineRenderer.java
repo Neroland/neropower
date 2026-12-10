@@ -172,7 +172,11 @@ public class TurbineRenderer implements BlockEntityRenderer<TurbineHelmBlockEnti
             cy = (b.minY() + b.maxY() + 1) / 2.0D;
             cz = (b.minZ() + b.maxZ() + 1) / 2.0D;
             int span = facing.getAxis() == Direction.Axis.X ? b.maxX() - b.minX() + 1 : b.maxZ() - b.minZ() + 1;
+            //? if >=26.4 {
+            /*state.length = Math.clamp(span, 0, MAX_SLICES + 2);
+            *///?} else {
             state.length = Mth.clamp(span, 0, MAX_SLICES + 2);
+            //?}
         }
         double dx = cameraPos.x - cx;
         double dy = cameraPos.y - cy;

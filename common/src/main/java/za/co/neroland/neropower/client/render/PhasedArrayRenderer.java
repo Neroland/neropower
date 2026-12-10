@@ -181,7 +181,11 @@ public class PhasedArrayRenderer
         float ox = 0.5F + facing.getStepX() * ORIGIN_OUT;
         float oz = 0.5F + facing.getStepZ() * ORIGIN_OUT;
         if (working || blocked) {
+            //? if >=26.4 {
+            /*float fade = animate ? Math.clamp(age / FADE_TICKS, 0.0F, 1.0F) : 1.0F;
+            *///?} else {
             float fade = animate ? Mth.clamp(age / FADE_TICKS, 0.0F, 1.0F) : 1.0F;
+            //?}
             state.ray.gain = (blocked ? BLOCKED_GAIN : 1.0F) * fade;
             state.ray.coreRgb = PowerRenderHelper.powerColor(0.7F);
             state.ray.sheathRgb = PowerRenderHelper.ARC_LIGHT_RGB;

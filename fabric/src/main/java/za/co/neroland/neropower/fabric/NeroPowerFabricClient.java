@@ -1,7 +1,9 @@
 package za.co.neroland.neropower.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+//?}
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -28,6 +30,32 @@ public final class NeroPowerFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         NeroPowerCommon.LOGGER.info("[NeroPower] Fabric client bootstrap");
+        //? if >=26.4 {
+        /*// 26.4 keeps menu screens in a client registry; one sink registers every NeroPower screen.
+        za.co.neroland.neropower.client.NeroPowerClient.ScreenSink screens =
+                new za.co.neroland.neropower.client.NeroPowerClient.ScreenSink() {
+                    @Override
+                    public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+                            U extends net.minecraft.client.gui.screens.Screen
+                                    & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
+                            net.minecraft.world.inventory.MenuType<? extends M> type,
+                            net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+                        net.minecraft.core.Registry.register(
+                                net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                                net.minecraft.resources.ResourceKey.create(
+                                        net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                                        net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                                constructor);
+                    }
+                };
+        screens.register(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
+        screens.register(StorageContent.BATTERY_CELL_MENU.get(), BatteryCellScreen::new);
+        screens.register(StorageContent.BATTERY_BANK_CONTROLLER_MENU.get(), BankControllerScreen::new);
+        screens.register(BeamContent.BEAM_MENU.get(), BeamScreen::new);
+        screens.register(EnvironmentalContent.RTG_MENU.get(), RtgScreen::new);
+        screens.register(EnvironmentalContent.STIRLING_MENU.get(), StirlingScreen::new);
+        za.co.neroland.neropower.client.NeroPowerClient.registerScreens(screens);
+        *///?} else {
         MenuScreens.register(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
         MenuScreens.register(StorageContent.BATTERY_CELL_MENU.get(), BatteryCellScreen::new);
         MenuScreens.register(StorageContent.BATTERY_BANK_CONTROLLER_MENU.get(), BankControllerScreen::new);
@@ -46,13 +74,31 @@ public final class NeroPowerFabricClient implements ClientModInitializer {
                         MenuScreens.register(type, constructor);
                     }
                 });
+        //?}
 
         registerFluidRendering();
         register040();
+        //? if >=26.4 {
+        /*za.co.neroland.neropower.client.PowerItemProperties.selectTypes((id, type) ->
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                        id, type));
+        *///?}
 
         // Machine BERs through the shared cross-loader seam (NeroTech / Nerospace pattern).
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
-            //? if >=1.21.9 {
+            //? if >=26.4 {
+            /*@Override
+            public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                    BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                        provider);
+            }
+            *///?} else if >=1.21.9 {
             @Override
             public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
@@ -108,8 +154,13 @@ public final class NeroPowerFabricClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
                 net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT,
                 net.minecraft.resources.Identifier.fromNamespaceAndPath(NeroPowerCommon.MOD_ID, "geiger_hud"),
+                //? if >=26.4 {
+                /*graphics -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
+                        graphics.deltaTracker().getGameTimeDeltaPartialTick(false)));
+                *///?} else {
                 (graphics, delta) -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
                         delta.getGameTimeDeltaPartialTick(false)));
+                //?}
         //?} else {
         /*for (net.minecraft.world.level.block.Block b : cutout) {
             net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(b,
