@@ -6,8 +6,8 @@ Player- and contributor-facing documentation for **NeroPower**, an optional powe
 > **Version:** `0.9.0`. Keep this wiki updated alongside code changes (see the
 > repository's contributor notes).
 
-Minecraft 1.20 through 26.4 runs on Fabric, every line but 1.20.5 and 26.4 on Forge, and 1.20.2 onwards
-on NeoForge (1.21.3, 26.1, 26.1.1 and 26.4 included). Forge has not released 26.4 yet. NeoForge 1.20.3, 1.20.5, 26.1 and 26.1.1 use beta loaders.
+Minecraft 1.20 through 26.4 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards
+on NeoForge (1.21.3, 26.1, 26.1.1 and 26.4 included). NeoForge 1.20.3, 1.20.5, 26.1 and 26.1.1 use beta loaders.
 Minecraft 1.20 through 1.20.4 uses Java 17. Later 1.20 builds use Java 21.
 
 All builds require **NeroTech 0.14.0** or newer (below 1.0) and
