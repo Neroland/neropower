@@ -13,7 +13,7 @@
   when all 57 cells and their `ecjCheck` build green.
 - Mod id: **`neropower`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neropower`. Author: **Neroland**.
-- Version: **0.10.1** (`mod_version`; last release 0.9.0). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
+- Version: **0.10.2** (`mod_version`; last release 0.9.0). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
   map rule under "Safety rules"); written, not yet built. 0.8.0 added the **Power House** for NeroColonies
   (built on the 26.3 cells and NeoForge 1.21.1, tests and `ecjCheck` green; not run in a client): data only, three blueprint levels under `data/neropower/nerocolonies/blueprints/`
   and a tending file under `data/neropower/nerocolonies/tending/` (RTG fuel line; Basic Battery Cells as power
