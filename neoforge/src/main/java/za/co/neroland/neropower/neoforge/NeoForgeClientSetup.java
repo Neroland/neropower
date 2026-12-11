@@ -71,17 +71,21 @@ public final class NeoForgeClientSetup {
                         event.registerSpriteSet(type, factory::apply)));
         //?}
         //? if >=1.20.5 {
+        //? if >=26.4 {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
+                event.registerBelow(net.neoforged.neoforge.client.gui.VanillaHudLayers.CHAT,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                                za.co.neroland.neropower.NeroPowerCommon.MOD_ID, "geiger_hud"),
+                        graphics -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
+                                graphics.deltaTracker().getGameTimeDeltaPartialTick(false))));
+        *///?} else {
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) ->
                 event.registerBelow(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CHAT,
                         net.minecraft.resources.Identifier.fromNamespaceAndPath(
                                 za.co.neroland.neropower.NeroPowerCommon.MOD_ID, "geiger_hud"),
-                        //? if >=26.4 {
-                        /*graphics -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
-                                graphics.deltaTracker().getGameTimeDeltaPartialTick(false))));
-                        *///?} else {
                         (graphics, delta) -> za.co.neroland.neropower.client.NeroPowerClient.hud(graphics,
                                 delta.getGameTimeDeltaPartialTick(false))));
-                        //?}
+        //?}
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
                         za.co.neroland.neropower.client.NeroPowerClient.clientTick());
