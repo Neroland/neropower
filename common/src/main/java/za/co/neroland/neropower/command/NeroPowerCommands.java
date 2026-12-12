@@ -3,6 +3,7 @@ package za.co.neroland.neropower.command;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -83,18 +84,9 @@ public final class NeroPowerCommands {
         int stops = GalleryPlan.create(true).tourStops().size();
         dispatcher.register(
                 Commands.literal("neropower")
-                        .requires(src -> src.getPlayer() != null
-                                //? if >=1.21.6 {
-                                //? if >=26.4 {
-                                /*&& Commands.hasPermission(
-                                        new net.minecraft.server.permissions.PermissionCheck.Require(
-                                        net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(src))
-                                *///?} else {
-                                && Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src))
-                                //?}
-                                //?} else {
-                                /*&& src.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                *///?}
+                        // Permission only: Minecraft 26.4 accepts nothing else in requires(...). The
+                        // player check runs in each subcommand.
+                        .requires(gamemasters())
                         .then(Commands.literal("gallery")
                                 .executes(ctx -> runSafely(ctx.getSource(), "gallery",
                                         () -> buildGallery(ctx.getSource())))
@@ -110,13 +102,41 @@ public final class NeroPowerCommands {
                                                                 IntegerArgumentType.getInteger(ctx, "stop")))))))
                         // Operator tick-time probe (same gamemaster gate; works in survival too).
                         .then(Commands.literal("budget")
-                                .executes(ctx -> budgetReport(ctx.getSource()))
+                                .executes(ctx -> playerOnly(ctx.getSource(), () -> budgetReport(ctx.getSource())))
                                 .then(Commands.literal("start")
-                                        .executes(ctx -> budgetStart(ctx.getSource(), BudgetProbe.DEFAULT_TICKS))
+                                        .executes(ctx -> playerOnly(ctx.getSource(),
+                                                () -> budgetStart(ctx.getSource(), BudgetProbe.DEFAULT_TICKS)))
                                         .then(Commands.argument("ticks",
                                                         CommandArguments.integer(1, BudgetProbe.MAX_TICKS))
-                                                .executes(ctx -> budgetStart(ctx.getSource(),
-                                                        IntegerArgumentType.getInteger(ctx, "ticks")))))));
+                                                .executes(ctx -> playerOnly(ctx.getSource(),
+                                                        () -> budgetStart(ctx.getSource(),
+                                                                IntegerArgumentType.getInteger(ctx, "ticks"))))))));
+    }
+
+    /**
+     * The gamemaster permission check (the same one Core's commands use). On 26.4 this must be vanilla's
+     * {@code PermissionProviderCheck}: Minecraft and Fabric refuse any other predicate in {@code requires}.
+     */
+    private static Predicate<CommandSourceStack> gamemasters() {
+        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
+        *///?} else {
+        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        //?}
+        //?} else {
+        /*return src -> src.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        *///?}
+    }
+
+    /** Runs {@code body} for a player source; anything else is refused (the command is player-only). */
+    private static int playerOnly(CommandSourceStack source, CommandBody body) {
+        if (source.getPlayer() == null) {
+            source.sendFailure(Component.translatable("command.neropower.gallery.player_only"));
+            return 0;
+        }
+        return body.run();
     }
 
     /** Open a sampling window. */
