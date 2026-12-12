@@ -1,5 +1,8 @@
 package za.co.neroland.neropower.environmental;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,6 +11,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 import za.co.neroland.neropower.menu.GaugeTail;
 import za.co.neroland.neropower.menu.GaugeTailMenu;
@@ -58,5 +62,11 @@ public class StirlingMenu extends MachineMenu implements GaugeTailMenu {
     @Override
     public GaugeTail gaugeTail() {
         return this.gaugeTail;
+    }
+
+    /** Upgrade slot hint: Speed only: Speed draws more heat per tick; nothing else scales. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.speedOnly();
     }
 }

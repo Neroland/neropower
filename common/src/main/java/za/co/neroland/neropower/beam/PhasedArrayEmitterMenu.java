@@ -1,5 +1,8 @@
 package za.co.neroland.neropower.beam;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -11,6 +14,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 import za.co.neroland.neropower.menu.GaugeTail;
 import za.co.neroland.neropower.menu.GaugeTailMenu;
@@ -111,5 +115,11 @@ public class PhasedArrayEmitterMenu extends MachineMenu implements GaugeTailMenu
     @Override
     public GaugeTail gaugeTail() {
         return this.gaugeTail;
+    }
+
+    /** Upgrade slot hint: No module changes this machine, so the slots say so. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

@@ -503,7 +503,6 @@
   "gui.neropower.gauge.fission.breed_runs": "Runs only while the core runs",
   "gui.neropower.gauge.fission.breeding": "Breeding",
   "gui.neropower.gauge.fission.cryo": "Cryo-fed: safe band widened by %s",
-  "gui.neropower.gauge.fission.economizer_slot": "Takes a Fuel Economizer (slower burn-up, a little less output) or any module",
   "gui.neropower.gauge.fission.mode_fallback": "No steam port in the shell: running in direct mode",
   "gui.neropower.gauge.fission.mode_hot": "Cool the core before switching",
   "gui.neropower.gauge.fission.mode_needs_port": "Needs a Reactor Steam Port in the shell",

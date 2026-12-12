@@ -1,5 +1,8 @@
 package za.co.neroland.neropower.backend;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,6 +11,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 import za.co.neroland.neropower.menu.GaugeTail;
 import za.co.neroland.neropower.menu.GaugeTailMenu;
@@ -75,5 +79,11 @@ public class VitrifierMenu extends MachineMenu implements GaugeTailMenu {
     @Override
     public GaugeTail gaugeTail() {
         return this.gaugeTail;
+    }
+
+    /** Upgrade slot hint: Speed, Efficiency and Heat Sink: it works faster, draws less and throttles on heat; it does not pollute. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.cleanWorker();
     }
 }

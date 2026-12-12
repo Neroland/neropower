@@ -299,8 +299,6 @@ public class FissionCoreScreen extends PowerMachineScreen<FissionCoreMenu> {
             shellTooltip(lines);
         } else if (overEmptySlot(mx, my, FissionCoreBlockEntity.BLANKET_IN)) {
             lines.add(GaugeTooltips.tr("fission.pallurite_slot"));
-        } else if (overEmptySlot(mx, my, FissionCoreBlockEntity.MACHINE_SLOTS + 3)) {
-            lines.add(GaugeTooltips.tr("fission.economizer_slot"));
         } else if (overLines(mx, my, 8, S_Y, 9, 0, 0, LINE_W)) {
             lines.add(GaugeTooltips.tr("status"));
             lines.add(stallLine());

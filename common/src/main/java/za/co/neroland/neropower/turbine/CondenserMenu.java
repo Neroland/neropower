@@ -1,5 +1,8 @@
 package za.co.neroland.neropower.turbine;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,6 +11,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
+import za.co.neroland.nerotech.menu.UpgradeSlotHints;
 
 import za.co.neroland.neropower.menu.GaugeTail;
 import za.co.neroland.neropower.menu.GaugeTailMenu;
@@ -110,5 +114,11 @@ public class CondenserMenu extends MachineMenu implements GaugeTailMenu {
 
     public int sink() {
         return extraValue(EXTRA_SINK);
+    }
+
+    /** Upgrade slot hint: No module changes this machine, so the slots say so. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeSlotHints.noEffect();
     }
 }

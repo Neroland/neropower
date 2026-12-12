@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-12
+
+### Added
+
+- Hovering an empty upgrade slot shows which modules the machine accepts: Speed Modules and the Fuel Economizer
+  on the Fission Core, the Governor Module on the Turbine Helm, Speed Modules on the RTG and the Stirling Generator,
+  Speed and Efficiency Modules and the Heat Sink Module on the Vitrifier, and the Heat Sink Module on the Load Bank.
+  Every other machine (fuel and betavoltaic cells, condenser, beam endpoints, splitter and phased array, dry cask,
+  spent fuel rack, storage, circuit breaker, power monitor, reactor control computer) says no module changes it.
+
+### Changed
+
+- The Fission Core's old "economizer slot" readout is replaced by the upgrade slot hint.
+- Requires Neroland Core 1.35.0 and NeroTech 0.17.0.
+- Dependencies: NeoForge 26.4.0.24-beta.
+
 ## [0.10.4] - 2026-12-11
 
 ### Fixed
