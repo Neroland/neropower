@@ -47,6 +47,13 @@ overspeeds. See [Steam Plant](Steam-Plant.md#spin-up-overspeed-and-the-governor-
 A Fission Core upgrade. Rods burn up a quarter slower and give a tenth less power, about 20 % more over
 a rod's life. See [Fuel Lines](Fuel-Lines.md#the-fuel-economizer).
 
+### Upgrade slots
+
+Hover an empty upgrade slot in any NeroPower machine to see which modules it uses. The Fission Core takes
+Speed Modules and the Fuel Economizer, the Turbine Helm the Governor Module, the RTG and the Stirling
+Generator Speed Modules, the Vitrifier Speed and Efficiency Modules and NeroTech's Heat Sink Module, and the
+Load Bank the Heat Sink Module. Every other machine says that no module changes it.
+
 ### Also useful
 
 - NeroTech's **Configurator** links beam endpoints (transmitters, relays, splitters, phased arrays).

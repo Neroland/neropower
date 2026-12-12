@@ -1,11 +1,17 @@
 package za.co.neroland.neropower.fission;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
+
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
@@ -208,5 +214,12 @@ public class FissionCoreMenu extends MachineMenu implements GaugeTailMenu {
     @Override
     public GaugeTail gaugeTail() {
         return this.gaugeTail;
+    }
+
+    /** Upgrade slot hint: Speed Module and the Fuel Economizer: the core's work rate scales with Speed; the Economizer is NeroPower's own module. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeHints.builder().accepts(UpgradeType.SPEED)
+                .accepts(Component.translatable("item.neropower.fuel_economizer")).build();
     }
 }

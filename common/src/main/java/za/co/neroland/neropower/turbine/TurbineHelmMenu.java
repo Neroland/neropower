@@ -1,5 +1,8 @@
 package za.co.neroland.neropower.turbine;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -7,6 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
+
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
 
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
 import za.co.neroland.nerotech.menu.MachineMenu;
@@ -60,7 +65,7 @@ public class TurbineHelmMenu extends MachineMenu implements GaugeTailMenu {
         captureStatsTarget(playerInventory);
         int upgrades = this.totalNonPlayer - this.machineSlots;
         for (int i = 0; i < upgrades; i++) {
-            this.addSlot(new PredicateSlot(this.container, this.machineSlots + i, UPGRADE_X + (i % 2) * 18,
+            this.addSlot(createUpgradeSlot(this.machineSlots + i, UPGRADE_X + (i % 2) * 18,
                     UPGRADE_Y + (i / 2) * 18));
         }
         for (int row = 0; row < 3; row++) {
@@ -234,5 +239,11 @@ public class TurbineHelmMenu extends MachineMenu implements GaugeTailMenu {
 
     public int stallCause() {
         return extraValue(EXTRA_STALL);
+    }
+
+    /** Upgrade slot hint: The Governor Module is the only module the helm reads. */
+    @Override
+    protected List<Component> upgradeSlotHint() {
+        return UpgradeHints.builder().accepts(Component.translatable("item.neropower.governor_module")).build();
     }
 }
