@@ -1,23 +1,164 @@
 {
   "prefix": "neropower",
-  "origin": { "pos": [0.5, 200.0, 20.5], "yaw": 180.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      20.5
+    ],
+    "yaw": 180.0,
+    "pitch": 0.0
+  },
   "setup": [
     "wait 10",
+    "time set noon",
     "/neropower gallery",
     "wait 40",
     "kill @e[type=minecraft:armor_stand,distance=..80]",
     "wait 100"
   ],
   "shots": [
-    { "slug": "reactor_and_turbine", "camera": [-4.0, 206.0, 20.0], "yaw": 138.8, "pitch": 18.8, "settleTicks": 100 },
-    { "slug": "power_station_overview", "camera": [0.5, 216.0, 34.0], "yaw": 180.0, "pitch": 25.0 },
-    { "slug": "breeder_reactor", "camera": [-3.0, 204.5, 1.0], "yaw": 123.7, "pitch": 19.0 },
-    { "slug": "storage_ring", "camera": [12.5, 206.0, 18.5], "yaw": 180.0, "pitch": 34.0 },
-    { "slug": "circuit_breakers", "camera": [11.0, 202.0, 5.5], "yaw": 180.0, "pitch": 14.0 },
-    { "slug": "beam_yard_night", "commands": ["time set midnight"], "camera": [17.0, 209.0, 24.0], "yaw": -160.0, "pitch": 15.8, "settleTicks": 80 },
-    { "slug": "waste_line", "commands": ["time set noon"], "camera": [-2.5, 207.0, -32.0], "yaw": 0.0, "pitch": 30.0 },
-    { "slug": "generators_and_cells", "camera": [10.0, 201.0, 24.5], "yaw": 180.0, "pitch": 11.0 },
-    { "slug": "reactor_screen", "camera": [-5.5, 203.0, 9.5], "yaw": 90.0, "pitch": 10.0, "open": [-8, 204, 9] },
-    { "slug": "storage_ring_screen", "camera": [11.5, 201.0, 14.5], "yaw": 180.0, "pitch": 20.0, "open": [11, 201, 12] }
+    {
+      "slug": "reactor_and_turbine",
+      "camera": [
+        -4.0,
+        206.0,
+        20.0
+      ],
+      "yaw": 138.8,
+      "pitch": 18.8,
+      "settleTicks": 100,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "power_station_overview",
+      "camera": [
+        0.5,
+        222.0,
+        30.0
+      ],
+      "yaw": 180.0,
+      "pitch": 35.0,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "breeder_reactor",
+      "camera": [
+        -3.0,
+        204.5,
+        1.0
+      ],
+      "yaw": 123.7,
+      "pitch": 19.0,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "storage_ring",
+      "camera": [
+        12.5,
+        206.0,
+        18.5
+      ],
+      "yaw": 180.0,
+      "pitch": 34.0,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "circuit_breakers",
+      "camera": [
+        10.0,
+        201.0,
+        5.0
+      ],
+      "yaw": 180.0,
+      "pitch": 6.0,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "beam_yard",
+      "commands": [
+        "time set noon"
+      ],
+      "camera": [
+        18.5,
+        207.0,
+        13.0
+      ],
+      "yaw": -150.0,
+      "pitch": 24.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "waste_line",
+      "commands": [
+        "time set noon"
+      ],
+      "camera": [
+        -2.5,
+        210.0,
+        -24.0
+      ],
+      "yaw": 0.0,
+      "pitch": 42.0
+    },
+    {
+      "slug": "generators_and_cells",
+      "camera": [
+        10.0,
+        201.0,
+        23.0
+      ],
+      "yaw": 180.0,
+      "pitch": 18.0,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "reactor_screen",
+      "camera": [
+        -5.5,
+        203.0,
+        9.5
+      ],
+      "yaw": 90.0,
+      "pitch": 10.0,
+      "open": [
+        -8,
+        204,
+        9
+      ],
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "storage_ring_screen",
+      "camera": [
+        11.5,
+        201.0,
+        14.5
+      ],
+      "yaw": 180.0,
+      "pitch": 20.0,
+      "open": [
+        11,
+        201,
+        12
+      ],
+      "commands": [
+        "time set noon"
+      ]
+    }
   ]
 }
