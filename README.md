@@ -48,7 +48,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 
 ## Building
 
-Minecraft 1.20 through 26.4 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards
+Minecraft 1.20 through 26.4.1 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards
 on NeoForge (1.21.3, 26.1 and 26.1.1 included). NeoForge 1.20.3, 1.20.5, 26.1 and 26.1.1 use beta loaders.
 Minecraft 1.20 through 1.20.4 uses Java 17. Later 1.20 builds use Java 21.
 
