@@ -10,7 +10,7 @@
   NeroTech lacks — fission with a fuel cycle, a staged failure model, tiered pooled storage, beamed
   transmission, RTG and Stirling generators. It never renames or moves a NeroTech block.
 - Design record: `docs/DESIGN.md`. What each release shipped: `CHANGELOG.md`. A change is done only
-  when all 57 cells and their `ecjCheck` build green.
+  when all 60 cells and their `ecjCheck` build green.
 - Mod id: **`neropower`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neropower`. Author: **Neroland**.
 - Version: **0.11.0** (`mod_version`; last release 0.10.4). 0.11.0 adds upgrade slot hover hints (each menu's `upgradeSlotHint()`). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
@@ -31,8 +31,8 @@
   Packages first.
 - Nerospace is never a build dependency: planet traits arrive through NeroTech's `api.PlanetApi` /
   `api.Atmosphere`, Nerospace resources only through optional tags.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
-  1.20.5, which Forge has not released), and Fabric** → **57 cells**, the same matrix as Neroland Core and NeroTech (the source is written for 26.x; older lines use `//?` blocks and the
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
+  1.20.5, which Forge has not released), and Fabric** → **60 cells**, the same matrix as Neroland Core and NeroTech (the source is written for 26.x; older lines use `//?` blocks and the
   `legacyRenames` list in `stonecutter.gradle.kts`). **Java 25** for 26.x, **Java 21** for 1.21.x. Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Working rules
