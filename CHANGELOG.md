@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-20
+
+### Fixed
+
+- The Minecraft 26.4.1 builds now build against NeroTech's own 26.4.1 release.
+
+### Changed
+
+- Requires NeroTech 0.18.0.
+
 ## [0.12.0] - 2026-12-20
 
 ### Added
