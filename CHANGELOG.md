@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-21
+
+### Fixed
+
+- On Forge 26.1 and later, when another mod stops loading, Forge's error screen now shows that mod's error instead of
+  a "Registry Object not present: neropower:steam" crash from NeroPower's fluid models.
+
+### Changed
+
+- Requires Neroland Core 1.37.1.
+
 ## [0.12.1] - 2026-12-20
 
 ### Fixed
