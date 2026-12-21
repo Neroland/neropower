@@ -220,6 +220,14 @@ public final class ForgeClientSetup {
     //? if >=26.1 {
     private static void onBakeFluidModels(net.minecraftforge.client.event.ModelEvent.BakeFluidModels event) {
         for (za.co.neroland.neropower.fluid.FluidSpec spec : za.co.neroland.neropower.fluid.FluidSpec.values()) {
+            // BakeFluidModels is on Forge's global bus, so it also fires on the resource reload behind Forge's
+            // mod-loading error screen, after loading stopped before NeroPower's DeferredRegisters were flushed.
+            // RegistryObject.get() then throws "Registry Object not present" and hides the real error. Bake only
+            // fluids that are in the registry (MC-NEROPOWER-3).
+            if (!net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(net.minecraft.resources.Identifier
+                    .fromNamespaceAndPath(za.co.neroland.neropower.NeroPowerCommon.MOD_ID, spec.id()))) {
+                continue;
+            }
             net.minecraft.client.resources.model.sprite.Material still = new net.minecraft.client.resources.model.sprite.Material(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath(za.co.neroland.neropower.NeroPowerCommon.MOD_ID, spec.stillTexture()));
             net.minecraft.client.resources.model.sprite.Material flow = new net.minecraft.client.resources.model.sprite.Material(
