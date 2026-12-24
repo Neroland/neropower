@@ -69,10 +69,10 @@ public final class PowerRenderHelper {
      */
     public static int powerColor(float fraction) {
         //? if >=26.4 {
-        /*float f = Math.clamp(fraction, 0.0F, 1.0F) * 3.0F;
-        *///?} else {
-        float f = Mth.clamp(fraction, 0.0F, 1.0F) * 3.0F;
-        //?}
+        float f = Math.clamp(fraction, 0.0F, 1.0F) * 3.0F;
+        //?} else {
+        /*float f = Mth.clamp(fraction, 0.0F, 1.0F) * 3.0F;
+        *///?}
         int[] from;
         int[] to;
         float t;
@@ -95,10 +95,10 @@ public final class PowerRenderHelper {
     /** The battery charge lerp: 0 → red, 0.5 → amber, 1 → green (packed 0xRRGGBB). */
     public static int chargeColor(float fraction) {
         //? if >=26.4 {
-        /*float f = Math.clamp(fraction, 0.0F, 1.0F);
-        *///?} else {
-        float f = Mth.clamp(fraction, 0.0F, 1.0F);
-        //?}
+        float f = Math.clamp(fraction, 0.0F, 1.0F);
+        //?} else {
+        /*float f = Mth.clamp(fraction, 0.0F, 1.0F);
+        *///?}
         int[] from = f < 0.5F ? C_RED : C_AMBER;
         int[] to = f < 0.5F ? C_AMBER : C_GREEN;
         float t = f < 0.5F ? f * 2.0F : (f - 0.5F) * 2.0F;
@@ -115,10 +115,10 @@ public final class PowerRenderHelper {
     /** Scale a packed 0xRRGGBB by {@code factor} (0..1) — dimming for idle-hot / shimmer. */
     public static int dim(int rgb, float factor) {
         //? if >=26.4 {
-        /*float f = Math.clamp(factor, 0.0F, 1.0F);
-        *///?} else {
-        float f = Mth.clamp(factor, 0.0F, 1.0F);
-        //?}
+        float f = Math.clamp(factor, 0.0F, 1.0F);
+        //?} else {
+        /*float f = Mth.clamp(factor, 0.0F, 1.0F);
+        *///?}
         return ((int) (red(rgb) * f) << 16) | ((int) (green(rgb) * f) << 8) | (int) (blue(rgb) * f);
     }
 
@@ -150,10 +150,10 @@ public final class PowerRenderHelper {
         if (yRot != 0.0F) {
             poseStack.translate(0.5F, 0.0F, 0.5F);
             //? if >=26.3 {
-            /*poseStack.rotate(Axis.YP.rotationDegrees(-yRot));
-            *///?} else {
-            poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
-            //?}
+            poseStack.rotate(Axis.YP.rotationDegrees(-yRot));
+            //?} else {
+            /*poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
+            *///?}
             poseStack.translate(-0.5F, 0.0F, -0.5F);
         }
     }
@@ -397,10 +397,10 @@ public final class PowerRenderHelper {
      */
     public static void lampExtract(Lamp lamp, int readout, boolean peak, Level level, float partialTick) {
         //? if >=26.4 {
-        /*lamp.readout = Math.clamp(readout, READOUT_REST, READOUT_FAIL);
-        *///?} else {
-        lamp.readout = Mth.clamp(readout, READOUT_REST, READOUT_FAIL);
-        //?}
+        lamp.readout = Math.clamp(readout, READOUT_REST, READOUT_FAIL);
+        //?} else {
+        /*lamp.readout = Mth.clamp(readout, READOUT_REST, READOUT_FAIL);
+        *///?}
         lamp.peak = peak;
         lamp.animate = MachineSettings.renderAnimationsEnabled();
         if (level == null) {
@@ -479,10 +479,10 @@ public final class PowerRenderHelper {
     /** Linear blend of two packed colours ({@code t} clamped to 0..1). */
     public static int lerpColor(float t, int from, int to) {
         //? if >=26.4 {
-        /*float f = Math.clamp(t, 0.0F, 1.0F);
-        *///?} else {
-        float f = Mth.clamp(t, 0.0F, 1.0F);
-        //?}
+        float f = Math.clamp(t, 0.0F, 1.0F);
+        //?} else {
+        /*float f = Mth.clamp(t, 0.0F, 1.0F);
+        *///?}
         int r = (int) Mth.lerp(f, red(from), red(to));
         int g = (int) Mth.lerp(f, green(from), green(to));
         int b = (int) Mth.lerp(f, blue(from), blue(to));

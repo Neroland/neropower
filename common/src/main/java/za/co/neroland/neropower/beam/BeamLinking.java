@@ -193,12 +193,12 @@ public final class BeamLinking {
     private static boolean isGamemaster(ServerPlayer player) {
         //? if >=1.21.6 {
         //? if >=26.4 {
-        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .test(player.createCommandSourceStack());
-        *///?} else {
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack());
-        //?}
+        //?} else {
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack());
+        *///?}
         //?} else {
         /*return player.createCommandSourceStack().hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
