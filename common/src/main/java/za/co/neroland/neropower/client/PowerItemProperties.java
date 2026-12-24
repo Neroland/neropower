@@ -40,8 +40,8 @@ public final class PowerItemProperties {
             return;
         }
         registered = true;
-        //? if >=26.4 {
         // 26.4: the select property types are a client registry; each loader fills it through selectTypes.
+        //? if >=26.4 {
         //?} else if >=1.21.4 {
         /*put(GEIGER_FRAME, GeigerFrame.TYPE);
         put(DOSIMETER_STEP, DosimeterStep.TYPE);
