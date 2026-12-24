@@ -217,6 +217,8 @@ public final class GalleryPlan {
         }
     }
 
+    /** Unit 1's turbine breaker, NE/t: well above what its stators can make, so it protects and never throttles. */
+    private static final int TURBINE_BREAKER = 10_000;
     private static final String NP = "neropower:";
 
     // --- zones -------------------------------------------------------------------------------------
@@ -324,7 +326,7 @@ public final class GalleryPlan {
 
         // Generator output: breaker, bank, monitor.
         put(-7, 3, -5, NP + "circuit_breaker", "facing", "east");
-        setup(-7, 3, -5, Kind.BREAKER_LIMIT, "", 2_000);
+        setup(-7, 3, -5, Kind.BREAKER_LIMIT, "", TURBINE_BREAKER);
         put(-6, 2, -5, NP + "battery_cell_elite");
         put(-6, 1, -5, NP + "battery_cell_advanced");
         put(-5, 3, -5, NP + "power_monitor", "facing", "east");

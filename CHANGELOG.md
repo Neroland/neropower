@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The creative inventory no longer crashes when a Forge client joins a server without NeroPower.
+- The gallery's reactor turbine no longer trips its own breaker at full output.
 
 ## [0.12.3] - 2026-12-24
 
