@@ -86,10 +86,10 @@ public class MomentumWheelRenderer
         state.lod = distance <= FULL_DETAIL ? LOD_FULL : distance <= REDUCED_DETAIL ? LOD_REDUCED : LOD_NONE;
         PowerRenderHelper.lampExtract(state.lamp, wheel.readoutCode(), false, level, partialTick);
         //? if >=26.4 {
-        /*int bucket = Math.clamp(wheel.chargeBucket(), 0, 20);
-        *///?} else {
-        int bucket = Mth.clamp(wheel.chargeBucket(), 0, 20);
-        //?}
+        int bucket = Math.clamp(wheel.chargeBucket(), 0, 20);
+        //?} else {
+        /*int bucket = Mth.clamp(wheel.chargeBucket(), 0, 20);
+        *///?}
         state.blur = bucket >= BLUR_BUCKET && state.lamp.animate;
         // Explicit null check (not folded into a flag) so ecj's null-flow analysis can track it.
         if (level == null || !state.lamp.animate) {
@@ -130,10 +130,10 @@ public class MomentumWheelRenderer
         poseStack.pushPose();
         poseStack.translate(0.0F, CENTRE, CENTRE);
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.XP.rotationDegrees(state.angle));
-        *///?} else {
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.angle));
-        //?}
+        poseStack.rotate(Axis.XP.rotationDegrees(state.angle));
+        //?} else {
+        /*poseStack.mulPose(Axis.XP.rotationDegrees(state.angle));
+        *///?}
         collector.order(1).submitCustomGeometry(poseStack,
                 RenderTypes.entityCutout(state.blur ? BLUR_TEX : RIM_TEX), (pose, c) -> {
                     disc(c, pose, light, DISC_X0, -1.0F);

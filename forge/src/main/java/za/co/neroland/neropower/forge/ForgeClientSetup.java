@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 //? if <26.4 {
-import net.minecraftforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.minecraftforge.client.event.EntityRenderersEvent;
+*///?}
 //? if >=1.21.6 {
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 //?} else {
@@ -34,7 +34,7 @@ public final class ForgeClientSetup {
     }
 
     //? if >=26.4 {
-    /*public static void init(BusGroup modBusGroup) {
+    public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         net.minecraftforge.client.event.ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
         // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
@@ -43,6 +43,11 @@ public final class ForgeClientSetup {
                 net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
                     if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
                         registerParticles();
+                        // The Geiger Counter and Dosimeter Badge item models name these; item models parse during the
+                        // first resource load, before client setup.
+                        za.co.neroland.neropower.client.PowerItemProperties.selectTypes((id, type) -> registerClient(
+                                net.minecraft.client.core.registries.BuiltInClientRegistries
+                                        .SELECT_ITEM_MODEL_PROPERTY_TYPE, id, type));
                     }
                 });
         net.minecraftforge.client.event.AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
@@ -50,8 +55,8 @@ public final class ForgeClientSetup {
                 za.co.neroland.neropower.client.NeroPowerClient.clientTick());
         za.co.neroland.neropower.client.NeroPowerClient.init();
     }
-    *///?} else if >=1.21.9 {
-    public static void init(BusGroup modBusGroup) {
+    //?} else if >=1.21.9 {
+    /*public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         //? if >=26.1 {
@@ -63,7 +68,7 @@ public final class ForgeClientSetup {
                 za.co.neroland.neropower.client.NeroPowerClient.clientTick());
         za.co.neroland.neropower.client.NeroPowerClient.init();
     }
-    //?}
+    *///?}
     //? if >=1.21.6 && <1.21.9 {
     /*public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
@@ -105,7 +110,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*// 26.4 keeps screens, renderers and particle providers in client registries. Forge 26.4 freezes them before
+    // 26.4 keeps screens, renderers and particle providers in client registries. Forge 26.4 freezes them before
     // mods load and fires no register event for them, so each registry is opened just long enough to add this
     // mod's entries.
     @SuppressWarnings("unchecked")
@@ -173,13 +178,13 @@ public final class ForgeClientSetup {
             throw new IllegalStateException("Could not register NeroPower's particle providers", e);
         }
     }
-    *///?} else {
-    /** 0.4.0 particle providers (sprite sets from {@code particles/<id>.json}). */
+    //?} else {
+    /*/^* 0.4.0 particle providers (sprite sets from {@code particles/<id>.json}). ^/
     private static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
         za.co.neroland.neropower.client.particle.PowerParticles.registerAll(
                 (type, factory) -> event.registerSpriteSet(type, factory::apply));
     }
-    //?}
+    *///?}
 
     //? if >=1.20.5 {
     /** The Geiger Counter HUD plate (drawn only while a counter is held). */
@@ -192,7 +197,7 @@ public final class ForgeClientSetup {
     //?}
 
     //? if <26.4 {
-    /** Machine BERs through the shared cross-loader seam (NeroTech / Nerospace pattern). */
+    /*/^* Machine BERs through the shared cross-loader seam (NeroTech / Nerospace pattern). ^/
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
             //? if >=1.21.9 {
@@ -202,15 +207,15 @@ public final class ForgeClientSetup {
                 event.registerBlockEntityRenderer(type, provider);
             }
             //?} else {
-            /*@Override
+            /^@Override
             public <T extends BlockEntity> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> provider) {
                 event.registerBlockEntityRenderer(type, provider);
             }
-            *///?}
+            ^///?}
         });
     }
-    //?}
+    *///?}
 
     /**
      * From 26.1 Forge takes a fluid's sprites from a baked fluid model, registered once per fluid
@@ -243,26 +248,26 @@ public final class ForgeClientSetup {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
         //? if >=26.4 {
-        /*event.enqueueWork(ForgeClientSetup::registerRenderers);
-        *///?}
+        event.enqueueWork(ForgeClientSetup::registerRenderers);
+        //?}
     }
 
     private static void registerScreens() {
         //? if >=26.4 {
-        /*screen(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
+        screen(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
         screen(StorageContent.BATTERY_CELL_MENU.get(), BatteryCellScreen::new);
         screen(StorageContent.BATTERY_BANK_CONTROLLER_MENU.get(), BankControllerScreen::new);
         screen(BeamContent.BEAM_MENU.get(), BeamScreen::new);
         screen(EnvironmentalContent.RTG_MENU.get(), RtgScreen::new);
         screen(EnvironmentalContent.STIRLING_MENU.get(), StirlingScreen::new);
-        *///?} else {
-        MenuScreens.register(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
+        //?} else {
+        /*MenuScreens.register(FissionContent.FISSION_CORE_MENU.get(), FissionCoreScreen::new);
         MenuScreens.register(StorageContent.BATTERY_CELL_MENU.get(), BatteryCellScreen::new);
         MenuScreens.register(StorageContent.BATTERY_BANK_CONTROLLER_MENU.get(), BankControllerScreen::new);
         MenuScreens.register(BeamContent.BEAM_MENU.get(), BeamScreen::new);
         MenuScreens.register(EnvironmentalContent.RTG_MENU.get(), RtgScreen::new);
         MenuScreens.register(EnvironmentalContent.STIRLING_MENU.get(), StirlingScreen::new);
-        //?}
+        *///?}
         za.co.neroland.neropower.client.NeroPowerClient.registerScreens(
                 new za.co.neroland.neropower.client.NeroPowerClient.ScreenSink() {
                     @Override
@@ -272,10 +277,10 @@ public final class ForgeClientSetup {
                             net.minecraft.world.inventory.MenuType<? extends M> type,
                             net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
                         //? if >=26.4 {
-                        /*screen(type, constructor);
-                        *///?} else {
-                        MenuScreens.register(type, constructor);
-                        //?}
+                        screen(type, constructor);
+                        //?} else {
+                        /*MenuScreens.register(type, constructor);
+                        *///?}
                     }
                 });
     }

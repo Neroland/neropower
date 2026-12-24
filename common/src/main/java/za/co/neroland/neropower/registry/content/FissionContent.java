@@ -10,10 +10,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -56,10 +56,10 @@ public final class FissionContent {
                     .strength(3.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE)));
-                    *///?} else {
-                    .sound(SoundType.STONE)));
-                    //?}
+                    .sound(BlockSoundSets.STONE)));
+                    //?} else {
+                    /*.sound(SoundType.STONE)));
+                    *///?}
 
     /** Sealed heavy-water tank, crafted full; twice graphite's weight per contact. Windowed: no occlusion. */
     public static final RegistryEntry<Block> MODERATOR_TANK = ModBlocks.BLOCKS.register("moderator_tank",
@@ -69,10 +69,10 @@ public final class FissionContent {
                     .strength(3.5F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)
-                    *///?} else {
-                    .sound(SoundType.METAL)
-                    //?}
+                    .sound(BlockSoundSets.METAL)
+                    //?} else {
+                    /*.sound(SoundType.METAL)
+                    *///?}
                     .noOcclusion()));
 
     /** Breeds Pallurite into Kindled Pellets (slots on the core) while the reactor runs; costs reactivity. */
@@ -83,10 +83,10 @@ public final class FissionContent {
                     .strength(3.5F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)));
-                    *///?} else {
-                    .sound(SoundType.METAL)));
-                    //?}
+                    .sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.sound(SoundType.METAL)));
+                    *///?}
 
     /** Control rods tier 2: a stronger throttle. Thin rods in a frame, so non-occluding. */
     public static final RegistryEntry<Block> EUROPIUM_CONTROL_ROD_ASSEMBLY = ModBlocks.BLOCKS.register(
@@ -97,10 +97,10 @@ public final class FissionContent {
                     .strength(3.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)
-                    *///?} else {
-                    .sound(SoundType.METAL)
-                    //?}
+                    .sound(BlockSoundSets.METAL)
+                    //?} else {
+                    /*.sound(SoundType.METAL)
+                    *///?}
                     .noOcclusion()));
 
     // --- wall machines ----------------------------------------------------------------------------

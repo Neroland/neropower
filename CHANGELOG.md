@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Rewritten store page description: shorter, current, with a first-hour guide.
 
+## [0.12.3] - 2026-12-24
+
+### Fixed
+
+- **Forge 26.4 and 26.4.1:** the game no longer crashes while loading with "mipLevels must be at most 4 for a texture
+  of width 8 and height 8". The status lamp textures are now 16x16 and look the same.
+- **Forge 26.4 and 26.4.1:** the Geiger Counter and Dosimeter Badge show their models again instead of the missing-model
+  cube.
+
+### Changed
+
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names. They carry
+  the same values as before.
+- Dependencies: NeoForge 26.4.1.5-beta, Forge 1.20.6-50.2.17, 1.21.1-52.1.22, 1.21.11-61.2.6, 26.1.2-64.1.8,
+  26.2-65.1.10, 26.3-66.1.13 and 26.4.1-68.0.2, Fabric API 0.170.0 for 26.3 and 0.170.1 for 26.4.1.
+- Minecraft 26.4.1 is now the main development target; the other versions are unchanged.
+
 ## [0.12.2] - 2026-12-21
 
 ### Fixed

@@ -115,10 +115,10 @@ public final class QuestHooks {
     static void giveFuelRod(ServerPlayer player) {
         ItemStack rod = new ItemStack(FissionContent.FUEL_ROD.get());
         //? if >=26.3 {
-        /*player.getInventory().placeItemBackInInventory(rod, net.minecraft.util.Prediction.SERVER_ONLY);
-        *///?} else {
-        player.getInventory().placeItemBackInInventory(rod);
-        //?}
+        player.getInventory().placeItemBackInInventory(rod, net.minecraft.util.Prediction.SERVER_ONLY);
+        //?} else {
+        /*player.getInventory().placeItemBackInInventory(rod);
+        *///?}
         player.sendSystemMessage(Component.translatable("message.neropower.fuel_rod_refill"));
     }
 }
