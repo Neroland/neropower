@@ -100,5 +100,8 @@ public final class NeroPowerCommon {
         QuestHooks.init();
         // Event-driven milestone gates (first vitrified log) credited to the operator in the moment.
         za.co.neroland.neropower.progression.MilestoneGates.init();
+        // The exhibit in Neroland Core's Nero Mods Demo world.
+        //? if >=26.3
+        za.co.neroland.neropower.demo.NeroPowerDemoModule.register();
     }
 }

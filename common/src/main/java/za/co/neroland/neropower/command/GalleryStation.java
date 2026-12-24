@@ -28,6 +28,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 //? if >=1.21.6 {
@@ -119,7 +121,7 @@ public final class GalleryStation {
             }
             markExhibits(level, origin, plan);
         }
-        settleCoilShapes(level, origin, plan);
+        settleCoilShapes(level, origin, plan.places());
         for (GalleryPlan.Label label : plan.labelList()) {
             spawnLabel(level, origin, label);
         }
@@ -149,6 +151,54 @@ public final class GalleryStation {
             }
         });
         return placed;
+    }
+
+    /**
+     * Place a few machines that run, for the Nero Mods Demo world: the same steps as {@link #build} without
+     * clearing, labels, checks or the delay. Every machine is marked an exhibit, each controller is ticked once
+     * so its structure forms, then the setup steps run at once. Beams keep their target and no owner at all.
+     */
+    public static void placeExhibit(ServerLevel level, BlockPos origin, List<GalleryPlan.Place> places,
+            List<GalleryPlan.Setup> setups) {
+        for (int phase = GalleryPlan.PHASE_PARTS; phase <= GalleryPlan.PHASE_CONTROLLERS; phase++) {
+            for (GalleryPlan.Place p : places) {
+                BlockState state = p.phase() == phase ? stateOf(p.id(), p.props()) : null;
+                if (state != null) {
+                    level.setBlock(origin.offset(p.dx(), p.dy(), p.dz()), state, Block.UPDATE_ALL);
+                }
+            }
+            markExhibits(level, origin, places);
+        }
+        settleCoilShapes(level, origin, places);
+        for (GalleryPlan.Place p : places) {
+            BlockEntity be = p.phase() == GalleryPlan.PHASE_CONTROLLERS
+                    ? level.getBlockEntity(origin.offset(p.dx(), p.dy(), p.dz())) : null;
+            if (be != null) {
+                tickOnce(level, be);
+            }
+        }
+        for (GalleryPlan.Setup s : setups) {
+            try {
+                apply(level, origin, s);
+                if (level.getBlockEntity(origin.offset(s.dx(), s.dy(), s.dz()))
+                        instanceof BeamTransmitterBlockEntity transmitter) {
+                    transmitter.clearLinkOwner();
+                }
+            } catch (RuntimeException ex) {
+                za.co.neroland.neropower.NeroPowerCommon.LOGGER.warn("[NeroPower] exhibit setup {} failed: {}",
+                        s.kind(), ex.toString());
+            }
+        }
+    }
+
+    private static <T extends BlockEntity> void tickOnce(ServerLevel level, T be) {
+        BlockState state = be.getBlockState();
+        @SuppressWarnings("unchecked")
+        BlockEntityType<T> type = (BlockEntityType<T>) be.getType();
+        BlockEntityTicker<T> ticker = state.getTicker(level, type);
+        if (ticker != null) {
+            ticker.tick(level, be.getBlockPos(), state, be);
+        }
     }
 
     /**
@@ -275,8 +325,8 @@ public final class GalleryStation {
     }
 
     /** Re-run each Storage Ring Coil's shape from its neighbours, now that the whole ring stands. */
-    private static void settleCoilShapes(ServerLevel level, BlockPos origin, GalleryPlan plan) {
-        for (GalleryPlan.Place p : plan.places()) {
+    private static void settleCoilShapes(ServerLevel level, BlockPos origin, List<GalleryPlan.Place> places) {
+        for (GalleryPlan.Place p : places) {
             if (!p.id().endsWith(":smes_coil")) {
                 continue;
             }
@@ -292,8 +342,12 @@ public final class GalleryStation {
     /** Mark every NeroTech-family machine in the box a gallery exhibit (drops any owner and operator). */
     /** Mark the machines at the plan's own positions as exhibits; a machine anywhere else is never touched. */
     static int markExhibits(ServerLevel level, BlockPos origin, GalleryPlan plan) {
+        return markExhibits(level, origin, plan.places());
+    }
+
+    private static int markExhibits(ServerLevel level, BlockPos origin, List<GalleryPlan.Place> places) {
         int marked = 0;
-        for (GalleryPlan.Place p : plan.places()) {
+        for (GalleryPlan.Place p : places) {
             BlockEntity be = level.getBlockEntity(origin.offset(p.dx(), p.dy(), p.dz()));
             if (be != null && Exhibits.mark(be)) {
                 marked++;

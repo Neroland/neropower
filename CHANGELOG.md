@@ -7,9 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
+### Added
+
+- A NeroPower exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  steam reactor driving a turbine, a charged Storage Ring, the small generators, beamed power through a splitter, a
+  Stirling Generator on a hot Load Bank and a spent fuel pool, each with a short sign. It gives off no radiation and
+  cannot melt down.
+
 ### Changed
 
+- Requires Neroland Core 1.37.3.
+- Updated the Neroland build plugins to 0.6.1.
 - Rewritten store page description: shorter, current, with a first-hour guide.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroPower.
+- The gallery's reactor turbine no longer trips its own breaker at full output.
 
 ## [0.12.3] - 2026-12-24
 

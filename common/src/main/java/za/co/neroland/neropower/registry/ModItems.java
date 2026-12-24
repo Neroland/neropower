@@ -85,13 +85,9 @@ public final class ModItems {
         return ITEMS.register(name, key -> new Item(new Item.Properties().setId(key)));
     }
 
-    /** Every NeroPower item as {@link ItemLike}, in display order — drained into NeroPower's creative tab. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> out = new ArrayList<>();
-        for (RegistryEntry<? extends ItemLike> entry : creativeOrder()) {
-            out.add(entry.get());
-        }
-        return out;
+    /** Every NeroPower item in display order, unresolved: {@link ModCreativeTab} resolves each entry on its own. */
+    public static List<RegistryEntry<? extends ItemLike>> creativeContents() {
+        return creativeOrder();
     }
 
     private ModItems() {

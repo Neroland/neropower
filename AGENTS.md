@@ -13,7 +13,9 @@
   when all 60 cells and their `ecjCheck` build green.
 - Mod id: **`neropower`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neropower`. Author: **Neroland**.
-- Version: **0.11.0** (`mod_version`; last release 0.10.4). 0.11.0 adds upgrade slot hover hints (each menu's `upgradeSlotHint()`). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
+- Version: **0.13.0** (`mod_version`). 0.13.0 adds `demo/NeroPowerDemoModule`, the exhibit for Core's Nero Mods Demo
+  world (`>=26.3` only; it places its own machines through `GalleryStation.placeExhibit`, all marked exhibits; every
+  generator there needs a consumer; check it with `:fabric:26.4.1:captureDemo`). 0.11.0 adds upgrade slot hover hints (each menu's `upgradeSlotHint()`). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
   map rule under "Safety rules"); written, not yet built. 0.8.0 added the **Power House** for NeroColonies
   (built on the 26.3 cells and NeoForge 1.21.1, tests and `ecjCheck` green; not run in a client): data only, three blueprint levels under `data/neropower/nerocolonies/blueprints/`
   and a tending file under `data/neropower/nerocolonies/tending/` (RTG fuel line; Basic Battery Cells as power
@@ -22,7 +24,7 @@
   `colony/ColonyBlueprintsTest` checks them. Edit the Python, never the JSON. Only safe blocks (RTG, Basic
   Battery Cell, shielding, Core blocks; never a reactor, steam, coolant, beam or NeroTech block). No Java or
   manifest dependency on NeroColonies; no new block or item.
-- Dependencies: **Neroland Core 1.37.1** (`nerolandcore_version`) and **NeroTech 0.18.0**
+- Dependencies: **Neroland Core 1.37.3** (`nerolandcore_version`) and **NeroTech 0.18.0**
   (`nerotech_version`). Loader ranges are derived from the compiled pins, never hardcoded: NeoForge/Forge
   `[${nerolandcoreVersion},2.0)` and `[${nerotechVersion},1.0)`; Fabric `>=${nerolandcore_version} <2.0.0`
   and `>=${nerotech_version} <1.0.0`. Both are real `implementation` dependencies resolved from mavenLocal
@@ -57,7 +59,7 @@
   `mc_versions` (minus NeoForge 1.20/1.20.1 and Forge 1.20.5) — 57 nodes. `common` is NOT a node — its
   source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins live in
   `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,1.20.1,1.20.2,1.20.3,1.20.4,1.20.5,1.20.6,1.21.1,1.21.3,1.21.4,1.21.5,1.21.8,1.21.10,1.21.11,26.1,26.1.1,26.1.2,26.2,26.3,26.4`.
-- **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
+- **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the 26.4.1 state (the main target, always the newest Minecraft line), and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
   [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,
   `fabric`) and hold only what this mod does differently, through the `neroland { }` extension. Change shared build

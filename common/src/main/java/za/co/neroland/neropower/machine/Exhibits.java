@@ -15,7 +15,7 @@ import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
  * NeroPower adds, through this class: no radiation from an exhibit, no NeroLink event, and no destructive
  * failure action (the ladder still telegraphs; the action is skipped).
  *
- * <p>Only the gallery command calls {@link #mark}. Every check is a cheap instance test.
+ * <p>Only the gallery command and the demo world exhibit call {@link #mark}. Every check is a cheap instance test.
  */
 public final class Exhibits {
 
@@ -36,7 +36,7 @@ public final class Exhibits {
         return is(be);
     }
 
-    /** Mark {@code be} as an exhibit (gallery command only). Returns whether it is a machine that can carry the flag. */
+    /** Mark {@code be} as an exhibit (gallery and demo world only). Returns whether it can carry the flag. */
     public static boolean mark(@Nullable BlockEntity be) {
         if (be instanceof NeroTechMachineBlockEntity machine) {
             machine.markGalleryExhibit();
