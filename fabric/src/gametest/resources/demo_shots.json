@@ -1,0 +1,271 @@
+{
+  "modId": "neropower",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        26
+      ],
+      "target": [
+        18,
+        0,
+        16
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        17.5
+      ],
+      "target": [
+        17,
+        3,
+        17.5
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "reactor",
+      "camera": [
+        8.5,
+        4.5,
+        20
+      ],
+      "target": [
+        8.5,
+        3.5,
+        9
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "turbine",
+      "camera": [
+        1.5,
+        5.5,
+        17
+      ],
+      "target": [
+        5.5,
+        3.5,
+        11
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "ring",
+      "camera": [
+        25,
+        5.5,
+        18.5
+      ],
+      "target": [
+        21.5,
+        2,
+        9
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "small",
+      "camera": [
+        32.5,
+        3.5,
+        18
+      ],
+      "target": [
+        32.5,
+        2.5,
+        10
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "beams",
+      "camera": [
+        11.5,
+        6.5,
+        17
+      ],
+      "target": [
+        11.5,
+        3.8,
+        28
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "beams_side",
+      "camera": [
+        20.5,
+        9,
+        17.5
+      ],
+      "target": [
+        10,
+        3.5,
+        28
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "heat",
+      "camera": [
+        25.5,
+        3.5,
+        17.5
+      ],
+      "target": [
+        25.5,
+        2.3,
+        24
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "waste",
+      "camera": [
+        33.5,
+        5.5,
+        18.5
+      ],
+      "target": [
+        33.5,
+        1.5,
+        25
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "core_screen",
+      "camera": [
+        11.5,
+        4.5,
+        13.5
+      ],
+      "target": [
+        11.5,
+        4.5,
+        10.5
+      ],
+      "open": [
+        11,
+        4,
+        10
+      ]
+    },
+    {
+      "slug": "splitter_screen",
+      "camera": [
+        11.5,
+        4,
+        26.5
+      ],
+      "target": [
+        11.5,
+        4.5,
+        30.5
+      ],
+      "open": [
+        11,
+        4,
+        30
+      ]
+    },
+    {
+      "slug": "ring_screen",
+      "camera": [
+        22.5,
+        3.5,
+        14
+      ],
+      "target": [
+        21.5,
+        1.5,
+        11.5
+      ],
+      "open": [
+        21,
+        1,
+        11
+      ]
+    },
+    {
+      "slug": "stirling_screen",
+      "camera": [
+        25.5,
+        3,
+        20.5
+      ],
+      "target": [
+        25.5,
+        2.5,
+        23.5
+      ],
+      "open": [
+        25,
+        2,
+        23
+      ]
+    },
+    {
+      "slug": "load_screen",
+      "camera": [
+        6.5,
+        4,
+        14.5
+      ],
+      "target": [
+        6.5,
+        3.5,
+        11.9
+      ],
+      "open": [
+        6,
+        3,
+        11
+      ]
+    },
+    {
+      "slug": "wheel_screen",
+      "camera": [
+        33.5,
+        3,
+        14
+      ],
+      "target": [
+        33.5,
+        2.5,
+        11.5
+      ],
+      "open": [
+        33,
+        2,
+        11
+      ]
+    },
+    {
+      "slug": "receiver_load",
+      "camera": [
+        4.5,
+        4,
+        27.5
+      ],
+      "target": [
+        4.5,
+        3.5,
+        30.5
+      ],
+      "open": [
+        4,
+        3,
+        30
+      ]
+    }
+  ]
+}

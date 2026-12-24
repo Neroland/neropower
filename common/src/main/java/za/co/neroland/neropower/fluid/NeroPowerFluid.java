@@ -25,7 +25,7 @@ public class NeroPowerFluid extends Fluid {
     private final FluidSpec spec;
 
     //? if >=26.4 {
-    /*public NeroPowerFluid(FluidSpec spec) {
+    public NeroPowerFluid(FluidSpec spec) {
         this(spec, Fluid.Properties.of());
     }
 
@@ -34,11 +34,11 @@ public class NeroPowerFluid extends Fluid {
         super(properties);
         this.spec = spec;
     }
-    *///?} else {
-    public NeroPowerFluid(FluidSpec spec) {
+    //?} else {
+    /*public NeroPowerFluid(FluidSpec spec) {
         this.spec = spec;
     }
-    //?}
+    *///?}
 
     /** Which of NeroPower's fluids this is. */
     public FluidSpec spec() {
@@ -46,7 +46,7 @@ public class NeroPowerFluid extends Fluid {
     }
 
     //? if >=26.4 {
-    /*// No bucket: Fluid.Properties defaults the bucket to air, so it is never bottled.
+    // No bucket: Fluid.Properties defaults the bucket to air, so it is never bottled.
     @Override
     protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
             Direction direction) {
@@ -57,8 +57,8 @@ public class NeroPowerFluid extends Fluid {
     public boolean isFalling(FluidState state) {
         return false;
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public Item getBucket() {
         return Items.AIR; // never placed, never bottled
     }
@@ -68,7 +68,7 @@ public class NeroPowerFluid extends Fluid {
             Direction direction) {
         return true;
     }
-    //?}
+    *///?}
 
     @Override
     protected Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {

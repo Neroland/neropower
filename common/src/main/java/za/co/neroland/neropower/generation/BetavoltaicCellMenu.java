@@ -94,10 +94,10 @@ public class BetavoltaicCellMenu extends MachineMenu implements GaugeTailMenu {
 
         CapsuleSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.INPUT);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.INPUT);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override

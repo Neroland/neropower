@@ -120,10 +120,10 @@ public class StirlingRenderer
         poseStack.pushPose();
         poseStack.translate(CENTRE, CENTRE, WHEEL_Z);
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.ZP.rotationDegrees(state.angle));
-        *///?} else {
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.angle));
-        //?}
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.angle));
+        //?} else {
+        /*poseStack.mulPose(Axis.ZP.rotationDegrees(state.angle));
+        *///?}
         collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(WHEEL_TEX),
                 (pose, c) -> PowerRenderHelper.face(c, pose, light, tint, 0, 0, -1,
                         -WHEEL_R, -WHEEL_R, 0, 0, 1,

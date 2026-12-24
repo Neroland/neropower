@@ -185,18 +185,18 @@ public final class PowerGuideScreen extends Screen {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractRenderState(GuiGraphicsExtractor extractor) {
         super.extractRenderState(extractor);
         draw(extractor);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(extractor, mouseX, mouseY, partialTick);
         draw(extractor);
     }
-    //?} else {
+    *///?} else {
     /*@Override
     public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         super.render(extractor, mouseX, mouseY, partialTick);

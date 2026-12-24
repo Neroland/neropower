@@ -139,10 +139,10 @@ public class FissionCoreRenderer
         state.shell = state.formed ? core.shellSize() : 0;
         state.mode = core.renderMode();
         //? if >=26.4 {
-        /*state.breedStep = Math.clamp(core.renderBreedStep(), 0, 4);
-        *///?} else {
-        state.breedStep = Mth.clamp(core.renderBreedStep(), 0, 4);
-        //?}
+        state.breedStep = Math.clamp(core.renderBreedStep(), 0, 4);
+        //?} else {
+        /*state.breedStep = Mth.clamp(core.renderBreedStep(), 0, 4);
+        *///?}
         PowerRenderHelper.lampExtract(state.lamp, core.renderReadout(), heat >= 0.9F, level, partialTick);
         state.dress = state.shell >= 3
                 && cameraPos.distanceToSqr(Vec3.atCenterOf(core.getBlockPos())) <= DRESS_RANGE * DRESS_RANGE;
@@ -203,10 +203,10 @@ public class FissionCoreRenderer
                 poseStack.pushPose();
                 poseStack.translate(0.5F, DISC_Y, 0.5F);
                 //? if >=26.3 {
-                /*poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
-                *///?} else {
-                poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
-                //?}
+                poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
+                //?} else {
+                /*poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
+                *///?}
                 collector.order(2).submitCustomGeometry(poseStack, RenderTypes.entityCutout(GLOW_TEX),
                         (pose, c) -> PowerRenderHelper.face(c, pose, light, PowerRenderHelper.CYAN_RGB,
                                 0, 1, 0,

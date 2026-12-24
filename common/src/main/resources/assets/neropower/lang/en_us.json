@@ -1072,5 +1072,21 @@
   "gui.neropower.power_guide.page": "%s / %s",
   "blueprint.neropower.power_house_1": "Power House I",
   "blueprint.neropower.power_house_2": "Power House II",
-  "blueprint.neropower.power_house_3": "Power House III"
+  "blueprint.neropower.power_house_3": "Power House III",
+  "demo.neropower.name": "NeroPower",
+  "demo.neropower.guide.1": "Reactors, turbines, batteries and beams",
+  "demo.neropower.guide.2": "Everything here is running and safe to touch",
+  "demo.neropower.guide.3": "Right-click any machine to open it",
+  "demo.neropower.reactor.title": "Steam reactor and turbine",
+  "demo.neropower.reactor.try": "Open the core, then the Load Bank by the turbine",
+  "demo.neropower.ring.title": "Storage Ring",
+  "demo.neropower.ring.try": "Look at the monitor, then open the coolant tank",
+  "demo.neropower.small.title": "Small generators and fast stores",
+  "demo.neropower.small.try": "Open the wheel to see power flow in and out",
+  "demo.neropower.beams.title": "Power without cables",
+  "demo.neropower.beams.try": "Two beams meet at a lens and feed two receivers",
+  "demo.neropower.heat.title": "Power from heat",
+  "demo.neropower.heat.try": "Open the Stirling Generator next to the hot load",
+  "demo.neropower.waste.title": "Spent fuel pool",
+  "demo.neropower.waste.try": "Hot rods cool here under water, behind glass"
 }

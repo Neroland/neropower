@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
+### Added
+
+- A NeroPower exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  steam reactor driving a turbine, a charged Storage Ring, the small generators, beamed power through a splitter, a
+  Stirling Generator on a hot Load Bank and a spent fuel pool, each with a short sign. It gives off no radiation and
+  cannot melt down.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroPower.
+
 ## [0.12.2] - 2026-12-21
 
 ### Fixed

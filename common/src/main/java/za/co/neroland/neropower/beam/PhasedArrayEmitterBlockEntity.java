@@ -310,10 +310,10 @@ public class PhasedArrayEmitterBlockEntity extends BeamEndpointBlockEntity imple
     /** The client sync tag never carries a target's coordinates or dimension. */
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?}
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?}
         CompoundTag tag = super.getUpdateTag(registries);
         BeamSplitterBlockEntity.stripLinks(tag);
         return tag;

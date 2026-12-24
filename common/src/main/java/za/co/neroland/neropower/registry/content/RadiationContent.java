@@ -19,10 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -143,10 +143,10 @@ public final class RadiationContent {
                     .strength(5.0F, 9.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.NETHERITE_BLOCK)));
-                    *///?} else {
-                    .sound(SoundType.NETHERITE_BLOCK)));
-                    //?}
+                    .sound(BlockSoundSets.NETHERITE_BLOCK)));
+                    //?} else {
+                    /*.sound(SoundType.NETHERITE_BLOCK)));
+                    *///?}
 
     /** See-through shielding: non-occluding, translucent; in {@code #neropower:radiation_barrier}. */
     public static final RegistryEntry<TransparentBlock> SHIELDING_GLASS = ModBlocks.BLOCKS.register("shielding_glass",
@@ -156,10 +156,10 @@ public final class RadiationContent {
                     .strength(3.0F, 6.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS)
-                    *///?} else {
-                    .sound(SoundType.GLASS)
-                    //?}
+                    .sound(BlockSoundSets.GLASS)
+                    //?} else {
+                    /*.sound(SoundType.GLASS)
+                    *///?}
                     .noOcclusion()
                     .isValidSpawn((state, level, pos, type) -> false)
                     .isRedstoneConductor((state, level, pos) -> false)
