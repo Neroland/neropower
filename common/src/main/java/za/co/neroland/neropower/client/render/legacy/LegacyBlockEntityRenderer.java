@@ -41,14 +41,14 @@ public final class LegacyBlockEntityRenderer<T extends BlockEntity, S extends Bl
 
 *///?}
 //? if >=1.21.5 && <1.21.9 {
-/*    @Override
+    /*@Override
     public void render(T blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light,
             int overlay, Vec3 cameraPos) {
         draw(blockEntity, partialTick, poseStack, buffers, light, cameraPos);
     }
 *///?}
 //? if <1.21.5 {
-/*    @Override
+    /*@Override
     public void render(T blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light,
             int overlay) {
         draw(blockEntity, partialTick, poseStack, buffers, light,

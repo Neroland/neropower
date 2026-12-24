@@ -5,10 +5,10 @@ import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -42,10 +42,10 @@ public final class ModBlocks {
                 .strength(3.5F)
                 .requiresCorrectToolForDrops()
                 //? if >=26.4 {
-                /*.sound(BlockSoundSets.METAL)
-                *///?} else {
-                .sound(SoundType.METAL)
-                //?}
+                .sound(BlockSoundSets.METAL)
+                //?} else {
+                /*.sound(SoundType.METAL)
+                *///?}
                 .noOcclusion();
     }
 
