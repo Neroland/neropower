@@ -133,8 +133,8 @@ public final class NeroPowerTelemetry {
         scopes = own;
         own.configureScope(scope -> {
             scope.setTag("loader", platform.getPlatformName().toLowerCase(Locale.ROOT));
-            scope.setTag("dist", platform.isClient() ? "client" : "dedicated_server");
-            scope.setTag("runtime", dev ? "development" : "production");
+            scope.setTag("mc_side", platform.isClient() ? "client" : "dedicated_server");
+            scope.setTag("build", dev ? "development" : "production");
             scope.setTag("mc_version", minecraftVersion());
             scope.setTag("cfg_overload", Boolean.toString(NeroPowerConfig.overloadEnabled()));
             scope.setTag("cfg_terrain_damage", NeroPowerConfig.terrainDamageMode());

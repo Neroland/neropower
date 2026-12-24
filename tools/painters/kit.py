@@ -675,8 +675,9 @@ def kit_sprites():
                 sp[x, y] = (255, 255, 255, 255)
             elif k == 1 and (x + y // 8) % 4 == 0:
                 sp[x, y] = (236, 236, 236, 255)
-    save(lamp, "block", "status_lamp")
-    save(half, "block", "status_lamp_half")
+    # Drawn on an 8x8 grid, saved 16x16: Forge 26.4 refuses a smaller block sprite when mipmaps are on.
+    save(lamp.resize((16, 16), Image.NEAREST), "block", "status_lamp")
+    save(half.resize((16, 16), Image.NEAREST), "block", "status_lamp_half")
     save(shim, "block", "heat_shimmer")
 
 

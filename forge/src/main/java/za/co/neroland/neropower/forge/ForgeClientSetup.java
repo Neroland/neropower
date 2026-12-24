@@ -43,6 +43,11 @@ public final class ForgeClientSetup {
                 net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
                     if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
                         registerParticles();
+                        // The Geiger Counter and Dosimeter Badge item models name these; item models parse during the
+                        // first resource load, before client setup.
+                        za.co.neroland.neropower.client.PowerItemProperties.selectTypes((id, type) -> registerClient(
+                                net.minecraft.client.core.registries.BuiltInClientRegistries
+                                        .SELECT_ITEM_MODEL_PROPERTY_TYPE, id, type));
                     }
                 });
         net.minecraftforge.client.event.AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
