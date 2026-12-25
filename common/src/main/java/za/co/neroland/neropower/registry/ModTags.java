@@ -38,6 +38,11 @@ public final class ModTags {
     /** Armour that counts only while it carries the lining component (Nerospace rad lining). */
     public static final TagKey<Item> RADIATION_SHIELDING_LINED = item("radiation_shielding_lined");
 
+    /** Items that irradiate whoever carries them as strongly as a hot spent fuel rod (any mod may add to it). */
+    public static final TagKey<Item> RADIOACTIVE_STRONG = item("radioactive/strong");
+    /** Items that irradiate whoever carries them as a cooled rod does (any mod may add to it). */
+    public static final TagKey<Item> RADIOACTIVE_WEAK = item("radioactive/weak");
+
     // --- fluids ------------------------------------------------------------------------------------
 
     /** {@code c:steam}: live steam any mod may burn. */

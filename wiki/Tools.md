@@ -21,7 +21,7 @@ field around you (your chunk and the eight around it), once a second while radia
 
 ### Dosimeter Badge
 
-Carry it, and it adds up the radiation it has been in. The reading is kept **on the badge and nowhere
+Carry it, and it adds up the radiation it has been in, radioactive items you carry included. The reading is kept **on the badge and nowhere
 else**: no name, no place, no time. Its texture fills up as the total rises. Craft the badge on its own
 to reset it.
 

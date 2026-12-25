@@ -227,6 +227,9 @@ Radiation is an optional world system; see [Radiation](Radiation.md). The store 
 | `radiationCaskPerFace` | `1` | 0–100 | Contamination per unshielded face of a loaded source (dry cask with spent rods or residue, failed rack) per minute. |
 | `radiationDroppedHotRod` | `4` | 0–100 | Contamination per dropped hot spent fuel rod per 100 ticks. |
 | `radiationDroppedSpent` | `1` | 0–100 | Contamination per dropped spent fuel rod or fission residue per 100 ticks. |
+| `radiationCarriedHotRod` | `250` | 0–1000 | Exposure per hot spent fuel rod a player carries, in the same points as contamination (`0` = safe to carry). |
+| `radiationCarriedSpent` | `50` | 0–1000 | Exposure per spent fuel rod or fission residue a player carries (`0` = safe to carry). |
+| `radiationCarriedMax` | `700` | 0–1000 | The most exposure carried items add for one player. Below `800` they never hurt on clean ground. `0` turns carried radiation off. |
 | `decontaminantStrength` | `250` | 1–1000 | Contamination one Decontaminant removes from the clicked chunk. |
 
 ## Client and privacy

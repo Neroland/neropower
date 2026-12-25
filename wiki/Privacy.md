@@ -44,7 +44,9 @@ your last action or read, and all of it at once on an erasure request.
   victims. It decays and has a cap per dimension.
 - **Effects** are applied in the moment. Nothing is added up per player. Nothing on protected ground is
   harmed and no protected chunk is contaminated, as far as NeroPower's protection check knows (vanilla
-  spawn protection today; no claims mod implements it yet).
+  spawn protection, and claims that a mod reports to Neroland Core).
+- **What you carry** is looked at in the moment to work out your exposure and never stored, logged or sent.
+  The Geiger Counter does not show it, because other players can see that item in your hand.
 - The **Geiger Counter** writes the nearby chunk levels and a count of leaking sources onto the item in
   your hand, so your client can draw the dial. Players who can see you holding it receive the held item
   too. It is world data only, and it is cleared from a counter that leaves your hand.

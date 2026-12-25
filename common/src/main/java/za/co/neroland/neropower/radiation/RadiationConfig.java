@@ -42,6 +42,15 @@ public final class RadiationConfig {
     private static final ConfigValue<Integer> DROPPED_SPENT = NeroPowerConfig.schema().intRange(
             "radiationDroppedSpent", 1, 0, 100, true, "contamination per dropped spent fuel rod or fission "
             + "residue per 100 ticks");
+    private static final ConfigValue<Integer> CARRIED_HOT = NeroPowerConfig.schema().intRange(
+            "radiationCarriedHotRod", 250, 0, 1_000, true, "exposure added per hot spent fuel rod a player carries, "
+            + "in the same points as a chunk's contamination (0 = hot rods are safe to carry)");
+    private static final ConfigValue<Integer> CARRIED_SPENT = NeroPowerConfig.schema().intRange(
+            "radiationCarriedSpent", 50, 0, 1_000, true, "exposure added per spent fuel rod or fission residue a "
+            + "player carries (0 = they are safe to carry)");
+    private static final ConfigValue<Integer> CARRIED_MAX = NeroPowerConfig.schema().intRange(
+            "radiationCarriedMax", 700, 0, 1_000, true, "the most exposure carried items add for one player; below "
+            + "800 they never hurt on clean ground (0 = carried items never irradiate)");
     private static final ConfigValue<Integer> DECONTAMINANT = NeroPowerConfig.schema().intRange(
             "decontaminantStrength", 250, 1, 1_000, true, "contamination one Decontaminant removes from the "
             + "clicked chunk");
@@ -100,6 +109,18 @@ public final class RadiationConfig {
 
     public static int droppedSpent() {
         return DROPPED_SPENT.get();
+    }
+
+    public static int carriedHotRod() {
+        return CARRIED_HOT.get();
+    }
+
+    public static int carriedSpent() {
+        return CARRIED_SPENT.get();
+    }
+
+    public static int carriedMax() {
+        return CARRIED_MAX.get();
     }
 
     public static int decontaminantStrength() {

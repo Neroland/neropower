@@ -34,9 +34,9 @@ import za.co.neroland.neropower.registry.content.RadiationContent;
 /**
  * Radiation's server tick, after the store's decay ({@link ContaminationTicker}): the Geiger Counter
  * readings (also while off, so the HUD can say so), and while radiation runs the dosimeters, the
- * budgeted effect pass, the per-minute source emission and the dropped-rod pass.
+ * budgeted effect pass, the carried-item pass, the per-minute source emission and the dropped-rod pass.
  *
- * <p>Effects are applied in the moment from the chunk level and the worn shielding; nothing is
+ * <p>Effects are applied in the moment from the chunk level, the carried items and the worn shielding; nothing is
  * accumulated or kept per player, and no block is ever read for damage or changed, so claims are never
  * touched. Nothing here logs, and nothing names anyone.
  */
@@ -84,6 +84,9 @@ public final class RadiationTicker {
         boolean dropped = t % RadiationMath.DROPPED_INTERVAL == 0;
         if (!effects && !emit && !dropped) {
             return;
+        }
+        if (effects) {
+            carried(server);
         }
         for (ServerLevel level : server.getAllLevels()) {
             if (effects) {
@@ -161,18 +164,73 @@ public final class RadiationTicker {
                 continue;
             }
             BlockPos pos = player.blockPosition();
-            int level = ContaminationState.get((ServerLevel) player.level()).map()
-                    .level(RadiationMath.chunkKeyOfBlock(pos.getX(), pos.getZ()));
+            Container inv = player.getInventory();
+            if (!hasDosimeter(inv)) {
+                continue;
+            }
+            int level = RadiationMath.exposure(ContaminationState.get((ServerLevel) player.level()).map()
+                    .level(RadiationMath.chunkKeyOfBlock(pos.getX(), pos.getZ())), carriedLevel(player));
             if (level <= 0) {
                 continue;
             }
-            Container inv = player.getInventory();
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack stack = inv.getItem(i);
                 if (stack.is(RadiationContent.DOSIMETER_BADGE.get())) {
                     DosimeterBadgeItem.expose(stack, level);
                 }
             }
+        }
+    }
+
+    private static boolean hasDosimeter(Container inv) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(RadiationContent.DOSIMETER_BADGE.get())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // --- Carried items -----------------------------------------------------------------------
+
+    /** The exposure {@code player}'s own radioactive items add right now; computed when asked, never kept. */
+    private static int carriedLevel(ServerPlayer player) {
+        int max = RadiationConfig.carriedMax();
+        int perStrong = RadiationConfig.carriedHotRod();
+        int perWeak = RadiationConfig.carriedSpent();
+        if (max <= 0 || (perStrong <= 0 && perWeak <= 0)) {
+            return 0;
+        }
+        CarriedSources sources = CarriedSources.of(player);
+        return RadiationMath.carriedLevel(sources.strong(), sources.weak(), perStrong, perWeak, max);
+    }
+
+    /**
+     * The carried pass: what a player carries adds to the ground they stand on. The chunk pass already damages a
+     * player whose ground alone is severe, so this one damages only where the two together make it so.
+     */
+    private static void carried(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (!player.isAlive() || player.isCreative() || player.isSpectator()) {
+                continue;
+            }
+            int carried = carriedLevel(player);
+            if (carried <= 0) {
+                continue;
+            }
+            ServerLevel level = (ServerLevel) player.level();
+            BlockPos pos = player.blockPosition();
+            if (za.co.neroland.neropower.protection.Protection.get().isProtected(level, pos)) {
+                continue; // nothing living on protected ground is harmed
+            }
+            int chunkLevel = ContaminationState.get(level).map()
+                    .level(RadiationMath.chunkKeyOfBlock(pos.getX(), pos.getZ()));
+            int pieces = ShieldingArmour.pieces(player);
+            int tier = RadiationMath.effectTier(true, RadiationMath.exposure(chunkLevel, carried), pieces);
+            if (tier >= 3 && RadiationMath.effectTier(true, chunkLevel, pieces) >= 3) {
+                tier = 2;
+            }
+            apply(level, player, tier);
         }
     }
 
@@ -192,7 +250,6 @@ public final class RadiationTicker {
         EFFECT_CURSOR.put(level.dimension(), chunks.get(chunks.size() - 1));
         int minY = level.dimensionType().minY();
         int maxY = minY + level.dimensionType().height();
-        DamageSource damage = null;
         for (long chunk : chunks) {
             int cx = RadiationMath.chunkX(chunk);
             int cz = RadiationMath.chunkZ(chunk);
@@ -209,23 +266,26 @@ public final class RadiationTicker {
                     continue; // nothing living on protected ground is harmed
                 }
                 int tier = RadiationMath.effectTier(true, chunkLevel, ShieldingArmour.pieces(entity));
-                if (tier >= 1) {
-                    entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, RadiationMath.EFFECT_TICKS, 0));
-                }
-                if (tier >= 2) {
-                    entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, RadiationMath.EFFECT_TICKS, 0));
-                }
-                if (tier >= 3) {
-                    if (damage == null) {
-                        damage = new DamageSource(damageType(level));
-                    }
-                    //? if >=1.21.2 {
-                    entity.hurtServer(level, damage, RadiationMath.DAMAGE);
-                    //?} else {
-                    /*entity.hurt(damage, RadiationMath.DAMAGE);
-                    *///?}
-                }
+                apply(level, entity, tier);
             }
+        }
+    }
+
+    /** Weakness from tier 1, Hunger from 2, damage at 3. */
+    private static void apply(ServerLevel level, LivingEntity entity, int tier) {
+        if (tier >= 1) {
+            entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, RadiationMath.EFFECT_TICKS, 0));
+        }
+        if (tier >= 2) {
+            entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, RadiationMath.EFFECT_TICKS, 0));
+        }
+        if (tier >= 3) {
+            DamageSource damage = new DamageSource(damageType(level));
+            //? if >=1.21.2 {
+            entity.hurtServer(level, damage, RadiationMath.DAMAGE);
+            //?} else {
+            /*entity.hurt(damage, RadiationMath.DAMAGE);
+            *///?}
         }
     }
 

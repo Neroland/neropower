@@ -46,6 +46,9 @@ neroland {
     }
 
     // Mechanical renames for older lines, applied after Neroland Core's baseline.
+    // Item container contents (carried radiation): both copy streams changed their names.
+    rename("26.1", """\.nonEmptyItemCopyStream\(\)""", ".nonEmptyStream()")
+    rename("26.3", """\bbundle\.itemCopies\(\)""", "bundle.itemCopyStream()")
     rename("1.20.5", """stack\.get\((StorageContent\.CELL_ENERGY|FissionContent\.BURNUP)\.get\(\)\)""", "\$1.read(stack)")
     rename("1.20.5", """stack\.set\((StorageContent\.CELL_ENERGY|FissionContent\.BURNUP)\.get\(\), """, "\$1.write(stack, ")
     rename("1.20.5", """super\.useItemOn\(stack, state, level, pos, player, hand, hit\)""", "super.use(state, level, pos, player, hand, hit)")

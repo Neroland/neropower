@@ -154,6 +154,34 @@ class RadiationRulesTest {
         assertEquals(0, RadiationMath.effectTier(true, 199, 0));
     }
 
+    // --- carried items ---------------------------------------------------------------------
+
+    @Test
+    void carriedItemsAddUpToTheirCap() {
+        assertEquals(0, RadiationMath.carriedLevel(0, 0, 250, 50, 700));
+        assertEquals(250, RadiationMath.carriedLevel(1, 0, 250, 50, 700), "one hot rod: weakness");
+        assertEquals(300, RadiationMath.carriedLevel(1, 1, 250, 50, 700));
+        assertEquals(700, RadiationMath.carriedLevel(64, 64, 250, 50, 700), "capped");
+        assertEquals(0, RadiationMath.carriedLevel(64, 64, 250, 50, 0), "a cap of 0 turns it off");
+        assertEquals(700, RadiationMath.carriedLevel(Integer.MAX_VALUE, Integer.MAX_VALUE, 1000, 1000, 700), "no overflow");
+    }
+
+    @Test
+    void carryingAloneNeverHurtsOnCleanGround() {
+        int most = RadiationMath.carriedLevel(999, 999, 250, 50, 700);
+        assertEquals(2, RadiationMath.effectTier(true, RadiationMath.exposure(0, most), 0));
+        assertEquals(3, RadiationMath.effectTier(true, RadiationMath.exposure(100, most), 0), "bad ground on top does");
+        assertEquals(0, RadiationMath.effectTier(true, RadiationMath.exposure(1000, most), 4), "a full set is immune");
+        assertEquals(ContaminationMap.MAX_LEVEL, RadiationMath.exposure(1000, most), "never past the scale");
+    }
+
+    @Test
+    void radioactiveTagsNameTheWaste() throws IOException {
+        assertTrue(read("data/neropower/tags/item/radioactive/strong.json").contains("\"neropower:hot_spent_fuel_rod\""));
+        String weak = read("data/neropower/tags/item/radioactive/weak.json");
+        assertTrue(weak.contains("\"neropower:spent_fuel_rod\"") && weak.contains("\"neropower:fission_residue\""));
+    }
+
     @Test
     void bandsAndClicksFollowTheHudSpec() {
         assertEquals(0, RadiationMath.band(9));

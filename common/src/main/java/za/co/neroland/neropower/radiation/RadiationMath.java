@@ -86,6 +86,20 @@ public final class RadiationMath {
         return felt >= WEAKNESS_AT ? 1 : 0;
     }
 
+    /**
+     * The exposure carried items add for the player who carries them: {@code perStrong} and {@code perWeak} for every
+     * item, at most {@code max}.
+     */
+    public static int carriedLevel(int strong, int weak, int perStrong, int perWeak, int max) {
+        long sum = (long) Math.max(0, strong) * Math.max(0, perStrong) + (long) Math.max(0, weak) * Math.max(0, perWeak);
+        return (int) Math.min(Math.max(0, max), sum);
+    }
+
+    /** The exposure of a player in a chunk at {@code chunkLevel} who carries {@code carried} more, capped at 1 000. */
+    public static int exposure(int chunkLevel, int carried) {
+        return Math.min(ContaminationMap.MAX_LEVEL, Math.max(0, chunkLevel) + Math.max(0, carried));
+    }
+
     /** What a source adds per emission pass: {@code perFace} for every open face; 0 open faces = nothing. */
     public static int emission(boolean emitting, int unshieldedFaces, int perFace) {
         if (!emitting) {

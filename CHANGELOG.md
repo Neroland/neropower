@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-25
+
+### Added
+
+- Carried radiation. While radiation is on, Hot Spent Fuel Rods, Spent Fuel Rods and Fission Residue irradiate the
+  player who carries them, also from inside a shulker box or a bundle. It adds to the contamination of the ground;
+  on clean ground it weakens and makes hungry but never hurts. Shielding armour helps as usual, and nothing about it
+  is stored.
+- The Dosimeter Badge counts what you carry.
+- Settings `radiationCarriedHotRod`, `radiationCarriedSpent` and `radiationCarriedMax` (0 turns it off).
+- Item tags `neropower:radioactive/strong` and `neropower:radioactive/weak`, so packs can add their own radioactive
+  items.
+- For mod developers: `api.CarriedRadiation` lets a mod with its own item containers or equipment slots say what is
+  carried in them.
+
+### Changed
+
+- Requires Neroland Core 1.37.4 and NeroTech 0.19.0.
+
 ## [0.13.0] - 2026-12-24
 
 ### Added

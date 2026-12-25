@@ -17,7 +17,8 @@ Spent Fuel Rods, Fission Residue, Vitrified Waste ─▶ Dry Cask (long-term sto
 ### Hot Spent Fuel Rod
 
 A burnt rod leaves the reactor as a **Hot Spent Fuel Rod**. It is too hot to reprocess and it gives
-off radiation if you drop it on the ground. It cools in one place only: a Spent Fuel Rack.
+off radiation: to you [while you carry it](Radiation.md#carrying-radioactive-items), and to the ground if you
+drop it. It cools in one place only: a Spent Fuel Rack.
 
 ### Spent Fuel Rack
 
