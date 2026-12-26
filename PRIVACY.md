@@ -90,9 +90,12 @@ Radiation is world data. NeroPower keeps **no per-player dose, exposure history 
 - **Effects** (Weakness, Hunger, radiation damage) are applied in the moment to whoever stands in a
   contaminated chunk. Nothing is added up per player, and no chat line, log line or report names
   anyone. Nothing standing on protected ground is harmed and no protected chunk is contaminated, as far
-  as NeroPower's protection check knows: today that is vanilla spawn protection only, since no claims
-  mod implements the check yet. On a server with land claims, keep `radiationMode` off or accept that
+  as NeroPower's protection check knows: vanilla spawn protection and every claims mod that registers with
+  Neroland Core. On a server with another kind of land claims, keep `radiationMode` off or accept that
   claimed land is not exempt.
+- **Carried items.** While radiation is on, the server looks at what each online player carries (inventory,
+  boxes and bundles in it, and slots other mods report) to work out the exposure of that moment. The result
+  is used at once and forgotten: what you carry is never stored, logged or sent.
 - **Geiger Counter.** While a counter is in your hand, the server writes the nine chunk levels around
   you and a count of nearby sources onto that item (`neropower:geiger_reading`), so your client can
   draw the dial. Only sources that actually leak are counted: a cask behind shielding on every face
@@ -100,7 +103,7 @@ Radiation is world data. NeroPower keeps **no per-player dose, exposure history 
   the same numbers. This is world data only, with no player, place or time. Only your own client
   draws a reading from a counter in your hand, and the server removes the reading from any counter
   in your inventory that is no longer in your hand.
-- **Dosimeter Badge.** The badge adds up the contamination it has been through on the item itself
+- **Dosimeter Badge.** The badge adds up the contamination it has been through, carried items included, on the item itself
   (`neropower:dosimeter_reading`, a single number). It holds no UUID, name, place or time. It stays
   with whoever holds the badge, and crafting the badge alone resets it.
 - Emitting casks and pools are tracked in memory only, so the Geiger can count them. This list holds
