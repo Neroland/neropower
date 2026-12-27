@@ -44,12 +44,12 @@ final class FakeMember implements PoolMember {
     }
 
     @Override
-    public BlockPos getBlockPos() {
+    public BlockPos poolPos() {
         return null;
     }
 
     @Override
-    public boolean isRemoved() {
+    public boolean poolRemoved() {
         return this.removed;
     }
 }

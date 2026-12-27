@@ -131,7 +131,7 @@ public class BankControllerBlockEntity extends NeroPowerMachineBlockEntity {
     /** A member broken since the last scan (its BE is removed) must leave the pool before it is used. */
     private boolean anyMemberGone() {
         for (PoolMember member : this.pool.members()) {
-            if (member.isRemoved()) {
+            if (member.poolRemoved()) {
                 return true;
             }
         }
@@ -143,7 +143,7 @@ public class BankControllerBlockEntity extends NeroPowerMachineBlockEntity {
         this.pool.setMembers(cells);
         Set<BlockPos> positions = new HashSet<>(cells.size() * 2);
         for (PoolMember cell : cells) {
-            positions.add(cell.getBlockPos().immutable());
+            positions.add(cell.poolPos().immutable());
             if (cell instanceof SurgeBankBlockEntity surge) {
                 surge.notePooled(level.getGameTime(), cells.size());
             }
