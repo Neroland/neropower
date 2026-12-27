@@ -9,7 +9,10 @@ import za.co.neroland.nerolandcore.energy.NeroEnergyStorage;
  * tier). The pool reads and moves energy only through {@link #poolBuffer()}, so joining or leaving a
  * bank never moves, creates or destroys a unit: every unit stays in the member that holds it.
  *
- * <p>Block entities satisfy {@link #getBlockPos()} and {@link #isRemoved()} by inheritance.
+ * <p>Every method here needs a name of its own. A method named like a vanilla one ({@code getBlockPos},
+ * {@code isRemoved}) that a block entity only inherits is renamed in the block entity but not here on the
+ * remapped Minecraft lines (Fabric below 26.1), and the first call then fails with an
+ * {@link AbstractMethodError}. {@code InterfaceLinkageTest} guards this for every interface.
  */
 public interface PoolMember {
 
@@ -25,9 +28,9 @@ public interface PoolMember {
      */
     boolean fastTier();
 
-    /** The member's position (block entities inherit it). */
-    BlockPos getBlockPos();
+    /** The member's position. */
+    BlockPos poolPos();
 
-    /** Whether the member has been removed since the last scan (block entities inherit it). */
-    boolean isRemoved();
+    /** Whether the member has been removed since the last scan. */
+    boolean poolRemoved();
 }

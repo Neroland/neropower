@@ -45,6 +45,6 @@ public final class BankNetwork {
             return null;
         }
         return level.getBlockEntity(new BlockPos(x, y, z)) instanceof PoolMember member
-                && !member.isRemoved() ? member : null;
+                && !member.poolRemoved() ? member : null;
     }
 }

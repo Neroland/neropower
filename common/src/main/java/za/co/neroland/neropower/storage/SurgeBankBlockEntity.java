@@ -85,6 +85,16 @@ public class SurgeBankBlockEntity extends StorageBlockEntity implements PoolMemb
     }
 
     @Override
+    public BlockPos poolPos() {
+        return getBlockPos();
+    }
+
+    @Override
+    public boolean poolRemoved() {
+        return isRemoved();
+    }
+
+    @Override
     public boolean canPlaceMachineItem(int slot, ItemStack stack) {
         return slot == ChargeSlot.SLOT && ChargeSlot.accepts(stack);
     }
