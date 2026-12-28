@@ -86,8 +86,9 @@
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
 - **Block textures go through `tools/neroland_style.py`** (`save_block`, called by the painter kit; `--check` fails on an
-  unfinished one). It keeps every pixel's colour and only changes the shading; see-through textures, glows and screens stay as drawn. Never
-  run a hue change over a block. After a painter change run `python tools/gen_textures.py --verify`.
+  unfinished one). It keeps every pixel's colour and only changes the shading; see-through textures, glows and screens stay as drawn. The one colour it changes is a
+  machine light: a cyan light takes the mod's colour (yellow here), by the rules and name lists in the file. Never run any other
+  hue change over a block. After a painter change run `python tools/gen_textures.py --verify`.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Block textures have new, slightly brighter shading. Every block keeps its own colours.
+- The small lights on machines now glow yellow, NeroPower's own colour, instead of cyan. Nothing else about a block changes.
 - Shielding Glass and the fluids look the same as before.
 - For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
 
