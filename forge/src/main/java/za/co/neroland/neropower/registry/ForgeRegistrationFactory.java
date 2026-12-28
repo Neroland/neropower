@@ -3,7 +3,6 @@ package za.co.neroland.neropower.registry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -61,12 +60,12 @@ public final class ForgeRegistrationFactory implements RegistrationProvider.Fact
         public <I extends T> RegistryEntry<I> register(String name, Function<ResourceKey<T>, I> factory) {
             Identifier id = Identifier.fromNamespaceAndPath(modId, name);
             ResourceKey<T> key = ResourceKey.create(registryKey, id);
-            Supplier<I> supplier = () -> factory.apply(key);
-            RegistryObject<I> holder = register.register(name, supplier);
+            KeptValue<I> value = new KeptValue<>(() -> factory.apply(key));
+            RegistryObject<I> holder = register.register(name, value::create);
             return new RegistryEntry<>() {
                 @Override
                 public I get() {
-                    return holder.get();
+                    return value.get(holder::isPresent, holder);
                 }
 
                 @Override
