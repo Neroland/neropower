@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-12-28
+
+### Fixed
+
+- On Forge, joining a server that does not have NeroPower no longer crashes the game with "Registry Object not present".
+  The Geiger Counter display looked for its item there, and Forge takes a mod's content away on such a server.
+
+### Changed
+
+- Requires Neroland Core 1.39.2.
+- Updated NeoForge for 1.21.1 to 21.1.269 and NeoForm for 26.3 to 26.3-2.
+
 ## [0.14.1] - 2026-12-27
 
 ### Fixed
