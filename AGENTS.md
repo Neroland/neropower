@@ -13,7 +13,7 @@
   when all 60 cells and their `ecjCheck` build green.
 - Mod id: **`neropower`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neropower`. Author: **Neroland**.
-- Version: **0.14.2** (`mod_version`). 0.14.0 adds carried radiation (`radiation/CarriedSources`, item tags
+- Version: **0.15.0** (`mod_version`). 0.15.0 gives block textures the Neroland block style (new shading, same colours). 0.14.0 adds carried radiation (`radiation/CarriedSources`, item tags
   `neropower:radioactive/strong|weak`, public seam `api.CarriedRadiation`; computed per pass, never stored). 0.13.0 adds `demo/NeroPowerDemoModule`, the exhibit for Core's Nero Mods Demo
   world (`>=26.3` only; it places its own machines through `GalleryStation.placeExhibit`, all marked exhibits; every
   generator there needs a consumer; check it with `:fabric:26.4.1:captureDemo`). 0.11.0 adds upgrade slot hover hints (each menu's `upgradeSlotHint()`). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
@@ -85,6 +85,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block`, called by the painter kit; `--check` fails on an
+  unfinished one). It keeps every pixel's colour and only changes the shading; see-through textures, glows and screens stay as drawn. Never
+  run a hue change over a block. After a painter change run `python tools/gen_textures.py --verify`.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.

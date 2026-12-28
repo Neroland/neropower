@@ -11,6 +11,9 @@ Nothing here knows about a particular block. Three rules hold for everything bui
 Output goes to the mod's assets folder unless ``configure(assets=...)`` points it elsewhere (the
 drivers pass ``--out``). ``save`` is additive (an existing PNG is kept) unless force is on, and even
 then a file whose pixels would not change is left untouched, so a regeneration never churns art.
+
+Block textures are written through ``neroland_style.save_block``, the family's finishing step. The
+painters' own, unfinished pixels stay in ``RAW``: animation and the palette audit work on those.
 """
 import colorsys
 import hashlib
@@ -18,11 +21,17 @@ import json
 import math
 import os
 import random
+import sys
+import tempfile
 
 from PIL import Image
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(TOOLS)
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+import neroland_style  # noqa: E402
+NAMESPACE = "neropower"
 DEFAULT_ASSETS = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "neropower")
 
 S = 32  # texture size (NeroTech's 32x recipes, 2px bevels)
@@ -96,8 +105,10 @@ STATIC_COLOURS = frozenset(c[:3] for c in CINDER)
 
 # Coverage ledger: every save() records its name so the driver can flag any PNG no painter owns.
 PAINTED = {"block": set(), "item": set(), "particle": set()}
+# What the painters drew, before the block finish: (folder, name) -> image.
+RAW = {}
 
-_out = {"assets": DEFAULT_ASSETS, "force": False, "quiet": False}
+_out = {"assets": DEFAULT_ASSETS, "force": False, "quiet": False, "dry": False}
 
 
 # ---------------- output ----------------
@@ -142,6 +153,57 @@ def same_pixels(img, path):
         return False
 
 
+def finished(img, folder, name):
+    """The pixels that ship: block textures get the Neroland block style, the rest stay as painted."""
+    if folder != "block":
+        return img
+    return neroland_style.finish(img, name.rpartition("/")[2], NAMESPACE)
+
+
+def is_current(img, path, folder, name):
+    """True when ``path`` already holds what ``img`` ships as (and, for a block, is marked finished)."""
+    if not same_pixels(finished(img, folder, name), path):
+        return False
+    if folder != "block":
+        return True
+    with Image.open(path) as old:
+        return neroland_style.is_finished(old)
+
+
+def write_png(img, path, folder):
+    """Writes a painted image; a block texture is finished on the way out."""
+    if folder == "block":
+        neroland_style.save_block(img, path, NAMESPACE)
+    else:
+        img.save(path)
+
+
+def raw_image(folder, name):
+    """What the painter drew for a texture, or None. Paints every family in memory when needed; the
+    models some families write beside their art go to a scratch folder."""
+    if (folder, name) not in RAW:
+        import painters
+        assets = _out["assets"]
+        with tempfile.TemporaryDirectory(prefix="neropower_raw_") as scratch:
+            _out.update(assets=scratch, dry=True)
+            try:
+                kit_sprites()
+                for family in painters.available():
+                    painters.load(family).paint()
+            finally:
+                _out.update(assets=assets, dry=False)
+    return RAW.get((folder, name))
+
+
+def _is_strip_of(img, path, folder, name):
+    """True when ``path`` is the animated strip the animator builds from ``img``."""
+    if folder != "block":
+        return _frame0_matches(img, path)
+    import gen_animations
+    strip = gen_animations.strip_for(folder, name, img)
+    return strip is not None and is_current(strip, path, folder, name)
+
+
 def _frame0_matches(img, path):
     """True when ``path`` is an animated strip whose first frame is ``img`` (the animator owns the rest)."""
     try:
@@ -157,6 +219,9 @@ def _frame0_matches(img, path):
 
 def save(img, folder, name):
     # ADDITIVE-ONLY: never clobber an existing asset (pass --force to override).
+    RAW[(folder, name)] = img.copy()
+    if _out["dry"]:
+        return
     d = texture_dir(folder)
     PAINTED.setdefault(folder, set()).add(name + ".png")
     path = os.path.join(d, name + ".png")
@@ -164,11 +229,11 @@ def save(img, folder, name):
         if not _out["force"]:
             _say("skip (exists)", _rel(path))
             return
-        if same_pixels(img, path) or _frame0_matches(img, path):
+        if is_current(img, path, folder, name) or _is_strip_of(img, path, folder, name):
             _say("same", _rel(path))
             return
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path)
+    write_png(img, path, folder)
     _say("wrote", _rel(path))
 
 
@@ -182,7 +247,7 @@ def write_mcmeta(path, frametime, interpolate=False):
     target = path + ".mcmeta"
     try:
         with open(target, "rb") as fh:
-            if fh.read() == data:
+            if fh.read().replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n"):
                 return
     except OSError:
         pass
@@ -200,6 +265,9 @@ def save_strip(frames, folder, name, frametime=3, interpolate=False):
     strip = Image.new("RGBA", (w, h * len(frames)), CLEAR)
     for i, fr in enumerate(frames):
         strip.paste(fr, (0, i * h))
+    RAW[(folder, name)] = strip
+    if _out["dry"]:
+        return
     d = texture_dir(folder)
     PAINTED.setdefault(folder, set()).add(name + ".png")
     path = os.path.join(d, name + ".png")
@@ -207,10 +275,10 @@ def save_strip(frames, folder, name, frametime=3, interpolate=False):
         _say("skip (exists)", _rel(path))
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if os.path.exists(path) and same_pixels(strip, path):
+    if os.path.exists(path) and is_current(strip, path, folder, name):
         _say("same", _rel(path))
     else:
-        strip.save(path)
+        write_png(strip, path, folder)
         _say("wrote", _rel(path))
     write_mcmeta(path, frametime, interpolate)
 

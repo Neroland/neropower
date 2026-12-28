@@ -7,13 +7,18 @@ colour, so tank and pipe GUIs never show the missing texture. Every PNG carries 
 
 Usage: python tools/gen_fluid_stubs.py [--force]
 Writes common/src/main/resources/assets/neropower/textures/block/fluid/<id>_still.png and _flow.png.
-Existing files are kept unless --force is given.
+Existing files are kept unless --force is given. Needs Pillow, for the block finish of neroland_style.
 """
 import os
 import random
 import struct
 import sys
 import zlib
+
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neroland_style import save_block  # noqa: E402
 
 FLUIDS = ("steam", "exhaust_steam", "heavy_water")
 SIZE = 32
@@ -26,24 +31,27 @@ def chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
 
-def png(pixels):
-    raw = b"".join(b"\x00" + bytes(row) for row in pixels)
-    header = struct.pack(">IIBBBBB", SIZE, SIZE, 8, 6, 0, 0, 0)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"tEXt", MARK)
-            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+def write_png(img, path):
+    """Finishes and writes a block texture, then puts the placeholder mark after its header."""
+    save_block(img, path, "neropower")
+    with open(path, "rb") as fh:
+        data = fh.read()
+    head = 8 + 12 + 13  # signature and the IHDR chunk
+    with open(path, "wb") as fh:
+        fh.write(data[:head] + chunk(b"tEXt", MARK) + data[head:])
 
 
 def sprite(name, flowing):
     rng = random.Random(name + ("_flow" if flowing else "_still"))  # deterministic
     rows = []
     for y in range(SIZE):
-        row = []
+        row = bytearray()
         for x in range(SIZE):
             band = 12 if flowing and (x + y) % 8 < 2 else 0
             v = 215 + rng.randint(0, 30) - band
-            row += [v, v, v, 220]
-        rows.append(row)
-    return png(rows)
+            row += bytes((v, v, v, 220))
+        rows.append(bytes(row))
+    return Image.frombytes("RGBA", (SIZE, SIZE), b"".join(rows))
 
 
 def main():
@@ -54,8 +62,7 @@ def main():
             path = os.path.join(OUT, f"{name}_{'flow' if flowing else 'still'}.png")
             if os.path.exists(path) and not force:
                 continue
-            with open(path, "wb") as fh:
-                fh.write(sprite(name, flowing))
+            write_png(sprite(name, flowing), path)
             print("wrote", os.path.relpath(path))
 
 
