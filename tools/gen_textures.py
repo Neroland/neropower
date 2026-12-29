@@ -8,6 +8,7 @@ fluids, the rest arrive with their blocks). This file only drives them.
 * Deterministic: every painter seeds its RNG from the texture name, so re-runs are stable.
 * ADDITIVE-ONLY: an existing PNG is kept; ``--force`` repaints, and still leaves alone any file
   whose pixels would not change.
+* Block textures are finished by ``tools/neroland_style.py`` as they are written (``kit.save``).
 * Pillow optional: without it the script exits 0 with a notice (`pip install pillow` to enable).
 * Standalone: paths resolve relative to this file (tools/ -> repo root).
 
@@ -24,7 +25,6 @@ Usage:
 Animated fronts are painted here as their static frame 0; tools/gen_animations.py turns them into
 strips. Run it after this script.
 """
-import hashlib
 import os
 import shutil
 import sys
@@ -83,16 +83,16 @@ def check_coverage():
         print("coverage: every existing block/item/particle PNG has a painter.")
 
 
-def _sha(path):
+def _text(path):
     with open(path, "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()
+        return fh.read().replace(b"\r\n", b"\n")
 
 
 def verify():
     """Repaint + animate everything into a scratch folder and compare with the mod's textures.
 
     PNGs are compared by decoded pixels (a PNG may carry metadata chunks the painter never
-    wrote); ``.mcmeta`` files byte for byte. A texture the mod does not have yet is reported as
+    wrote); ``.mcmeta`` files as text, whatever their line endings. A texture the mod does not have yet is reported as
     new, not as a failure.
     """
     import gen_animations
@@ -122,7 +122,7 @@ def verify():
                                 same += 1
                             else:
                                 changed.append(rel)
-                    elif _sha(made) == _sha(shipped):
+                    elif _text(made) == _text(shipped):
                         same += 1
                     else:
                         changed.append(rel)

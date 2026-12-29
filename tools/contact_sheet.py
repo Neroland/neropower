@@ -37,7 +37,7 @@ import sys
 import tempfile
 
 try:
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops, ImageDraw
 except ModuleNotFoundError:
     print("contact_sheet: Pillow not installed (pip install pillow).")
     sys.exit(0)
@@ -100,6 +100,18 @@ class Source:
                         px[x, y] = (r * tint[0] // 255, g * tint[1] // 255, b * tint[2] // 255, a)
             out.append(fr)
         return out
+
+    def audit_tile(self, name, tint=None):
+        """The first frame as the painter drew it: the palette rules are about the paint, not the
+        block finish. A texture no painter owns is audited as it ships."""
+        folder, _, leaf = name.rpartition(":")
+        raw = kit.raw_image(folder or "block", leaf)
+        if raw is None:
+            return self.frames(name, tint)[0]
+        tile = raw.convert("RGBA").crop((0, 0, raw.width, raw.width))
+        if tint:
+            tile = ImageChops.multiply(tile, Image.new("RGBA", tile.size, tuple(tint[:3]) + (255,)))
+        return tile
 
 
 # ---------------- model silhouettes ----------------
@@ -228,12 +240,12 @@ def render_row(row, src, assets):
     for name in names:
         for fr in src.frames(name, tint):
             cells.append(("face", fr))
-        audited.append((name, src.frames(name, tint)[0]))
+        audited.append((name, src.audit_tile(name, tint)))
     states = []
     for name in row.get("states", ()):
         for fr in src.frames(name, tint):
             states.append(fr)
-        audited.append((name, src.frames(name, tint)[0]))
+        audited.append((name, src.audit_tile(name, tint)))
     sils = []
     model = row.get("model", "block/" + row["id"]) if "model" in row or row.get("block") else None
     if model:

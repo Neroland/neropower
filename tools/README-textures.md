@@ -4,12 +4,20 @@ Every PNG under `common/src/main/resources/assets/neropower/textures/{block,item
 every `.ogg` under `assets/neropower/sounds` is procedural. Nothing there is hand-edited: change
 the painter or the recipe, regenerate, commit both.
 
+Block textures ship finished: `kit.save` writes them through `tools/neroland_style.py`, the block style every
+Neroland mod shares. Every pixel keeps its hue and saturation. One fixed tone curve, the same for every
+texture, deepens the shadows and brightens the lights, so on and off states and the faces of one block still
+match. Fine speckle on mostly grey textures is calmed. See-through textures and names with glow, screen,
+overlay, flare, shimmer, blur or smear are left as painted. The painters keep painting with the palette
+below; the finish comes after.
+
 ## Layout
 
 | File | What it is |
 |---|---|
 | `tools/gen_textures.py` | Driver: runs the painters |
 | `tools/gen_animations.py` | Driver: turns breathing and travelling textures into frame strips |
+| `tools/neroland_style.py` | The shared block finish, the same file in every Neroland mod; `--check` fails on an unfinished block texture |
 | `tools/painters/kit.py` | Palette, output handling, shared painters, palette audit |
 | `tools/painters/existing.py` | The 0.3.2 art, kept pixel-identical |
 | `tools/painters/fluids.py` | Steam, exhaust steam, heavy water |
@@ -28,6 +36,7 @@ python tools/gen_textures.py --force      # repaint; files whose pixels do not c
 python tools/gen_animations.py            # build the frame strips and their .png.mcmeta
 python tools/gen_textures.py --verify     # prove no shipped texture would change (exit 1 if one would)
 python tools/gen_sounds.py                # needs ffmpeg on PATH for the .ogg step
+python tools/neroland_style.py --check    # every block texture is finished
 python tools/check_content.py             # models, blockstates, textures, lang, sounds, fluids
 ```
 
@@ -36,8 +45,8 @@ python tools/check_content.py             # models, blockstates, textures, lang,
 * `gen_textures.py` is additive by default (an existing PNG is kept). With `--force` it repaints,
   but a file whose decoded pixels would be the same is not rewritten, so a regeneration never
   churns art that did not change. It ends with a coverage check naming any PNG no painter owns.
-* `gen_animations.py` rebuilds each strip from its frame 0, so it is idempotent and must run
-  **after** `gen_textures.py`. It writes `<name>.png.mcmeta` as `{"animation": {"frametime": n}}`.
+* `gen_animations.py` rebuilds each block strip from the painter's own frame and finishes it as a whole
+  (other strips start from their frame 0), so it is idempotent and must run **after** `gen_textures.py`. It writes `<name>.png.mcmeta` as `{"animation": {"frametime": n}}`.
 * Every painter seeds its RNG from the texture name (`rng_for(name)`), so output is stable.
 * Sizes: 32x32 for blocks and items; breathing strips 32x256 (8 frames, frametime 3); fluid
   stills 32x512 (16 frames, frametime 2); renderer sheets 32x32 or 64x64.
@@ -140,7 +149,7 @@ python tools/contact_sheet.py --family steam --out path/to/steam.png
 ```
 
 One row per block or item on three backgrounds: faces and state sprites at 4x and 1x, black-fill
-silhouettes of the model, and a grayscale copy of the states. It prints a palette audit (violet
+silhouettes of the model, and a grayscale copy of the states. It prints a palette audit of the unfinished paint (violet
 share, cyan tells, plasma, lime, stray hues); `--strict` makes findings fail the run. A family
 controls its rows with a `SHEET` list (see the tool's docstring).
 
