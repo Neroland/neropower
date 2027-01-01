@@ -30,6 +30,7 @@ public abstract class StorageBlockEntity extends NeroPowerMachineBlockEntity {
     // stallCause codes (screen gauge kit table). Only the ones storage uses.
     public static final int STALL_NONE = 0;
     public static final int STALL_NOT_FORMED = 1;
+    public static final int STALL_NO_FUEL = 2;
     public static final int STALL_BUFFER_FULL = 8;
     public static final int STALL_NO_POWER = 9;
     public static final int STALL_NO_COOLANT = 13;

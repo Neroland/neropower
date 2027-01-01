@@ -231,6 +231,12 @@ public final class PowerSoundEffects implements PowerClientHook.Handler {
                             x -> 0.8D + 0.4D * ((SmesControllerBlockEntity) x).chargeBucket() / 16.0D,
                             x -> LOOP_VOLUME));
         }
+        if (m instanceof za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity) {
+            return List.of(new LoopSpec("hum", ModSounds.STELLARATOR_HUM.get(),
+                    x -> ((za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity) x).shownPower() > 0.0F,
+                    x -> 0.7D + 0.5D * ((za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity) x).shownPower(),
+                    x -> 0.9D));
+        }
         if (m instanceof MomentumWheelBlockEntity) {
             return List.of(new LoopSpec("spin", ModSounds.MOMENTUM_WHEEL_SPIN.get(),
                     x -> ((MomentumWheelBlockEntity) x).chargeBucket() > 0,

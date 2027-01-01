@@ -50,6 +50,10 @@ public final class MilestoneGates {
     public static final Identifier FIRST_VITRIFIED = gate("first_vitrified");
     /** A Substation feeds its first district. */
     public static final Identifier FIRST_DISTRICT = gate("first_district");
+    /** A Stellarator's plasma burned for the first time. */
+    public static final Identifier STELLARATOR_LIT = gate("stellarator_lit");
+    /** A Stellarator reached full output. */
+    public static final Identifier STELLARATOR_FULL = gate("stellarator_full");
     /** A Backup Starter has started generators for a grid that ran short. */
     public static final Identifier BACKUP_STARTED = gate("backup_started");
     /** A Field Booster speeds up at least ten machines. */

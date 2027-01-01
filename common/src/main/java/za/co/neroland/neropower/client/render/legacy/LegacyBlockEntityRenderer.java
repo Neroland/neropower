@@ -55,6 +55,22 @@ public final class LegacyBlockEntityRenderer<T extends BlockEntity, S extends Bl
                 Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
     }
 *///?}
+//? if >=1.21.6 && <1.21.9 {
+    /*@Override
+    public boolean shouldRenderOffScreen() {
+        return this.renderer.shouldRenderOffScreen();
+    }
+*///?}
+//? if <1.21.6 {
+    /*@Override
+    public boolean shouldRenderOffScreen(T blockEntity) {
+        return this.renderer.shouldRenderOffScreen();
+    }
+*///?}
 //? if <1.21.9 {
-/*}
+    /*@Override
+    public int getViewDistance() {
+        return this.renderer.getViewDistance();
+    }
+}
 *///?}

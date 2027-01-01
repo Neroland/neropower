@@ -63,6 +63,7 @@ public final class ModItems {
         out.addAll(za.co.neroland.neropower.registry.content.StorageContent.creativeItems());
         out.addAll(za.co.neroland.neropower.registry.content.GridContent.gridCreativeItems());
         out.addAll(za.co.neroland.neropower.registry.content.CityContent.creativeItems());
+        out.addAll(za.co.neroland.neropower.registry.content.StellaratorContent.creativeItems());
         out.addAll(za.co.neroland.neropower.registry.content.RadiationContent.creativeBlocks());
         // fuel and waste items
         out.add(za.co.neroland.neropower.registry.content.FissionContent.EUROPIUM_CONTROL_ROD);

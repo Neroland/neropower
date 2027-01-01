@@ -48,6 +48,10 @@ public final class ModSounds {
     public static final RegistryEntry<SoundEvent> LOAD_BANK_SIZZLE = sound("load_bank.sizzle");
     public static final RegistryEntry<SoundEvent> BEAM_SPLIT = sound("beam.split");
     public static final RegistryEntry<SoundEvent> PHASED_ARRAY_STEP = sound("phased_array.step");
+    // --- stellarator ---
+    public static final RegistryEntry<SoundEvent> STELLARATOR_HUM = sound("stellarator.hum");
+    public static final RegistryEntry<SoundEvent> STELLARATOR_IGNITE = sound("stellarator.ignite");
+    public static final RegistryEntry<SoundEvent> STELLARATOR_COLLAPSE = sound("stellarator.collapse");
 
     private static RegistryEntry<SoundEvent> sound(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(NeroPowerCommon.MOD_ID, path);

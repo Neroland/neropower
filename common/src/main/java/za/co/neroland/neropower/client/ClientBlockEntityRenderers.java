@@ -101,5 +101,7 @@ public final class ClientBlockEntityRenderers {
                 za.co.neroland.neropower.client.render.LoadBankRenderer::new);
         add(sink, za.co.neroland.neropower.registry.content.CityContent.GRID_BOARD_BE.get(),
                 za.co.neroland.neropower.client.render.GridBoardRenderer::new);
+        add(sink, za.co.neroland.neropower.registry.content.StellaratorContent.CORE_BE.get(),
+                za.co.neroland.neropower.client.render.StellaratorRenderer::new);
     }
 }

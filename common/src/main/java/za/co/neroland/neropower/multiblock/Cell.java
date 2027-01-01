@@ -30,7 +30,11 @@ public enum Cell {
     SMES_CONTROLLER,
     SMES_COIL,
     SUBSTATION,
-    SUBSTATION_TRANSFORMER;
+    SUBSTATION_TRANSFORMER,
+    // --- stellarator ---
+    STELLARATOR_CORE,
+    STELLARATOR_VESSEL,
+    STELLARATOR_COIL;
 
     /** Whether this cell may sit inside a fission shell. */
     public boolean reactorInterior() {
