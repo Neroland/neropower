@@ -191,15 +191,12 @@
     {
       "slug": "stellarator",
       "camera": [
-        -12.0,
-        209.5,
-        9.0
+        -38.0,
+        214.0,
+        12.0
       ],
-      "target": [
-        -23.5,
-        202.0,
-        -2.5
-      ],
+      "yaw": -135.0,
+      "pitch": 30.3,
       "settleTicks": 100,
       "commands": [
         "time set noon"
@@ -208,15 +205,12 @@
     {
       "slug": "stellarator_at_night",
       "camera": [
-        -15.5,
-        204.5,
-        8.5
+        -36.5,
+        207.0,
+        -14.5
       ],
-      "target": [
-        -25.0,
-        201.5,
-        -3.0
-      ],
+      "yaw": -45.0,
+      "pitch": 18.7,
       "settleTicks": 60,
       "commands": [
         "time set midnight"
@@ -229,11 +223,8 @@
         202.0,
         -2.5
       ],
-      "target": [
-        -17.0,
-        202.5,
-        -2.5
-      ],
+      "yaw": 90.0,
+      "pitch": -8.1,
       "open": [
         -17,
         202,

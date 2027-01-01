@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -74,6 +75,8 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
     public static final int STEPS = 20;
     /** Ints the menu reads after the seven shared ones. */
     public static final int EXTRA_DATA = 30;
+
+    private static final Identifier CRYO_COOLANT = Identifier.fromNamespaceAndPath("nerotech", "cryo_coolant");
 
     private final StellaratorCore core = new StellaratorCore();
     private final CoolantTank coolant = new CoolantTank(COOLANT_TANK, this::setChanged);
@@ -346,7 +349,11 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
 
     private void tickExhibit(StellaratorCore.Numbers numbers) {
         if (this.formed) {
-            this.core.restore(StellaratorCore.Phase.BURNING.ordinal(), 0, numbers.charge(), numbers.climbTicks(), 1);
+            BuiltInRegistries.FLUID.getOptional(CRYO_COOLANT).ifPresent(
+                    cryo -> this.coolant.fill(cryo, COOLANT_TANK, false));
+            this.deuterium.fill(NeroTechGases.DEUTERIUM, this.deuterium.getCapacity(), false);
+            this.helium3.fill(NeroTechGases.HELIUM_3, this.helium3.getCapacity(), false);
+            this.core.show(numbers);
         }
     }
 

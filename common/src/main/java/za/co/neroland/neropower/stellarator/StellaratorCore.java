@@ -233,6 +233,12 @@ public final class StellaratorCore {
         return Math.max(1L, numbers.charge() / DRAIN_TICKS);
     }
 
+    /** A ring on show: cold, charged and at full output. */
+    public void show(Numbers numbers) {
+        restore(Phase.BURNING.ordinal(), 0, numbers.charge(), numbers.climbTicks(), 1);
+        this.lastOutput = numbers.output();
+    }
+
     /** Put back what was saved; anything out of range is cut to it. */
     public void restore(int savedPhase, int savedWarmth, long savedCharge, int savedClimb, int savedFuel) {
         this.phase = Phase.of(savedPhase);
