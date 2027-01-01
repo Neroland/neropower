@@ -5,15 +5,19 @@ full disclosure of what the mod stores about players, where, for how long, how i
 what it exposes through the NeroLink companion app — and it documents how the design complies with
 the GDPR (EU) and POPIA (South Africa). It mirrors NeroTech's `PRIVACY.md` in structure.
 
-> **Short version:** NeroPower stores exactly one piece of personal data — the **UUID of the player
-> who linked a Beam Transmitter or Beam Relay** — inside that block's own save data, for as long as
-> the link exists. A single Neroland Core command erases it. Separately, NeroPower sends
+> **Short version:** NeroPower stores one kind of personal data — a **player UUID**, inside a block's own
+> save data — in three places: who **linked a Beam Transmitter or Beam Relay**, who **placed a Substation or
+> a Power Meter**, and who **accepted a Power Meter's price**. Each stays only as long as that link, block or
+> agreement exists. A single Neroland Core command erases all of them. Separately, NeroPower sends
 > **anonymous, opt-out crash reports** (Sentry, EU servers) that contain no personal data — see
 > *Crash reporting (telemetry)* below; set `telemetryEnabled=false` to turn it off.
 >
 > **Version 0.4.0 adds no player-keyed store.** The steam plant, fuel line, waste handling, storage
 > tiers, beam grids, radiation and the reworked NeroLink module all hold world data or short-lived
-> memory only. The beam link owner is still the only player identifier NeroPower writes.
+> memory only.
+>
+> **Version 0.16.0 adds the power grid**, and with it the two grid entries below. No list of owners, no
+> payment history and no reading of who used how much is kept.
 
 ## What is stored
 
@@ -27,12 +31,24 @@ the GDPR (EU) and POPIA (South Africa). It mirrors NeroTech's `PRIVACY.md` in st
 | **Retention** | Until the link is changed or removed, the block is broken, or an erasure request is made. After an erasure request NeroPower keeps a **tombstone**: a salted one-way hash of the UUID with the request day, never the UUID itself (see *How to erase*). A transmitter whose chunk was not loaded at the time drops the owner on its next load, however much later that is. |
 | **Erasable** | Yes — registered with Neroland Core's shared data-erasure hook. |
 
+### Grid block owner and meter customer (UUID)
+
+| | |
+|---|---|
+| **What** | The UUID of the player who placed a **Substation** or a **Power Meter**, and, on a Power Meter that sells power, the UUID of the player who accepted its price. Never a name, never a time. |
+| **Why** | Only the owner (or an operator) may change the priorities, the price or the limits. Warnings about a shortage go to the substation's owner alone. A price is charged only to the player who accepted exactly that price at the meter. |
+| **Where** | In the block entity's NBT, server-side only: it is stripped from what clients receive, and is never written to a log or a crash report. A district's name, typed on a Name Tag, stays on the feeder and is not sent to the NeroLink app. |
+| **Payments** | Made through Neroland Core's currency API to the economy mod that is installed. NeroPower keeps the energy paid for ahead on the meter, as a number, and no record of payments. |
+| **Retention** | Until the block is broken, the customer ends the agreement or the price changes, or an erasure request is made. Erasure uses the same tombstones as a beam link's owner, so an unloaded block drops the id on its next load. |
+| **Erasable** | Yes — registered with Neroland Core's shared data-erasure hook. A block whose owner is erased keeps working without an owner. |
+
 ### Transient beam-linking session (UUID, in memory only)
 
 While you are linking two beam endpoints with the Configurator, the server remembers "which block
 you picked first" keyed by your UUID for **at most 30 seconds**, in memory only. It is never
 written to disk, never synced and never logged, and is dropped on timeout, on completing the link,
-or on an erasure request.
+or on an erasure request. Joining grid blocks with the Configurator uses a second memory of the same kind, with
+the same limits.
 
 ### Transient NeroLink state (UUID, in memory only)
 
@@ -63,10 +79,12 @@ in NeroTech's `PRIVACY.md` and handled by NeroTech's own eraser; NeroPower does 
 
 ### Quest milestone records (Neroland Core's store, not NeroPower's)
 
-NeroPower opens six **player-scope progression gates** in Neroland Core's store — `neropower:criticality`,
-`neropower:first_breed`, `neropower:turbine_spinup`, `neropower:beam_linked`, `neropower:bank_capacity` and
-`neropower:hook/fuel_rod_refill` — the first time a player's reactor burns fuel or breeds its first fuel,
+NeroPower opens nine **player-scope progression gates** in Neroland Core's store — `neropower:criticality`,
+`neropower:first_breed`, `neropower:turbine_spinup`, `neropower:beam_linked`, `neropower:bank_capacity`,
+`neropower:first_district`, `neropower:backup_started`, `neropower:field_boosted` and `neropower:hook/fuel_rod_refill` — the first time a player's reactor burns fuel or breeds its first fuel,
 their turbine first spins up to speed, they link a beam, their battery bank reaches `bankCapacityMilestone`,
+their substation first supplies a district, its Backup Starter first starts a generator, a Field Booster on their grid first
+boosts a machine,
 or a quest mod rewards them a fuel rod. Each row is a gate id against the player's UUID, nothing else; it is
 written only through Core's `ProgressionGates` API (never logged or broadcast), an owner who opted out of
 NeroTech's attribution gets none, and the rows are stored, exported and erased by Neroland Core under

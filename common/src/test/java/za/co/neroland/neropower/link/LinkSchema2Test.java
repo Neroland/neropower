@@ -122,7 +122,7 @@ class LinkSchema2Test {
         assertEquals("public", a.get("scope").getAsString());
         assertFalse(PlantScope.leaks(a), a.toString());
         assertFalse(a.has("asOf"), "no clock: identical answers");
-        assertEquals(41, a.getAsJsonArray("blocks").size(), "every NeroPower block");
+        assertEquals(51, a.getAsJsonArray("blocks").size(), "every NeroPower block");
         Set<String> lines = new java.util.HashSet<>();
         for (JsonElement l : a.getAsJsonArray("fuelLines")) {
             lines.add(l.getAsJsonObject().get("id").getAsString());

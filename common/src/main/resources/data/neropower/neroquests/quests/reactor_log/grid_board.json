@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.grid_board.title",
+  "description": "quest.neropower.reactor_log.grid_board.desc",
+  "icon": "neropower:grid_board",
+  "prerequisites": ["neropower:reactor_log/first_district"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "neropower:grid_board", "count": 1 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 }
+  ],
+  "scope": "player"
+}

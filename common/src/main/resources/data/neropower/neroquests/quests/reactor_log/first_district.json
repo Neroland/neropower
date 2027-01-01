@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.first_district.title",
+  "description": "quest.neropower.reactor_log.first_district.desc",
+  "icon": "neropower:grid_feeder",
+  "prerequisites": ["neropower:reactor_log/substation"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neropower:first_district" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 200 },
+    { "type": "neroquests:currency", "amount": 150 }
+  ],
+  "scope": "player"
+}

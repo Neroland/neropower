@@ -68,8 +68,8 @@ public interface NeroPowerMapSource {
             BeamStatus status) {
     }
 
-    /** The two machine kinds the power layers draw. */
+    /** The machine kinds the power layers draw. */
     enum Kind {
-        REACTOR, BEAM
+        REACTOR, BEAM, SUBSTATION
     }
 }

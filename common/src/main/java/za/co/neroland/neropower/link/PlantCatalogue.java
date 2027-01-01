@@ -15,7 +15,7 @@ import com.google.gson.JsonObject;
 final class PlantCatalogue {
 
     /** Bumped when the catalogue's shape changes (independent of the module schema). */
-    static final int CATALOGUE_VERSION = 1;
+    static final int CATALOGUE_VERSION = 2;
 
     private PlantCatalogue() {
     }
@@ -32,7 +32,7 @@ final class PlantCatalogue {
     record Tiers(List<Tier> rows) {
     }
 
-    /** Every NeroPower block (41), by family. Ids are frozen; roles are the app's grouping words. */
+    /** Every NeroPower block (51), by family. Ids are frozen; roles are the app's grouping words. */
     static final List<Block> BLOCKS = List.of(
             // fission
             new Block("neropower:fission_core", "fission", "controller"),
@@ -81,7 +81,18 @@ final class PlantCatalogue {
             new Block("neropower:power_monitor", "grid", "instrument"),
             // radiation
             new Block("neropower:shielding_block", "radiation", "shielding"),
-            new Block("neropower:shielding_glass", "radiation", "shielding"));
+            new Block("neropower:shielding_glass", "radiation", "shielding"),
+
+            new Block("neropower:substation", "grid", "controller"),
+            new Block("neropower:substation_transformer", "grid", "shell"),
+            new Block("neropower:grid_feeder", "grid", "feeder"),
+            new Block("neropower:grid_board", "grid", "instrument"),
+            new Block("neropower:power_meter", "grid", "meter"),
+            new Block("neropower:backup_starter", "grid", "control"),
+            new Block("neropower:field_booster", "grid", "machine"),
+            new Block("neropower:street_main", "grid", "machine"),
+            new Block("neropower:street_lamp", "grid", "light"),
+            new Block("neropower:city_connection", "grid", "machine"));
 
     /** A fuel line step: what goes in, the process, what comes out. */
     private record Step(String input, String process, String output) {

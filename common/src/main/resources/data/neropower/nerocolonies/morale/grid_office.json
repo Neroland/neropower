@@ -1,0 +1,7 @@
+{
+  "buildings": [
+    {"building": "neropower:grid_office_1", "bonus": 1},
+    {"building": "neropower:grid_office_2", "bonus": 2},
+    {"building": "neropower:grid_office_3", "bonus": 3}
+  ]
+}

@@ -26,7 +26,12 @@ public final class CityLinking {
     private CityLinking() {
     }
 
-    /** Forget everything picked, when a server stops. */
+    /** Forget what one player picked, when their data is erased. */
+    public static void forget(java.util.UUID player) {
+        PICKED.clear(player);
+    }
+
+    /** Forget every pick: a new server starts with none. */
     public static void reset() {
         PICKED.reset();
     }
