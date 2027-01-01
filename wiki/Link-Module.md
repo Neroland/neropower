@@ -2,7 +2,7 @@
 
 NeroPower registers a module with Neroland Core's NeroLink API, so the **NeroLink** companion app can
 show your power plant and send a few safe commands. The module id is `neropower` and it speaks **link
-schema 4** (0.16.0 added `grids`, 0.17.0 added Stellarators to `generators`). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
+schema 4** (since 0.16.0, which added `grids` and Stellarators in `generators`). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
 
 Everything here is scoped to the player who asks. The full privacy rules are on the
 [Privacy](Privacy.md) page.

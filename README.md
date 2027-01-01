@@ -4,7 +4,7 @@
 > **optional add-on to [NeroTech](https://github.com/Neroland/nerotech)**: it adds power *depth* on top
 > of NeroTech's machine framework and generators.
 
-**Version:** `0.17.0`. See the [wiki](wiki/Home.md) for players,
+**Version:** `0.16.0`. See the [wiki](wiki/Home.md) for players,
 [`docs/DESIGN.md`](docs/DESIGN.md) for the design record and [`CHANGELOG.md`](CHANGELOG.md) for what
 each release shipped.
 

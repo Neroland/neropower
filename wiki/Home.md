@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroPower**, an optional power-depth add-on to
 **NeroTech**, built on **Neroland Core**.
 
-> **Version:** `0.17.0`. Keep this wiki updated alongside code changes (see the
+> **Version:** `0.16.0`. Keep this wiki updated alongside code changes (see the
 > repository's contributor notes).
 
 Minecraft 1.20 through 26.4.1 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards

@@ -1,4 +1,4 @@
-"""Stellarator family (0.17.0): the core, the vessel cage and the coil block of the twisted ring.
+"""Stellarator family (0.16.0): the core, the vessel cage and the coil block of the twisted ring.
 
 The band of every coil and the plasma are drawn by ``StellaratorRenderer`` once the ring is formed. They are tinted
 there, so ``stellarator_band`` and ``stellarator_plasma`` are painted in greys.

@@ -7,22 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.17.0] - 2027-01-01
-
-### Added
-
-- **Stellarator:** a twisted fusion ring 11, 15 or 19 blocks wide that makes up to 8,000, 16,000 or 32,000 NE/t.
-  Cool its superconducting coils with Cryo Coolant, charge them from your stores, and feed it Deuterium and Helium-3.
-  The output starts at a quarter and climbs to full in ten minutes.
-- If the coils get too warm or the fuel runs out, the plasma goes out and the ring starts again from cold. It never
-  explodes and no block is damaged.
-- Coloured marks show where every part of the ring goes, and the screen counts what is missing.
-- Glowing plasma, sounds and effects while the ring runs.
-- Three quests for NeroQuests and a chapter in the Power Guide.
-- Your own Stellarators in the NeroLink app (link schema 4) and on the map.
-- A running ring in `/neropower gallery` and in the Nero Mods Demo world.
-- Eleven settings and a wiki page.
-
 ## [0.16.0] - 2027-01-01
 
 ### Added
@@ -40,9 +24,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Street Main and Street Lamps** that dim when the grid runs short and go dark in a blackout.
 - **Grid Office** for NeroColonies, in three levels: it shares the power you bring to its City Connection with the whole
   colony and lifts morale.
-- Seven quests for NeroQuests, a grid section for the NeroLink app (link schema 3), and your own Substations on the map.
-- A grid corner in `/neropower gallery` and in the Nero Mods Demo world.
-- Eighteen settings for all of this, and four wiki pages.
+- **Stellarator:** a twisted fusion ring 11, 15 or 19 blocks wide that makes up to 8,000, 16,000 or 32,000 NE/t.
+  Cool its superconducting coils with Cryo Coolant, charge them from your stores, and feed it Deuterium and Helium-3.
+  The output starts at a quarter and climbs to full in ten minutes.
+- If the coils get too warm or the fuel runs out, the plasma goes out and the ring starts again from cold. It never
+  explodes and no block is damaged.
+- Coloured marks show where every part of the ring goes, and the screen counts what is missing.
+- Glowing plasma, sounds and effects while the ring runs.
+- Ten quests for NeroQuests and new chapters in the Power Guide.
+- Your Substations and Stellarators on the map and in the NeroLink app (link schema 4).
+- A grid corner and a running Stellarator in `/neropower gallery` and in the Nero Mods Demo world.
+- Settings for all of this, and five wiki pages.
 
 ### Changed
 

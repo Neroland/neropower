@@ -13,7 +13,7 @@
   when all 60 cells and their `ecjCheck` build green.
 - Mod id: **`neropower`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neropower`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version`). 0.17.0 adds the Stellarator (see "Stellarator" below). 0.16.0 adds power grids (see "Power grids" below). 0.15.0 gives block textures the Neroland block style (new shading, same colours). 0.14.0 adds carried radiation (`radiation/CarriedSources`, item tags
+- Version: **0.16.0** (`mod_version`). 0.16.0 adds power grids and the Stellarator (see "Power grids" and "Stellarator" below). 0.15.0 gives block textures the Neroland block style (new shading, same colours). 0.14.0 adds carried radiation (`radiation/CarriedSources`, item tags
   `neropower:radioactive/strong|weak`, public seam `api.CarriedRadiation`; computed per pass, never stored). 0.13.0 adds `demo/NeroPowerDemoModule`, the exhibit for Core's Nero Mods Demo
   world (`>=26.3` only; it places its own machines through `GalleryStation.placeExhibit`, all marked exhibits; every
   generator there needs a consumer; check it with `:fabric:26.4.1:captureDemo`). 0.11.0 adds upgrade slot hover hints (each menu's `upgradeSlotHint()`). 0.10.0 adds Minecraft 26.4 (NeoForge, Fabric and Forge). 0.9.0 answers Neroland Core 1.27.0's map API (see the
@@ -35,7 +35,7 @@
   by themselves. Enum orders (`GridStage`, `DistrictPriority`) are saved and sent: append only. The **Grid Office** for
   NeroColonies (three blueprints, one tending file each, a morale file) comes from `tools/gen_colony_blueprints.py`; its one
   machine is the City Connection. Art: `tools/painters/city.py`. Link section `grids` (schema 3) never carries a district's typed name.
-- **Stellarator (0.17.0).** `stellarator/StellaratorCore` is the pure, tested state machine (cool, charge, burn, collapse), `multiblock/StellaratorShape`
+- **Stellarator (0.16.0).** `stellarator/StellaratorCore` is the pure, tested state machine (cool, charge, burn, collapse), `multiblock/StellaratorShape`
   the ring in three widths, worked out from the radius alone: keep it stable, or rings that stand fall apart in an update. It never
   explodes or breaks a block. `Phase` is saved and sent: append only. The plasma tube is `StellaratorTube` (pure). Art: `tools/painters/stellarator.py`.
 - Dependencies: **Neroland Core 1.41.1** (`nerolandcore_version`) and **NeroTech 0.23.0**

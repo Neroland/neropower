@@ -222,7 +222,7 @@ transmitters and relays in the world save.
 
 ## NeroLink companion-app exposure
 
-NeroPower registers a module (`neropower`, **link schema 3**) with Neroland Core's NeroLink SPI. What
+NeroPower registers a module (`neropower`, **link schema 4**) with Neroland Core's NeroLink SPI. What
 the companion app can see and do is deliberately narrow:
 
 - **Never a server-wide roster.** The fission, turbine, storage, beam, grid and generator sections list only
