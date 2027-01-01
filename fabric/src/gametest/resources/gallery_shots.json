@@ -159,6 +159,34 @@
       "commands": [
         "time set noon"
       ]
+    },
+    {
+      "slug": "power_grid",
+      "camera": [
+        28.5,
+        206.5,
+        15.0
+      ],
+      "yaw": -126.9,
+      "pitch": 21.8,
+      "settleTicks": 100,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "power_grid_at_night",
+      "camera": [
+        28.0,
+        205.0,
+        3.0
+      ],
+      "yaw": -65.0,
+      "pitch": 15.0,
+      "settleTicks": 100,
+      "commands": [
+        "time set midnight"
+      ]
     }
   ]
 }

@@ -99,9 +99,9 @@ public class CityScreen extends PowerMachineScreen<CityMenu> {
             words(34, tr(controls ? "substation.incomplete.how" : "board.unlinked.how"), GridScreenKit.SUBTLE);
             return;
         }
-        stageLine(18, view.stage());
+        stageLine(19, view.stage());
         if (view.seconds() != GridLadder.NEVER) {
-            right(134, 18, Component.literal(GaugeMath.duration(view.seconds() * 20L)), GridScreenKit.VALUE);
+            right(134, 19, Component.literal(GaugeMath.duration(view.seconds() * 20L)), GridScreenKit.VALUE);
         }
         explain(LEFT, 17, WIDTH, 10, Component.translatable("neropower.grid.stage." + id(view.stage())),
                 tr("stage." + id(view.stage()) + ".tip"), view.seconds() == GridLadder.NEVER ? tr("reserve.steady")
@@ -163,7 +163,7 @@ public class CityScreen extends PowerMachineScreen<CityMenu> {
             return;
         }
         GridView.Line line = feeder.shownLine();
-        stageLine(18, feeder.shownStage());
+        stageLine(19, feeder.shownStage());
         button(LEFT, 30, 12, 12, Component.literal("<"), true, MenuButtons.encode(GridFeederBlockEntity.ACTION_NAME,
                 Math.floorMod(line.preset() - 1, DistrictNames.count())), tr("feeder.name.previous"));
         button(122, 30, 12, 12, Component.literal(">"), true, MenuButtons.encode(GridFeederBlockEntity.ACTION_NAME,
@@ -187,10 +187,10 @@ public class CityScreen extends PowerMachineScreen<CityMenu> {
         int role = this.menu.role();
         boolean owner = role == 1;
         boolean customer = role == 2;
-        text(LEFT, 18, tr("meter.now", GaugeMath.compact(meter.lastSecond() / CityBlockEntity.SECOND)),
+        text(LEFT, 20, tr("meter.now", GaugeMath.compact(meter.lastSecond() / CityBlockEntity.SECOND)),
                 GridScreenKit.VALUE);
-        text(LEFT, 29, tr("meter.today", GaugeMath.compact(meter.today())), GridScreenKit.VALUE);
-        text(LEFT, 40, tr("meter.total", GaugeMath.compact(meter.total())), GridScreenKit.VALUE);
+        text(LEFT, 31, tr("meter.today", GaugeMath.compact(meter.today())), GridScreenKit.VALUE);
+        text(LEFT, 42, tr("meter.total", GaugeMath.compact(meter.total())), GridScreenKit.VALUE);
         explain(LEFT, 17, 90, 10, tr("meter.now", GaugeMath.grouped(meter.lastSecond() / CityBlockEntity.SECOND)));
         explain(LEFT, 28, 90, 10, tr("meter.today", GaugeMath.grouped(meter.today())), tr("meter.today.tip"));
         explain(LEFT, 39, 90, 10, tr("meter.total", GaugeMath.grouped(meter.total())));
