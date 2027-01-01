@@ -49,6 +49,7 @@ public final class ModBlockEntities {
         out.addAll(za.co.neroland.neropower.registry.content.GenerationContent.energyTypes());
         out.addAll(za.co.neroland.neropower.registry.content.StorageContent.energyTypes());
         out.addAll(za.co.neroland.neropower.registry.content.GridContent.energyTypes());
+        out.addAll(za.co.neroland.neropower.registry.content.CityContent.energyTypes());
         return List.copyOf(out);
     }
 

@@ -48,6 +48,12 @@ public final class MilestoneGates {
     public static final Identifier SMES_CHARGED = gate("smes_charged");
     /** A Vitrifier finished its first Vitrified Waste log. */
     public static final Identifier FIRST_VITRIFIED = gate("first_vitrified");
+    /** A Substation feeds its first district. */
+    public static final Identifier FIRST_DISTRICT = gate("first_district");
+    /** A Backup Starter has started generators for a grid that ran short. */
+    public static final Identifier BACKUP_STARTED = gate("backup_started");
+    /** A Field Booster speeds up at least ten machines. */
+    public static final Identifier FIELD_BOOSTED = gate("field_boosted");
 
     private static boolean initialised;
 

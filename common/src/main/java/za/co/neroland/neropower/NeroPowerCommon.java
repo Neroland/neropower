@@ -60,6 +60,7 @@ public final class NeroPowerCommon {
         za.co.neroland.neropower.backend.BackEndConfig.init();
         za.co.neroland.neropower.generation.GenerationConfig.init();
         za.co.neroland.neropower.grid.GridConfig.init();
+        za.co.neroland.neropower.city.CityConfig.init();
         NeroPowerConfig.load();
         // Opt-out, anonymous crash reporting (Sentry, EU ingest). Right after the config load so the
         // telemetryEnabled opt-out is honoured before Sentry is ever initialised; see PRIVACY.md.
@@ -82,6 +83,7 @@ public final class NeroPowerCommon {
         za.co.neroland.neropower.registry.content.GenerationContent.init();
         za.co.neroland.neropower.registry.content.StorageContent.init();
         za.co.neroland.neropower.registry.content.GridContent.init();
+        za.co.neroland.neropower.registry.content.CityContent.init();
         za.co.neroland.neropower.registry.content.RadiationContent.init();
         za.co.neroland.neropower.registry.content.ToolContent.init();
         // Add-on seam: every NeroPower machine on NeroTech's capability surfaces. Must happen here,
