@@ -10,7 +10,7 @@ map mod decides how to show the answer. Without a map mod none of this does anyt
 
 | Layer | What it shows | Who sees it |
 | --- | --- | --- |
-| **Power** | Your own fission reactors, [Substations](Power-Grids.md) and beam endpoints, loaded and within 128 blocks of you | Only the recorded owner |
+| **Power** | Your own fission reactors, [Stellarators](Stellarator.md), [Substations](Power-Grids.md) and beam endpoints, loaded and within 128 blocks of you | Only the recorded owner |
 | **Scorch zones** | Live scorched ground left by a failed reactor | Anyone within 128 blocks (a hazard with no owner) |
 
 Other players' machines and machines with no recorded owner are never on the map.

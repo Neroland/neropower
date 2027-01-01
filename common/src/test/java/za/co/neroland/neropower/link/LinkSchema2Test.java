@@ -67,7 +67,7 @@ class LinkSchema2Test {
     @Test
     void discoveryAdvertisesSchema3WithEverySchema1SectionKept() {
         LinkModuleInfo info = NeroLinkRegistry.module("neropower").orElseThrow();
-        assertEquals(3, info.schemaVersion());
+        assertEquals(4, info.schemaVersion());
         assertTrue(info.dataSections().containsAll(List.of("beams", "fission", "storage", "generators")),
                 "schema-1 section ids are kept");
         assertTrue(info.dataSections().containsAll(List.of("turbines", "catalogue")), "schema-2 additions");
@@ -122,7 +122,7 @@ class LinkSchema2Test {
         assertEquals("public", a.get("scope").getAsString());
         assertFalse(PlantScope.leaks(a), a.toString());
         assertFalse(a.has("asOf"), "no clock: identical answers");
-        assertEquals(51, a.getAsJsonArray("blocks").size(), "every NeroPower block");
+        assertEquals(54, a.getAsJsonArray("blocks").size(), "every NeroPower block");
         Set<String> lines = new java.util.HashSet<>();
         for (JsonElement l : a.getAsJsonArray("fuelLines")) {
             lines.add(l.getAsJsonObject().get("id").getAsString());
@@ -149,7 +149,7 @@ class LinkSchema2Test {
                 assertTrue(out.has(key), section + " keeps schema-1 key " + key);
             }
             assertEquals("proximity", out.get("scope").getAsString());
-            assertEquals(3, out.get("schema").getAsInt());
+            assertEquals(4, out.get("schema").getAsInt());
         }
     }
 

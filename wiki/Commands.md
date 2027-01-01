@@ -13,7 +13,7 @@ NeroPower has no data command of its own.
 | --- | --- |
 | `/neropower gallery` | Builds a walkable power station around you, with every NeroPower block on show and running |
 | `/neropower gallery tour` | Takes you to the first stop of the tour (same as `gallery tour 1`) |
-| `/neropower gallery tour <stop>` | Takes you to stop `<stop>` (1 to 17), shows its caption and the command for the next stop |
+| `/neropower gallery tour <stop>` | Takes you to stop `<stop>` (1 to 18), shows its caption and the command for the next stop |
 | `/neropower gallery clear` | Removes the gallery and only what it placed: empties its containers, removes every block it put down that is still there (machines only while they are still exhibits) and its label stands. Blocks and machines built there since stay |
 
 The station is built at your position, facing north, in a box from 31 blocks west to 47 blocks east,
@@ -40,6 +40,7 @@ What the station shows:
   receivers, plus an Orbital Receiver.
 - **A grid corner:** a Substation with a Grid Board and four districts: workshops behind a Power Meter, a City
   Connection, a Field Booster between two machines, and a Street Main with its lamps, plus a Backup Starter.
+- **A Stellarator:** a burning ring 15 blocks wide.
 - **The small generators:** an RTG, a Betavoltaic Cell, a Hydrogen Fuel Cell and the three Battery Cells.
 
 Gallery machines are **exhibits**. They record no owner and no operator, so using them opens no

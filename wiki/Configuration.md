@@ -10,7 +10,7 @@ which are **client-local**: each player decides for themselves.
 
 Permille values are thousandths: `600` = 60 %.
 
-This page lists all 165 keys.
+This page lists all 176 keys.
 
 ## Master toggles
 
@@ -219,6 +219,24 @@ See [Power Grids](Power-Grids.md), [Power Meter](Power-Meter.md) and [Grid Machi
 | `streetMainRange` | `48` | 4–128 | Blocks between a Street Lamp and its Street Main. |
 | `streetLampEnergy` | `2` | 0–1000 | NE/t one Street Lamp uses. |
 | `cityConnectionCapacity` | `250000` | 1000–100000000 | NE a City Connection holds for its colony. |
+
+## Stellarator
+
+See [Stellarator](Stellarator.md).
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `stellaratorOutputSmall` | `8000` | 1–10000000 | NE/t of an 11 wide ring at full output. |
+| `stellaratorOutputMedium` | `16000` | 1–10000000 | NE/t of a 15 wide ring at full output. |
+| `stellaratorOutputLarge` | `32000` | 1–10000000 | NE/t of a 19 wide ring at full output. |
+| `stellaratorChargeSmall` | `5000000` | 1000–2000000000 | NE that charge the coils of an 11 wide ring. |
+| `stellaratorChargeMedium` | `12000000` | 1000–2000000000 | NE that charge the coils of a 15 wide ring. |
+| `stellaratorChargeLarge` | `30000000` | 1000–2000000000 | NE that charge the coils of a 19 wide ring. |
+| `stellaratorChargeSeconds` | `180` | 5–3600 | Shortest time in seconds to charge the coils. |
+| `stellaratorClimbSeconds` | `600` | 1–7200 | Seconds from a quarter to full output. |
+| `stellaratorCoolantPerTick` | `1` | 0–1000 | mB of Cryo Coolant a tick for the smallest ring; the larger ones take two and three times as much. |
+| `stellaratorDeuteriumPerSecond` | `40` | 1–100000 | mB of Deuterium a second for the smallest ring; the larger ones take two and three times as much. |
+| `stellaratorHelium3PerSecond` | `20` | 1–100000 | mB of Helium-3 a second for the smallest ring; the larger ones take two and three times as much. |
 
 ## RTG and Stirling
 

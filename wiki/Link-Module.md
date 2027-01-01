@@ -2,7 +2,7 @@
 
 NeroPower registers a module with Neroland Core's NeroLink API, so the **NeroLink** companion app can
 show your power plant and send a few safe commands. The module id is `neropower` and it speaks **link
-schema 3** (since 0.16.0, which added `grids`). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
+schema 4** (0.16.0 added `grids`, 0.17.0 added Stellarators to `generators`). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
 
 Everything here is scoped to the player who asks. The full privacy rules are on the
 [Privacy](Privacy.md) page.
@@ -51,10 +51,10 @@ nothing else.
 | `storage` | Battery banks (cells, stored and capacity, mode) and every other store kind (Surge Bank, Momentum Wheel, Storage Ring, battery cell): stored, capacity, fill, last in and out |
 | `beams` | Endpoint kind, beam status, linked, loss, last pass (Phased Array Emitter) |
 | `grids` | Substations: formed, `grid` (`normal`, `warning`, `shedding`, `blackout`), reserve and capacity in NE, supply and demand in NE/t, `secondsLeft` while the reserve is shrinking, and `districts` with slot, priority, on, cut, demand and flow. A district's typed name is never sent |
-| `generators` | RTG (fuelled, output, days left), Stirling, Hydrogen Fuel Cell and Betavoltaic Cell state |
+| `generators` | RTG (fuelled, output, days left), Stirling, Hydrogen Fuel Cell and Betavoltaic Cell state; Stellarator: formed, `width`, `state` (`off`, `cooling`, `charging`, `ready`, `burning`, `collapsed`), `output` and `fullOutput` in NE/t, `warmthPermille` of the coils |
 | `catalogue` | **Public**, the same for every player: every block by family and role, the fuel lines as step lists, and the storage tiers with this server's capacity and I/O |
 
-Section field names from schemas 1 and 2 keep their names and meanings, so an older reader still gets a valid
+Section field names from schemas 1 to 3 keep their names and meanings, so an older reader still gets a valid
 answer. A player who is offline gets an empty section with a note.
 
 ### Actions

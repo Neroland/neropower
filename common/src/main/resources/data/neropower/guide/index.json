@@ -8,6 +8,7 @@
     "beam_grids",
     "grid_tools",
     "city_grid",
+    "stellarator",
     "generation",
     "radiation"
   ]

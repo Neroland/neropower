@@ -32,7 +32,7 @@ final class PlantCatalogue {
     record Tiers(List<Tier> rows) {
     }
 
-    /** Every NeroPower block (51), by family. Ids are frozen; roles are the app's grouping words. */
+    /** Every NeroPower block (54), by family. Ids are frozen; roles are the app's grouping words. */
     static final List<Block> BLOCKS = List.of(
             // fission
             new Block("neropower:fission_core", "fission", "controller"),
@@ -92,7 +92,11 @@ final class PlantCatalogue {
             new Block("neropower:field_booster", "grid", "machine"),
             new Block("neropower:street_main", "grid", "machine"),
             new Block("neropower:street_lamp", "grid", "light"),
-            new Block("neropower:city_connection", "grid", "machine"));
+            new Block("neropower:city_connection", "grid", "machine"),
+            // stellarator
+            new Block("neropower:stellarator_core", "generation", "controller"),
+            new Block("neropower:stellarator_vessel", "generation", "shell"),
+            new Block("neropower:stellarator_coil", "generation", "coil"));
 
     /** A fuel line step: what goes in, the process, what comes out. */
     private record Step(String input, String process, String output) {

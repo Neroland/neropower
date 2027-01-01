@@ -4,7 +4,7 @@
 > **optional add-on to [NeroTech](https://github.com/Neroland/nerotech)**: it adds power *depth* on top
 > of NeroTech's machine framework and generators.
 
-**Version:** `0.16.0`. See the [wiki](wiki/Home.md) for players,
+**Version:** `0.17.0`. See the [wiki](wiki/Home.md) for players,
 [`docs/DESIGN.md`](docs/DESIGN.md) for the design record and [`CHANGELOG.md`](CHANGELOG.md) for what
 each release shipped.
 
@@ -20,6 +20,7 @@ each release shipped.
   Ring and portable Power Cells.
 - **Beamed power and grids** — transmitters, receivers, relays, the Beam Splitter and Phased Array
   Emitter, plus Circuit Breaker, Load Bank and Power Monitor.
+- **Stellarator** — a twisted fusion ring in three widths, up to 32,000 NE/t, with cold coils and no explosions.
 - **Power grids** — a Substation with up to eight prioritised districts, fair blackouts, a Grid Board, a
   Power Meter that can sell power, a Backup Starter, a Field Booster, street lights and a colony Grid Office.
 - **Optional radiation** — chunk contamination with shielding, a Geiger Counter, a Dosimeter Badge and
@@ -28,8 +29,8 @@ each release shipped.
   terrain damage off by default on servers.
 - **RTG**, **Stirling**, **Hydrogen Fuel Cell** and **Betavoltaic Cell** generators.
 - **Power Guide, quests and a gallery** — an in-game guide, the *Reactor Log* NeroQuests chapter
-  (25 quests, inert data without NeroQuests) and `/neropower gallery` with a guided tour.
-- **NeroLink module** (link schema 3) — scoped, coordinate-free plant data for the companion app.
+  (28 quests, inert data without NeroQuests) and `/neropower gallery` with a guided tour.
+- **NeroLink module** (link schema 4) — scoped, coordinate-free plant data for the companion app.
 
 ## Requirements
 

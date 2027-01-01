@@ -107,7 +107,7 @@ class GalleryPlanTest {
 
     @Test
     void tourHasSeventeenStopsInsideTheBoxWithEnglishCaptions() throws IOException {
-        assertEquals(17, PLAN.tourStops().size());
+        assertEquals(18, PLAN.tourStops().size());
         String lang = Files.readString(root().resolve(
                 "common/src/main/resources/assets/neropower/lang/en_us.json"), StandardCharsets.UTF_8);
         Set<String> keys = new HashSet<>();

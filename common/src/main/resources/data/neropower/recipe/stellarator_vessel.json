@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "PFP",
+    "PNP"
+  ],
+  "key": {
+    "P": "#c:plates/cindersteel",
+    "N": "nerotech:nero_coil",
+    "F": "nerotech:machine_frame"
+  },
+  "result": {
+    "id": "neropower:stellarator_vessel",
+    "count": 6
+  }
+}

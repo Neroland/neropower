@@ -13,6 +13,7 @@ NeroPower is an add-on for NeroTech, and it picks up where a wall of generators 
 - 💨 **Spin up a steam turbine.** Switch your reactor to steam and watch the rotor turn through the windows of a turbine up to 16 blocks long.
 - ⚡ **Beam power through the air.** Aim a transmitter at a receiver, bounce the beam off relays and split it between buildings. Just don't stand in it. Beams are linked with Neroland Core's Configurator, which needs Nero Alloy from a mod such as Nerospace, NeroAgriculture, NeroEvents or NeroRuins.
 - 🏙️ **Run the power company.** Split your base into districts, decide who keeps the lights on when power runs short, and watch the street lamps dim. With NeroEconomy you can even sell power to your neighbours.
+- 🌟 **Light a star in a ring.** The Stellarator is a twisted fusion ring up to 19 blocks wide that makes 32,000 NE/t. Keep its coils cold and its fuel flowing, or the plasma goes out. It never explodes.
 - 🚀 **Double your workshop.** A Field Booster makes NeroTech machines work twice as fast, if your grid can feed it.
 - 🔋 **Store a ridiculous amount of energy.** Stack Battery Cells, spin a Momentum Wheel, or chill a Storage Ring that grows with every coil you add.
 - 🧪 **Breed better fuel.** Turn a working reactor into a breeder and make Braided Fuel Rods that burn stronger and last longer.
@@ -37,7 +38,7 @@ NeroTech is required. The others are optional:
 - **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** draws your beam links and the contamination you measured with a Geiger Counter.
 - **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** lets a colony build a Power House that feeds its other buildings, or a Grid Office that shares the power from your grid.
 - **[NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy)** lets you sell power through a Power Meter.
-- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds the Reactor Log, a guided chapter of 25 quests.
+- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds the Reactor Log, a guided chapter of 28 quests.
 
 ## Good to know
 

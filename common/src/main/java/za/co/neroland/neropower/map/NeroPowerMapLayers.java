@@ -79,6 +79,7 @@ public final class NeroPowerMapLayers implements MapLayerProvider {
     private static final Identifier REACTOR_ICON = id("reactor");
     private static final Identifier BEAM_ICON = id("beam_link");
     private static final Identifier SUBSTATION_ICON = id("substation");
+    private static final Identifier STELLARATOR_ICON = id("stellarator");
     private static final int SCORCH_FILL = 0x40D55E00;
     private static final int SCORCH_BORDER = 0xCCD55E00;
 
@@ -263,11 +264,13 @@ public final class NeroPowerMapLayers implements MapLayerProvider {
             case REACTOR -> "reactor";
             case BEAM -> "beam";
             case SUBSTATION -> "substation";
+            case STELLARATOR -> "stellarator";
         };
         Identifier icon = switch (machine.kind()) {
             case REACTOR -> REACTOR_ICON;
             case BEAM -> BEAM_ICON;
             case SUBSTATION -> SUBSTATION_ICON;
+            case STELLARATOR -> STELLARATOR_ICON;
         };
         BlockPos p = machine.pos();
         MapMarker.Builder b = MapMarker.builder(

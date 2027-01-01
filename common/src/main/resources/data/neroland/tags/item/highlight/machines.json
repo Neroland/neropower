@@ -44,6 +44,9 @@
     "neropower:field_booster",
     "neropower:street_main",
     "neropower:street_lamp",
-    "neropower:city_connection"
+    "neropower:city_connection",
+    "neropower:stellarator_core",
+    "neropower:stellarator_vessel",
+    "neropower:stellarator_coil"
   ]
 }

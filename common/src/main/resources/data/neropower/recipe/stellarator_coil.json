@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "WKW",
+    "PWP"
+  ],
+  "key": {
+    "P": "#c:plates/cindersteel",
+    "W": "#c:wires/superconductor",
+    "K": "#nerotech:coils/tier3"
+  },
+  "result": {
+    "id": "neropower:stellarator_coil",
+    "count": 3
+  }
+}

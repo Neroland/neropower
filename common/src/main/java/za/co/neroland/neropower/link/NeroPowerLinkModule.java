@@ -32,6 +32,9 @@ import za.co.neroland.nerolandcore.link.LinkModuleInfo;
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 import za.co.neroland.nerolandcore.link.NeroLinkRegistry;
 
+import za.co.neroland.neropower.multiblock.StellaratorShape;
+import za.co.neroland.neropower.stellarator.StellaratorCore;
+import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.NeroPowerCommon;
 import za.co.neroland.neropower.city.GridLadder;
 import za.co.neroland.neropower.city.GridView;
@@ -58,7 +61,7 @@ import za.co.neroland.neropower.storage.SurgeBankBlockEntity;
 import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 
 /**
- * NeroPower's NeroLink module, <b>link schema 3</b> — the one class that plugs NeroPower into Core's
+ * NeroPower's NeroLink module, <b>link schema 4</b> — the one class that plugs NeroPower into Core's
  * link SPI as a {@link LinkSnapshotProvider} (read side), a {@link LinkActionHandler} (write side) and a
  * publisher of live events, so the NeroLink bridge serves NeroPower to companion apps. Registered once
  * from {@code NeroPowerCommon.init()} via {@link #register()}.
@@ -77,7 +80,7 @@ import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
  *
  * <p><b>Compatibility.</b> Schema 2 is schema 1 minus location fields: every schema-1 section id and
  * non-location field keeps its name and meaning, so a schema-1 reader still gets a valid answer. A
- * schema 3 only adds the {@code grids} section. A schema-1 action call (with {@code dim/x/y/z} and no {@code h}) gets {@code update_required} — the same
+ * schema 3 only adds the {@code grids} section, schema 4 only the {@code stellarator} generators. A schema-1 action call (with {@code dim/x/y/z} and no {@code h}) gets {@code update_required} — the same
  * answer whether or not a machine stands there, so positions cannot be probed.
  *
  * <p><b>Actions</b> (online only; {@value LinkRateLimiter#MAX_ACTIONS} per
@@ -99,7 +102,7 @@ import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActionHandler {
 
     public static final String MODULE_ID = NeroPowerCommon.MOD_ID;
-    public static final int SCHEMA_VERSION = 3;
+    public static final int SCHEMA_VERSION = 4;
     /** Shown in discovery when the loader cannot report NeroPower's version (tests, off-loader). */
     static final String FALLBACK_VERSION = "0.0.0";
 
@@ -506,6 +509,17 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
             out.addProperty("fuelled", rtg.fuelled());
             out.addProperty("outputPermille", rtg.outputPermille());
             out.addProperty("daysRemaining", rtg.daysRemaining());
+            return true;
+        }
+        if (be instanceof StellaratorCoreBlockEntity ring) {
+            common(ring, out);
+            out.addProperty("kind", "stellarator");
+            out.addProperty("formed", ring.formed());
+            out.addProperty("width", StellaratorShape.plan(ring.size()).width());
+            out.addProperty("state", ring.core().phase().name().toLowerCase(java.util.Locale.ROOT));
+            out.addProperty("output", ring.core().lastOutput());
+            out.addProperty("fullOutput", ring.numbers().output());
+            out.addProperty("warmthPermille", ring.core().warmth() * 1000L / StellaratorCore.WARM);
             return true;
         }
         if (be instanceof StirlingGeneratorBlockEntity stirling) {

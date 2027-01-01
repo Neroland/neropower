@@ -6,6 +6,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import za.co.neroland.neropower.multiblock.Cell;
+import za.co.neroland.neropower.multiblock.StellaratorShape;
+
 /**
  * The gallery power station as pure data: every block, label, exhibit setup and tour stop of
  * {@code /neropower gallery}, as offsets from the command origin (the caller's block position; {@code dy 0} is
@@ -77,7 +80,9 @@ public final class GalleryPlan {
         /** Hand the machine at {@code target} to a Field Booster or Backup Starter. */
         GRID_MACHINE,
         /** Name the district of a Grid Feeder {@code arg} and give it priority {@code count}. */
-        DISTRICT
+        DISTRICT,
+        /** Show a Stellarator of size {@code count} burning. */
+        STELLARATOR
     }
 
     /** One setup step at a block; {@code target} is used by the link kinds only. */
@@ -114,6 +119,7 @@ public final class GalleryPlan {
         p.beamYard();
         p.smallGenerators();
         p.cityCorner();
+        p.stellarator();
         p.labels();
         p.tour();
         return p;
@@ -572,6 +578,20 @@ public final class GalleryPlan {
         link(41, 1, -12, Kind.GRID_MACHINE, 41, 1, -11, 0);
     }
 
+    /** The middle size of the Stellarator, in the open yard behind Unit 1. */
+    private void stellarator() {
+        int size = 1;
+        for (StellaratorShape.Part part : StellaratorShape.plan(size).parts()) {
+            if (part.cell() != Cell.STELLARATOR_CORE) {
+                put(-17 + part.dx(1, 0), 2 + part.up(), -23 + part.dz(1, 0),
+                        NP + (part.cell() == Cell.STELLARATOR_COIL ? "stellarator_coil" : "stellarator_vessel"));
+            }
+        }
+        put(-17, 2, -23, NP + "stellarator_core", PHASE_CONTROLLERS, "facing", "east");
+        this.controllers.add(new Controller(-17, 2, -23, "Stellarator"));
+        setup(-17, 2, -23, Kind.STELLARATOR, "", size);
+    }
+
     private void lamp(int dx, int dz) {
         for (int y = 1; y <= 3; y++) {
             put(dx, y, dz, NP + "street_lamp", "top", y == 3 ? "true" : "false");
@@ -614,6 +634,7 @@ public final class GalleryPlan {
         label(25, 6, -26, "Phased Array Emitter - three receivers in turn");
         label(25, 6, -40, "Beam Receivers");
         label(37, 6, -12, "Substation and Grid Board");
+        label(-23, 5, -23, "Stellarator - deuterium and helium-3 into power");
         label(37, 3, -15, "Power Meter - counts what passes");
         label(41, 4, -16, "City Connection - power for a colony");
         label(37, 3, -6, "Field Booster - faster machines");
@@ -648,6 +669,7 @@ public final class GalleryPlan {
         stop(19.5, 5, -1.5, -120, -5);
         stop(19.5, 5, -33.5, -90, -5);
         stop(33.5, 2, -11.5, -90, 0);
+        stop(-15.5, 7, -13.5, 140, 30);
         stop(4.5, 9, 3.5, 150, 20);
     }
 }

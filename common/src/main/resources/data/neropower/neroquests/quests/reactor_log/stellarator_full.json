@@ -1,0 +1,25 @@
+{
+  "title": "quest.neropower.reactor_log.stellarator_full.title",
+  "description": "quest.neropower.reactor_log.stellarator_full.desc",
+  "icon": "neropower:stellarator_coil",
+  "prerequisites": [
+    "neropower:reactor_log/stellarator_lit"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neropower:stellarator_full"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 1000
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 800
+    }
+  ],
+  "scope": "player"
+}

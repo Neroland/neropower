@@ -26,11 +26,13 @@ import za.co.neroland.neropower.command.GalleryPlan.Kind;
 import za.co.neroland.neropower.command.GalleryPlan.Place;
 import za.co.neroland.neropower.command.GalleryPlan.Setup;
 import za.co.neroland.neropower.command.GalleryStation;
+import za.co.neroland.neropower.multiblock.Cell;
+import za.co.neroland.neropower.multiblock.StellaratorShape;
 import za.co.neroland.neropower.storage.SmesControllerBlockEntity;
 
-// NeroPower's exhibit in a Neroland Core Nero Mods Demo world: seven stops facing the path through the middle of the
+// NeroPower's exhibit in a Neroland Core Nero Mods Demo world: eight stops facing the path through the middle of the
 // plot. North: a steam reactor with its turbine, a Storage Ring and the small generators and a town on its own grid. South: a beam line, a Load
-// Bank heating a Stirling Generator, and spent fuel under water. Every machine is a gallery exhibit: no owner, no
+// Bank heating a Stirling Generator, spent fuel under water and a Stellarator. Every machine is a gallery exhibit: no owner, no
 // radiation, no meltdown. Every generator feeds a Load Bank, so nothing stops because it is full.
 public final class NeroPowerDemoModule implements DemoModule {
 
@@ -92,6 +94,7 @@ public final class NeroPowerDemoModule implements DemoModule {
         heat();
         spentFuel();
         grid();
+        stellarator();
         GalleryStation.placeExhibit(ctx.level(), ctx.origin(), this.places, this.setups);
         // The slow preset makes the six rods last longer.
         if (ctx.level().getBlockEntity(ctx.at(11, 4, 10)) instanceof NeroTechMachineBlockEntity core) {
@@ -114,6 +117,7 @@ public final class NeroPowerDemoModule implements DemoModule {
         sign(ctx, "heat", 25, 4, 22);
         sign(ctx, "waste", 33, 4, 22);
         sign(ctx, "grid", 44, 5, 12);
+        sign(ctx, "stellarator", 44, 5, 20);
     }
 
     private static void sign(DemoBuildContext ctx, String stop, int x, int y, int z) {
@@ -345,6 +349,19 @@ public final class NeroPowerDemoModule implements DemoModule {
         gridLink(41, 1, 12, 44, 9);
         put(42, 1, 12, NP + "fuel_cell", "facing", "south");
         this.setups.add(new Setup(41, 1, 12, Kind.GRID_MACHINE, "", 0, new int[] {42, 1, 12}));
+    }
+
+    // The smallest Stellarator, burning for show: as an exhibit it takes nothing and gives nothing.
+    private void stellarator() {
+        pad(38, 20, 50, 32);
+        for (StellaratorShape.Part part : StellaratorShape.plan(0).parts()) {
+            if (part.cell() != Cell.STELLARATOR_CORE) {
+                put(44 + part.dx(0, -1), 2 + part.up(), 22 + part.dz(0, -1),
+                        NP + (part.cell() == Cell.STELLARATOR_COIL ? "stellarator_coil" : "stellarator_vessel"));
+            }
+        }
+        controller(44, 2, 22, "stellarator_core", "north");
+        setup(44, 2, 22, Kind.STELLARATOR, "", 0);
     }
 
     private void feeder(int x, int z, String facing, String name, int priority) {

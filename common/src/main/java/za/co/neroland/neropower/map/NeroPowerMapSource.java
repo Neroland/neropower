@@ -70,6 +70,6 @@ public interface NeroPowerMapSource {
 
     /** The machine kinds the power layers draw. */
     enum Kind {
-        REACTOR, BEAM, SUBSTATION
+        REACTOR, BEAM, SUBSTATION, STELLARATOR
     }
 }

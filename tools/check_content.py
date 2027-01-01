@@ -83,6 +83,7 @@ FAMILIES = {
     "fluids": {"steam", "exhaust_steam", "heavy_water"},
     "city": {"substation", "substation_transformer", "grid_feeder", "grid_board", "power_meter", "backup_starter",
              "field_booster", "street_main", "street_lamp", "city_connection"},
+    "stellarator": {"stellarator_core", "stellarator_vessel", "stellarator_coil"},
 }
 # Sound groups (the part of an event id before the dot) by family.
 SOUND_GROUPS = {
@@ -92,6 +93,7 @@ SOUND_GROUPS = {
     "storage": {"smes", "momentum_wheel", "surge_bank"},
     "grid": {"breaker", "load_bank", "beam", "phased_array", "scram_key"},
     "radiation": {"geiger", "decontaminant"},
+    "stellarator": {"stellarator"},
 }
 
 _FACING = ("north", "east", "south", "west")
@@ -102,11 +104,12 @@ MACHINES = {"reactor_steam_port", "turbine_steam_port", "condenser", "vitrifier"
             "betavoltaic_cell", "surge_bank", "momentum_wheel", "beam_splitter", "phased_array_emitter",
             "load_bank", "power_monitor",
             "substation", "substation_transformer", "grid_feeder", "grid_board", "power_meter",
-            "backup_starter", "field_booster", "street_main", "city_connection"}
+            "backup_starter", "field_booster", "street_main", "city_connection",
+            "stellarator_core"}
 ALARM_MACHINES = {"reactor_control_computer", "turbine_helm", "spent_fuel_pool", "smes_controller",
                   "circuit_breaker"}
 # Machines without a status of their own: a multiblock part and a wall display.
-UNLIT_MACHINES = {"substation_transformer", "grid_board"}
+UNLIT_MACHINES = {"substation_transformer", "grid_board", "stellarator_core"}
 EXTRA_STATES = {
     "turbine_spindle": {"axis": _AXIS, "vanes": ("none", "steel", "cindersteel", "superconducting")},
     "turbine_stator": {"axis": _AXIS, "winding": ("none", "tier1", "tier2", "tier3")},
@@ -133,7 +136,7 @@ EXTRA_STATES = {
 # Full cubes with no block entity: declared states are exactly EXTRA_STATES (or none).
 PLAIN_BLOCKS = {"graphite_moderator", "moderator_tank", "breeder_blanket", "europium_control_rod_assembly",
                 "turbine_shroud", "turbine_spindle", "turbine_stator", "smes_coil", "shielding_block",
-                "shielding_glass", "street_lamp"}
+                "shielding_glass", "street_lamp", "stellarator_vessel", "stellarator_coil"}
 PLACEHOLDER_MARK = b"neropower-placeholder"
 
 

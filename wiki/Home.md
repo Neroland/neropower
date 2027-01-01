@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroPower**, an optional power-depth add-on to
 **NeroTech**, built on **Neroland Core**.
 
-> **Version:** `0.16.0`. Keep this wiki updated alongside code changes (see the
+> **Version:** `0.17.0`. Keep this wiki updated alongside code changes (see the
 > repository's contributor notes).
 
 Minecraft 1.20 through 26.4.1 runs on Fabric, every line but 1.20.5 on Forge, and 1.20.2 onwards
@@ -25,6 +25,7 @@ above any NeroPower machine screen) walks through the same ground step by step.
 
 - [Fission Reactor](Fission-Reactor.md) — the multiblock in three sizes, fuel rods, burn-up, control rods, poisoning, the Control Computer, SCRAM
 - [Fuel Lines](Fuel-Lines.md) — the standard line, moderators, Pallurite, the Breeder Blanket, the Braided Fuel Rod
+- [Stellarator](Stellarator.md) — a fusion ring in three widths, up to 32,000 NE/t, that can go out but never explode
 - [Steam Plant](Steam-Plant.md) — steam mode, the steam turbine, the Steam Condenser, the Hydrogen Fuel Cell and Betavoltaic Cell
 - [RTG and Stirling](RTG-and-Stirling.md) — the two stateful generators
 - [Failure Stages](Failure-Stages.md) — how machines warn, degrade and fail; server safety config
@@ -53,7 +54,7 @@ above any NeroPower machine screen) walks through the same ground step by step.
 - [Tools](Tools.md) — Geiger Counter, Dosimeter Badge, Beam Alignment Scope, SCRAM Key, the two upgrade modules
 - [Commands](Commands.md) — `/neropower gallery` (with `tour` and `clear`) and `/neropower budget`
 - [Configuration](Configuration.md) — every `neropower.properties` key
-- [Link Module](Link-Module.md) — what the NeroLink companion app can see and do (link schema 3)
+- [Link Module](Link-Module.md) — what the NeroLink companion app can see and do (link schema 4)
 - [Maps](Maps.md) — map layers, beam-link lines, the contamination field and located failure alerts
 - [Privacy](Privacy.md) — what the mod stores about players and how to erase it
 - [Create Compatibility](Create-Compatibility.md) — which NeroPower blocks Create contraptions leave in place

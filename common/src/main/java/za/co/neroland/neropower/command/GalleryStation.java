@@ -58,6 +58,7 @@ import za.co.neroland.neropower.grid.LoadBankBlockEntity;
 import za.co.neroland.neropower.machine.Exhibits;
 import za.co.neroland.neropower.registry.ModTags;
 import za.co.neroland.neropower.storage.BankControllerBlockEntity;
+import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.storage.SmesControllerBlockEntity;
 import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 
@@ -381,6 +382,11 @@ public final class GalleryStation {
                     computer.setAutoScramAt((int) s.count());
                 }
             }
+            case STELLARATOR -> {
+                if (be instanceof StellaratorCoreBlockEntity ring) {
+                    ring.exhibit((int) s.count());
+                }
+            }
             case CHARGE_PERMILLE -> {
                 if (be instanceof NeroTechMachineBlockEntity machine) {
                     charge(machine.getEnergy(), s.count());
@@ -528,6 +534,9 @@ public final class GalleryStation {
         }
         if (be instanceof SmesControllerBlockEntity ring) {
             return ring.core().formed();
+        }
+        if (be instanceof StellaratorCoreBlockEntity ring) {
+            return ring.formed();
         }
         return false;
     }
