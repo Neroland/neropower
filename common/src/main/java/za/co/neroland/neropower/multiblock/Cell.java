@@ -28,7 +28,9 @@ public enum Cell {
     TURBINE_STEAM_PORT,
     // --- storage ring ---
     SMES_CONTROLLER,
-    SMES_COIL;
+    SMES_COIL,
+    SUBSTATION,
+    SUBSTATION_TRANSFORMER;
 
     /** Whether this cell may sit inside a fission shell. */
     public boolean reactorInterior() {

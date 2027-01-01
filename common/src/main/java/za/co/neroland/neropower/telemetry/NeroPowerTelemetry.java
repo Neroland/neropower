@@ -26,6 +26,7 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
 import za.co.neroland.neropower.NeroPowerCommon;
 import za.co.neroland.neropower.config.NeroPowerConfig;
 import za.co.neroland.neropower.platform.IPlatformHelper;
@@ -128,7 +129,8 @@ public final class NeroPowerTelemetry {
         String modVersion = platform.getModVersion();
         boolean dev = platform.isDevelopmentEnvironment();
         SentryOptions options = baseOptions(modVersion, dev ? "development" : environmentOf(modVersion));
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "neropower");
         scopes = own;
         own.configureScope(scope -> {
