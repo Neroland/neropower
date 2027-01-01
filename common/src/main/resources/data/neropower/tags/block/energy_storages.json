@@ -11,6 +11,9 @@
     },
     "neropower:surge_bank",
     "neropower:momentum_wheel",
-    "neropower:smes_controller"
+    "neropower:smes_controller",
+    "neropower:substation",
+    "neropower:substation_transformer",
+    "neropower:city_connection"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "GBG",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glowstone_dust",
+    "B": "nerotech:circuit_board"
+  },
+  "result": {
+    "id": "neropower:street_main",
+    "count": 1
+  }
+}

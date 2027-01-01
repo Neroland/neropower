@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "NFN",
+    "PQP"
+  ],
+  "key": {
+    "P": "#c:plates/cindersteel",
+    "L": "#nerotech:processors/logic",
+    "N": "nerotech:nero_coil",
+    "F": "nerotech:machine_frame",
+    "Q": "#nerotech:components/capacitors"
+  },
+  "result": {
+    "id": "neropower:field_booster",
+    "count": 1
+  }
+}

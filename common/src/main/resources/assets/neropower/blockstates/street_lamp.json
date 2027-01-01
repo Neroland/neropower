@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "light=0,top=true": {
+      "model": "neropower:block/street_lamp"
+    },
+    "light=0,top=false": {
+      "model": "neropower:block/street_lamp_post"
+    },
+    "light=1,top=true": {
+      "model": "neropower:block/street_lamp_1"
+    },
+    "light=1,top=false": {
+      "model": "neropower:block/street_lamp_post"
+    },
+    "light=2,top=true": {
+      "model": "neropower:block/street_lamp_2"
+    },
+    "light=2,top=false": {
+      "model": "neropower:block/street_lamp_post"
+    },
+    "light=3,top=true": {
+      "model": "neropower:block/street_lamp_3"
+    },
+    "light=3,top=false": {
+      "model": "neropower:block/street_lamp_post"
+    }
+  }
+}

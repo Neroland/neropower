@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "neropower:block/grid_board"
+    },
+    "facing=east": {
+      "model": "neropower:block/grid_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "neropower:block/grid_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "neropower:block/grid_board",
+      "y": 270
+    }
+  }
+}

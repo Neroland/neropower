@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/city_connection",
+  "textures": {
+    "front": "neropower:block/city_connection_front",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

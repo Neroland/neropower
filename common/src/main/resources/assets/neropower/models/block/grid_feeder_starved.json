@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/grid_feeder",
+  "textures": {
+    "front": "neropower:block/grid_feeder_front",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "MFM",
+    "PCP"
+  ],
+  "key": {
+    "P": "#c:plates/cindersteel",
+    "B": "nerotech:circuit_board",
+    "M": "neropower:power_monitor",
+    "F": "nerotech:machine_frame",
+    "C": "neropower:battery_cell_basic"
+  },
+  "result": {
+    "id": "neropower:substation",
+    "count": 1
+  }
+}

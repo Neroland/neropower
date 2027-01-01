@@ -81,6 +81,8 @@ FAMILIES = {
     "radiation": {"shielding_block", "shielding_glass", "geiger_counter", "dosimeter_badge",
                   "decontaminant"},
     "fluids": {"steam", "exhaust_steam", "heavy_water"},
+    "city": {"substation", "substation_transformer", "grid_feeder", "grid_board", "power_meter", "backup_starter",
+             "field_booster", "street_main", "street_lamp", "city_connection"},
 }
 # Sound groups (the part of an event id before the dot) by family.
 SOUND_GROUPS = {
@@ -98,9 +100,13 @@ _AXIS = ("x", "y", "z")
 # Machine blocks: horizontal ``facing``; the second set also carries ``alarm``.
 MACHINES = {"reactor_steam_port", "turbine_steam_port", "condenser", "vitrifier", "dry_cask", "fuel_cell",
             "betavoltaic_cell", "surge_bank", "momentum_wheel", "beam_splitter", "phased_array_emitter",
-            "load_bank", "power_monitor"}
+            "load_bank", "power_monitor",
+            "substation", "substation_transformer", "grid_feeder", "grid_board", "power_meter",
+            "backup_starter", "field_booster", "street_main", "city_connection"}
 ALARM_MACHINES = {"reactor_control_computer", "turbine_helm", "spent_fuel_pool", "smes_controller",
                   "circuit_breaker"}
+# Machines without a status of their own: a multiblock part and a wall display.
+UNLIT_MACHINES = {"substation_transformer", "grid_board"}
 EXTRA_STATES = {
     "turbine_spindle": {"axis": _AXIS, "vanes": ("none", "steel", "cindersteel", "superconducting")},
     "turbine_stator": {"axis": _AXIS, "winding": ("none", "tier1", "tier2", "tier3")},
@@ -115,11 +121,19 @@ EXTRA_STATES = {
     "reactor_control_computer": {"status": ("idle", "working", "starved", "tripped")},
     "dry_cask": {"status": ("idle", "working", "starved", "tripped")},
     "betavoltaic_cell": {"status": ("idle", "working", "starved", "tripped")},
+    "substation": {"status": ("idle", "working", "starved", "tripped")},
+    "grid_feeder": {"status": ("idle", "working", "starved", "tripped")},
+    "power_meter": {"status": ("idle", "working", "starved", "tripped")},
+    "backup_starter": {"status": ("idle", "working", "starved", "tripped")},
+    "field_booster": {"status": ("idle", "working", "starved", "tripped")},
+    "street_main": {"status": ("idle", "working", "starved", "tripped")},
+    "city_connection": {"status": ("idle", "working", "starved", "tripped")},
+    "street_lamp": {"light": tuple(str(i) for i in range(4)), "top": _BOOL},
 }
 # Full cubes with no block entity: declared states are exactly EXTRA_STATES (or none).
 PLAIN_BLOCKS = {"graphite_moderator", "moderator_tank", "breeder_blanket", "europium_control_rod_assembly",
                 "turbine_shroud", "turbine_spindle", "turbine_stator", "smes_coil", "shielding_block",
-                "shielding_glass"}
+                "shielding_glass", "street_lamp"}
 PLACEHOLDER_MARK = b"neropower-placeholder"
 
 
@@ -391,7 +405,8 @@ def check_machine_model(block: str, refs: list[str], report: Report, ctx: str) -
             continue
         if not 3 <= len(elements) <= 24:
             report.gap(f"{ctx}: model {ref} has {len(elements)} elements (3 to 24 allowed)")
-        if not any(isinstance(e, dict) and e.get("name") == "status_socket" for e in elements):
+        if block not in UNLIT_MACHINES and not any(
+                isinstance(e, dict) and e.get("name") == "status_socket" for e in elements):
             report.gap(f"{ctx}: model {ref} has no status_socket element")
         if "particle" not in textures:
             report.gap(f"{ctx}: model {ref} sets no particle texture")

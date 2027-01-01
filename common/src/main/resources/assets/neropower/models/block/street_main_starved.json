@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/street_main",
+  "textures": {
+    "front": "neropower:block/street_main_front",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

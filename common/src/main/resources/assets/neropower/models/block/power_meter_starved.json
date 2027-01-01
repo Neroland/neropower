@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/power_meter",
+  "textures": {
+    "drum": "neropower:block/power_meter_drum",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

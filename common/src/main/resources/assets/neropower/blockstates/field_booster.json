@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,status=idle": {
+      "model": "neropower:block/field_booster"
+    },
+    "facing=east,status=idle": {
+      "model": "neropower:block/field_booster",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "neropower:block/field_booster",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "neropower:block/field_booster",
+      "y": 270
+    },
+    "facing=north,status=working": {
+      "model": "neropower:block/field_booster_working"
+    },
+    "facing=east,status=working": {
+      "model": "neropower:block/field_booster_working",
+      "y": 90
+    },
+    "facing=south,status=working": {
+      "model": "neropower:block/field_booster_working",
+      "y": 180
+    },
+    "facing=west,status=working": {
+      "model": "neropower:block/field_booster_working",
+      "y": 270
+    },
+    "facing=north,status=starved": {
+      "model": "neropower:block/field_booster_starved"
+    },
+    "facing=east,status=starved": {
+      "model": "neropower:block/field_booster_starved",
+      "y": 90
+    },
+    "facing=south,status=starved": {
+      "model": "neropower:block/field_booster_starved",
+      "y": 180
+    },
+    "facing=west,status=starved": {
+      "model": "neropower:block/field_booster_starved",
+      "y": 270
+    },
+    "facing=north,status=tripped": {
+      "model": "neropower:block/field_booster_tripped"
+    },
+    "facing=east,status=tripped": {
+      "model": "neropower:block/field_booster_tripped",
+      "y": 90
+    },
+    "facing=south,status=tripped": {
+      "model": "neropower:block/field_booster_tripped",
+      "y": 180
+    },
+    "facing=west,status=tripped": {
+      "model": "neropower:block/field_booster_tripped",
+      "y": 270
+    }
+  }
+}

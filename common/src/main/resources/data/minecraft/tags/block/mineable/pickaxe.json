@@ -41,6 +41,16 @@
     "neropower:load_bank",
     "neropower:power_monitor",
     "neropower:shielding_block",
-    "neropower:shielding_glass"
+    "neropower:shielding_glass",
+    "neropower:substation",
+    "neropower:substation_transformer",
+    "neropower:grid_feeder",
+    "neropower:grid_board",
+    "neropower:power_meter",
+    "neropower:backup_starter",
+    "neropower:field_booster",
+    "neropower:street_main",
+    "neropower:street_lamp",
+    "neropower:city_connection"
   ]
 }

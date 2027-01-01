@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/substation",
+  "textures": {
+    "front": "neropower:block/substation_front",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

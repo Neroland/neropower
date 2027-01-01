@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/backup_starter",
+  "textures": {
+    "front": "neropower:block/backup_starter_front",
+    "lamp": "neropower:block/city_lamp_starved"
+  }
+}

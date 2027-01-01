@@ -20,7 +20,7 @@ adding a family is adding a file here; no driver changes.
 import importlib
 import os
 
-ORDER = ["existing", "fluids", "fission", "steam", "backend", "storage", "grid", "radiation"]
+ORDER = ["existing", "fluids", "fission", "steam", "backend", "storage", "grid", "radiation", "city"]
 _SKIP = {"__init__", "kit"}
 
 

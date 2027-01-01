@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "neropower:block/substation_transformer"
+    },
+    "facing=east": {
+      "model": "neropower:block/substation_transformer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "neropower:block/substation_transformer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "neropower:block/substation_transformer",
+      "y": 270
+    }
+  }
+}
