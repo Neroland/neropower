@@ -10,7 +10,7 @@ which are **client-local**: each player decides for themselves.
 
 Permille values are thousandths: `600` = 60 %.
 
-This page lists all 144 keys.
+This page lists all 165 keys.
 
 ## Master toggles
 
@@ -194,6 +194,31 @@ See [Beam Grids](Beam-Grids.md#grid-tools).
 | `breakerMinDwellTicks` | `10` | 0–200 | Ticks a Circuit Breaker holds each warning stage before it climbs to the next; it trips once its load reaches its limit (100%) for that long. |
 | `loadBankMaxRate` | `20000` | 1–1000000 | Highest rate (NE/t) a Load Bank can be set to burn. |
 | `loadBankNePerHeat` | `100` | 1–1000000 | NE a Load Bank burns per unit of heat it makes; raised automatically so a Stirling Generator on it always returns less than half the power burned. |
+
+## Power grids
+
+See [Power Grids](Power-Grids.md), [Power Meter](Power-Meter.md) and [Grid Machines](Grid-Machines.md).
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `gridBlackouts` | `true` | — | `true`: a grid that runs short switches districts off, spare ones first. `false`: it warns and slows down, and never switches one off. |
+| `gridWarnSeconds` | `300` | 30–86400 | A grid warns when its reserve lasts less than this many seconds. |
+| `gridShedSeconds` | `120` | 10–86400 | A grid starts switching districts off when its reserve lasts less than this many seconds. |
+| `substationCapacity` | `500000` | 10000–1000000000 | NE a Substation holds itself. |
+| `substationMaxIo` | `200000` | 1000–100000000 | Most NE/t a Substation moves in or out. |
+| `gridFeederMaxRate` | `20000` | 100–10000000 | Most NE/t one Grid Feeder gives its district. |
+| `gridLinkRange` | `128` | 8–512 | Blocks between a Grid Board, Field Booster, Street Main or Backup Starter and the grid it is linked to. |
+| `powerMeterMaxRate` | `50000` | 100–10000000 | Most NE/t through a Power Meter. |
+| `powerMeterSales` | `true` | — | `true`: players may sell power through a Power Meter (needs NeroEconomy). |
+| `fieldBoosterRadius` | `8` | 1–16 | Blocks around a Field Booster whose machines it speeds up. |
+| `fieldBoosterMachines` | `64` | 1–256 | Most machines one Field Booster speeds up. |
+| `fieldBoosterSpeedPermille` | `2000` | 1000–4000 | Speed of a boosted machine (1000 = normal). |
+| `fieldBoosterEnergyPermille` | `4000` | 1000–16000 | Energy use of a boosted machine (1000 = normal). |
+| `fieldBoosterUpkeep` | `200` | 0–1000000 | NE/t a Field Booster takes from its district for itself. |
+| `backupStarterRadius` | `8` | 1–16 | Blocks around a Backup Starter in which it finds generators. |
+| `streetMainRange` | `48` | 4–128 | Blocks between a Street Lamp and its Street Main. |
+| `streetLampEnergy` | `2` | 0–1000 | NE/t one Street Lamp uses. |
+| `cityConnectionCapacity` | `250000` | 1000–100000000 | NE a City Connection holds for its colony. |
 
 ## RTG and Stirling
 

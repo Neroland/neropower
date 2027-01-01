@@ -37,6 +37,7 @@ import org.junit.jupiter.api.Test;
  * faces up/down/side, budget 1 to 256, a power share 1 to 10000000, a line or a share on every rule); plus what
  * the generator promises (only the safe NeroPower blocks, every level holds both machine kinds, more of each per
  * level, and a lower level's machines stand on the same plot cells in the levels above).
+ * The Grid Office (0.16.0) keeps the same rules, with one City Connection a level as its only machine.
  * {@code tools/gen_colony_blueprints.py --check} is the fuller structural check.
  */
 class ColonyBlueprintsTest {
@@ -44,11 +45,13 @@ class ColonyBlueprintsTest {
     private static final Set<String> ALLOWED = Set.of("neropower", "nerolandcore", "nerocolonies");
     private static final Set<String> AIR = Set.of("minecraft:air", "minecraft:cave_air", "minecraft:void_air");
     private static final List<String> LEVELS = List.of("power_house_1", "power_house_2", "power_house_3");
+    private static final List<String> OFFICE = List.of("grid_office_1", "grid_office_2", "grid_office_3");
+    private static final String CONNECTION = "neropower:city_connection";
     private static final String RTG = "neropower:radioisotope_generator";
     private static final String CELL = "neropower:battery_cell_basic";
     private static final List<String> MACHINES = List.of(RTG, CELL);
     /** The only NeroPower blocks a Power House may place: sealed, failure-free and fed with items only. */
-    private static final Set<String> SAFE = Set.of(RTG, CELL, "neropower:shielding_block",
+    private static final Set<String> SAFE = Set.of(RTG, CELL, CONNECTION, "neropower:shielding_block",
             "neropower:shielding_glass");
     private static final Set<String> FACES = Set.of("up", "down", "side");
 
@@ -116,7 +119,7 @@ class ColonyBlueprintsTest {
                         continue;
                     }
                     String state = palette.get(key).getAsString();
-                    if (MACHINES.contains(blockId(state))) {
+                    if (MACHINES.contains(blockId(state)) || CONNECTION.equals(blockId(state))) {
                         out.add(state + "@" + (x + x0) + "," + y + "," + (z + z0));
                     }
                 }
@@ -142,10 +145,12 @@ class ColonyBlueprintsTest {
     }
 
     @Test
-    @DisplayName("three Power House levels, each keeping NeroColonies' mod-building rules and only safe blocks")
+    @DisplayName("three Power House and three Grid Office levels, each keeping NeroColonies' mod-building rules and only safe blocks")
     void pure() throws IOException {
         Map<String, JsonObject> all = blueprints();
-        assertEquals(new TreeSet<>(LEVELS), all.keySet());
+        Set<String> expected = new TreeSet<>(LEVELS);
+        expected.addAll(OFFICE);
+        assertEquals(expected, all.keySet());
         for (Map.Entry<String, JsonObject> entry : all.entrySet()) {
             String id = entry.getKey();
             JsonObject json = entry.getValue();
@@ -167,10 +172,11 @@ class ColonyBlueprintsTest {
                 assertTrue(ALLOWED.contains(namespace(m.get("item").getAsString())), id + " material " + m);
                 assertTrue(m.get("count").getAsInt() > 0, id + " material " + m);
             }
-            int level = LEVELS.indexOf(id) + 1;
+            List<String> chain = OFFICE.contains(id) ? OFFICE : LEVELS;
+            int level = chain.indexOf(id) + 1;
             assertEquals(level, json.get("level").getAsInt(), id + " level");
-            if (level < LEVELS.size()) {
-                assertEquals("neropower:" + LEVELS.get(level), json.get("upgrade_to").getAsString(), id);
+            if (level < chain.size()) {
+                assertEquals("neropower:" + chain.get(level), json.get("upgrade_to").getAsString(), id);
             } else {
                 assertFalse(json.has("upgrade_to"), id + " is the top level");
             }
@@ -180,11 +186,16 @@ class ColonyBlueprintsTest {
     @Test
     @DisplayName("every level has a full floor, fits NeroColonies' default limits, never shrinks and has a name")
     void shapeAndNames() throws IOException {
+        shapeAndNames(LEVELS);
+        shapeAndNames(OFFICE);
+    }
+
+    private static void shapeAndNames(List<String> chain) throws IOException {
         JsonObject lang = read(resources().resolve("assets/neropower/lang/en_us.json"));
         Map<String, JsonObject> all = blueprints();
         int width = 0;
         int depth = 0;
-        for (String id : LEVELS) {
+        for (String id : chain) {
             JsonObject json = all.get(id);
             assertNotNull(json, id);
             String name = json.get("name").getAsString();
@@ -231,6 +242,32 @@ class ColonyBlueprintsTest {
                 Set<String> upper = entityCells(all.get(LEVELS.get(j)), plotWidth, plotDepth);
                 assertTrue(upper.containsAll(lower), LEVELS.get(i) + "'s machines move in " + LEVELS.get(j));
             }
+        }
+    }
+
+    @Test
+    @DisplayName("every Grid Office has one City Connection in the same place, shares more power and lifts morale more")
+    void gridOffice() throws IOException {
+        Map<String, JsonObject> all = blueprints();
+        JsonObject top = all.get(OFFICE.get(2));
+        JsonArray bonuses = read(resources().resolve("data/neropower/nerocolonies/morale/grid_office.json"))
+                .getAsJsonArray("buildings");
+        Set<String> first = entityCells(all.get(OFFICE.get(0)), width(top), depth(top));
+        long[] shares = {50_000L, 100_000L, 200_000L};
+        for (int i = 0; i < OFFICE.size(); i++) {
+            String id = OFFICE.get(i);
+            assertEquals(1, count(all.get(id), CONNECTION), id);
+            assertEquals(first, entityCells(all.get(id), width(top), depth(top)), id + " moves its connection");
+            JsonObject file = read(resources().resolve("data/neropower/nerocolonies/tending/" + id + ".json"));
+            assertEquals(1, file.getAsJsonArray("buildings").size(), id);
+            assertEquals("neropower:" + id, file.getAsJsonArray("buildings").get(0).getAsString());
+            assertEquals(1, file.getAsJsonArray("machines").size(), id);
+            JsonObject rule = file.getAsJsonArray("machines").get(0).getAsJsonObject();
+            assertEquals(CONNECTION, rule.get("block").getAsString());
+            assertEquals(shares[i], rule.getAsJsonObject("power").get("share").getAsLong(), id);
+            JsonObject bonus = bonuses.get(i).getAsJsonObject();
+            assertEquals("neropower:" + id, bonus.get("building").getAsString());
+            assertEquals(i + 1, bonus.get("bonus").getAsInt(), id);
         }
     }
 

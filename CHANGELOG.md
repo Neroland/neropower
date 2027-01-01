@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-01
+
+### Added
+
+- **Power grids.** A Substation takes in the power of your plant and hands it to up to eight districts through Grid
+  Feeders. Each district has a name and a priority: essential, normal or spare.
+- **Blackouts that make sense.** A grid that runs short warns first, then switches the spare districts off, and brings
+  them back one by one when power returns. Nothing breaks, and machines that are not joined to a grid are never affected.
+  Servers can turn this off with `gridBlackouts`.
+- **Grid Board:** the whole grid on a wall.
+- **Power Meter:** counts energy, closes the line at a daily limit, and sells power to other players for credits when
+  NeroEconomy is installed.
+- **Backup Starter:** keeps generators waiting until the grid runs short.
+- **Field Booster:** NeroTech machines around it work twice as fast for four times the energy.
+- **Street Main and Street Lamps** that dim when the grid runs short and go dark in a blackout.
+- **Grid Office** for NeroColonies, in three levels: it shares the power you bring to its City Connection with the whole
+  colony and lifts morale.
+- Seven quests for NeroQuests, a grid section for the NeroLink app (link schema 3), and your own Substations on the map.
+- A grid corner in `/neropower gallery` and in the Nero Mods Demo world.
+- Eighteen settings for all of this, and four wiki pages.
+
+### Changed
+
+- Requires NeroTech 0.23.0 and Neroland Core 1.41.1.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.

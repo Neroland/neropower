@@ -260,7 +260,7 @@
   "quest.neropower.reactor_log.backup_started.title": "Just in time",
   "quest.neropower.reactor_log.backup_started.desc": "Place a Backup Starter beside a generator and join it to the Substation. When the stores run low, it starts the generator for you. Let it do so once.",
   "quest.neropower.reactor_log.field_boosted.title": "Twice as fast",
-  "quest.neropower.reactor_log.field_boosted.desc": "A Field Booster makes the machines of its district work twice as fast for four times the energy. Join one to a feeder and boost a machine.",
+  "quest.neropower.reactor_log.field_boosted.desc": "A Field Booster makes the machines of its district work twice as fast for four times the energy. Join one to a feeder and speed up ten machines at once.",
   "quest.neropower.reactor_log.street_main.title": "Street lights",
   "quest.neropower.reactor_log.street_main.desc": "Light a street from one district with a Street Main and a row of Street Lamps. They dim when power gets short.",
   "quest.neropower.reactor_log.smes_charged.title": "Full Ring",

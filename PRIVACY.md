@@ -135,10 +135,11 @@ Radiation is world data. NeroPower keeps **no per-player dose, exposure history 
   and an expiry day — no owner, no victims.
 - **The gallery records no player.** `/neropower gallery` links its exhibit beams under a random token
   that matches no player, never the operator's UUID.
-- **Machines record no player.** This covers battery banks, Surge Banks, Momentum Wheels, Storage
+- **Machines record no player**, apart from the beam transmitters, Substations and Power Meters named above. This covers battery banks, Surge Banks, Momentum Wheels, Storage
   Rings, RTGs, Stirling generators, fuel cells, betavoltaic cells, turbines and condensers, steam
   ports, reactor control computers, spent fuel pools, dry casks, the Vitrifier, circuit breakers,
-  load banks, power monitors, Beam Receivers and Orbital Receivers. Their saves hold machine state
+  load banks, power monitors, Beam Receivers, Orbital Receivers, Grid Feeders, Grid Boards, Backup
+  Starters, Field Boosters, Street Mains and City Connections. Their saves hold machine state
   only.
 - **Beam Splitters and Phased Array Emitters** store their outgoing links (target block and dimension,
   and a share) with **no owner**. Permission is checked once, at link time. The link keys are also
@@ -187,10 +188,11 @@ mod on the server. For NeroPower it:
    folder, and Core's last-known-good backup copy of it is refreshed at once. A tombstone is a 128-bit
    one-way hash of the UUID, made with a random salt kept in that world only, plus the day of the
    request. It is never the UUID. Every **loaded** Beam Transmitter / Relay that player linked on or
-   before that day clears its `LinkOwnerMost` / `LinkOwnerLeast` on its next tick. Every **unloaded**
+   before that day clears its `LinkOwnerMost` / `LinkOwnerLeast` on its next tick, and every loaded Substation
+   and Power Meter forgets that player as its owner or buyer, which also ends the sale. Every **unloaded**
    one does the same when its chunk next loads, however long that takes;
 3. keeps the tombstone. It does **not expire**, because NeroPower cannot know when the last unloaded
-   transmitter has been scrubbed. A tombstone is 16 bytes and a day. Links you make *after* the
+   block has been scrubbed. A tombstone is 16 bytes and a day. Links you make *after* the
    erasure day carry a newer link day (`LinkDay`), so the tombstone never removes them. A link made
    on the erasure day itself is removed too. At most 65 536 tombstones are kept, and the oldest goes first.
    Older saves that held plain UUIDs here are hashed on load.
@@ -202,16 +204,16 @@ held by Neroland Core and erased by Core in the same request.
 
 ### Access to your data
 
-The only personal data NeroPower holds is your UUID on a beam you linked. In the NeroLink app, a
-transmitter or relay you linked is marked as yours (`owned`) in your own snapshot, and no one else
-can see it. NeroPower also takes part in Neroland Core's shared data export (Core 1.20.1 or later):
+The only personal data NeroPower holds is your UUID on a beam you linked, on a Substation or Power Meter
+you placed, and on a Power Meter you buy from. In the NeroLink app, a transmitter or relay you linked
+and a Substation you placed are marked as yours (`owned`) in your own snapshot, and no one else can see it. NeroPower also takes part in Neroland Core's shared data export (Core 1.20.1 or later):
 
 ```
 /neroland data exportme           # a copy of your own data (any player)
 /neroland data export <uuid>      # a player's data (operators, permission level 2+)
 ```
 
-NeroPower's section says that the beams you linked keep your player id on the block itself (NeroPower
+NeroPower's section says that the beams you linked and those grid blocks keep your player id on the block itself (NeroPower
 keeps no list of them, so it cannot list where they are), and shows the first endpoint of a beam link
 you are making right now, if any: its dimension and block position, and how long before it lapses. The
 export is handed to you in chat; it is never logged or written to a file. To find every beam you
@@ -220,10 +222,10 @@ transmitters and relays in the world save.
 
 ## NeroLink companion-app exposure
 
-NeroPower registers a module (`neropower`, **link schema 2**) with Neroland Core's NeroLink SPI. What
+NeroPower registers a module (`neropower`, **link schema 3**) with Neroland Core's NeroLink SPI. What
 the companion app can see and do is deliberately narrow:
 
-- **Never a server-wide roster.** The fission, turbine, storage, beam and generator sections list only
+- **Never a server-wide roster.** The fission, turbine, storage, beam, grid and generator sections list only
   machines in **loaded chunks within 8 chunks of the requesting player's chunk (about 128 blocks),
   in their dimension, while they are online**. Reach is decided on the chunk grid and ignores height,
   so walking along its edge cannot pin a machine down more finely than its chunk. Each section is
@@ -241,7 +243,8 @@ the companion app can see and do is deliberately narrow:
 - **Owner-scoped where an owner is recorded.** A machine appears only in its owner's snapshot, as
   `owned`. The owner is the beam link owner for a linked Beam Transmitter / Relay. Otherwise it is the
   machine's NeroTech owner. Machines with no
-  recorded owner appear by proximity alone.
+  recorded owner appear by proximity alone. A Substation appears only for the
+  player who placed it, and its entry never carries a district name somebody typed.
 - **A public catalogue.** The `catalogue` section lists block ids, the fuel lines and the storage
   tiers from the server config. It is the same for every player and contains no world data.
 - **Actions are online-only, handle-only and rate-limited.** `acknowledge_alarm` (silence a reactor's
@@ -260,8 +263,8 @@ the companion app can see and do is deliberately narrow:
   beam link owner is never a push recipient. NeroPower keeps no new opt-in list. Event bodies hold
   the machine type, the stage and whether it is rising, and a push says only "<machine>: <stage>".
   At most five events per machine per minute.
-- **The map.** On NeroMaps and the app's map, NeroPower draws only **your own** reactors and beam
-  endpoints, plus scorch zones, which are hazards with no owner. Since 0.4.0 there is no layer for
+- **The map.** On NeroMaps and the app's map, NeroPower draws only **your own** reactors, Substations
+  and beam endpoints, plus scorch zones, which are hazards with no owner. Since 0.4.0 there is no layer for
   other players' machines or for machines with no owner. A marker is an exact position, so another
   player's or an unowned machine never appears on your map.
 - **The map, since 0.9.0.** Beam links appear as lines only for the player recorded as the
@@ -279,15 +282,16 @@ the companion app can see and do is deliberately narrow:
   another dimension appears as no position at all.
 - **Alerts in your NeroLink inbox.** When a reactor you own (by NeroTech attribution) becomes unstable
   or fails, Neroland Core stores an alert for you in your inbox. Its text names the machine type and
-  the stage only. Its id is a salted hash that cannot be turned back into a position. Core erases these
+  the stage only. Its id is a salted hash that cannot be turned back into a position. When a power grid you own runs short, you get one too: it says
+  what happens, never which grid or where. Core erases these
   alerts with the rest of your data.
 
 ## Legal basis and your rights (GDPR / POPIA)
 
-The beam link owner UUID is processed on the basis of **legitimate interest** (GDPR Art. 6(1)(f);
+The beam link owner, grid block owner and power buyer UUIDs are processed on the basis of **legitimate interest** (GDPR Art. 6(1)(f);
 POPIA s11(1)(f)): protecting the integrity of a player's power infrastructure on shared servers,
 using the minimum data necessary (a UUID, no name), stored only in the world save of the server you
-play on, and retained only for as long as the link exists. The UUID never leaves that server.
+play on, and retained only for as long as the link, the block or the sale exists. The UUID never leaves that server.
 
 Crash reports are anonymous technical data processed on the basis of **legitimate interest**
 (keeping the mod stable), minimised as described above, hosted in the EU, and can be switched off

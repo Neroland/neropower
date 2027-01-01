@@ -21,6 +21,7 @@ make a new one whenever you want a fresh copy.
 | Steam reactor and turbine | A 7x7x7 Fission Reactor in steam mode, its turbine, the condenser that returns the water, and a Battery Bank | Open the Fission Core, then the Load Bank that burns the turbine's power |
 | Storage Ring | A cold ring of 23 coils under a column of coolant | Open the Power Monitor in front of it |
 | Small generators and fast stores | A Radioisotope Generator, a Betavoltaic Cell, a Momentum Wheel and a Surge Bank | Open the Momentum Wheel to see power flow in and out |
+| A small power grid | A Substation with four districts, a Grid Board, a Power Meter, a Field Booster at work and a lit street | Open the Substation and switch a district off |
 | Power without cables | Two beams meeting in a Beam Splitter, whose lens shares them between two receivers | Follow the beams to the splitter at the back |
 | Power from heat | A Stirling Generator between two hot Load Banks | Open the Stirling Generator and read its gradient |
 | Spent fuel pool | Hot rods cooling under water behind Shielding Glass | Look down into the water |
@@ -32,6 +33,8 @@ you leave the world running until the column is empty, the ring quenches, which 
 ![The turbine and its battery bank beside the reactor](https://raw.githubusercontent.com/Neroland/neropower/main/art/demo/neropower_demo_turbine.png)
 
 ![The Storage Ring and its coolant tank](https://raw.githubusercontent.com/Neroland/neropower/main/art/demo/neropower_demo_ring.png)
+
+![The power grid with its Substation and districts](https://raw.githubusercontent.com/Neroland/neropower/main/art/demo/neropower_demo_grid.png)
 
 ![Two beams meeting in the Beam Splitter](https://raw.githubusercontent.com/Neroland/neropower/main/art/demo/neropower_demo_beams.png)
 

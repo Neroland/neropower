@@ -61,7 +61,7 @@ class NeroPowerLinkModuleTest {
     void registersDiscoveryMetadataWithExpectedSectionsAndActions() {
         LinkModuleInfo info = NeroLinkRegistry.module("neropower").orElseThrow();
         assertEquals("neropower", info.moduleId());
-        assertEquals(2, info.schemaVersion());
+        assertEquals(3, info.schemaVersion());
         assertTrue(info.dataSections().containsAll(PLANT_SECTIONS), "all plant sections must be advertised");
         assertTrue(info.dataSections().contains("catalogue"));
         assertTrue(info.actionIds().containsAll(List.of("acknowledge_alarm", "scram", "turbine_trip")));
