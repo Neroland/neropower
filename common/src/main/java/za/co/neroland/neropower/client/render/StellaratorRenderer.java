@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -25,34 +24,43 @@ import za.co.neroland.nerotech.machine.NeroTechMachineBlock;
 import za.co.neroland.neropower.multiblock.Cell;
 import za.co.neroland.neropower.multiblock.StellaratorShape;
 import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
-import za.co.neroland.neropower.stellarator.StellaratorTube;
+import za.co.neroland.neropower.stellarator.StellaratorLook;
 
 /**
- * The Stellarator: two smooth bands that wind round the ring over the coil blocks (dull metal when warm, pale when cold,
- * with violet light running along them when charged), the twisted plasma inside the vessels, and, while the ring is not
- * whole, a small cube of light in every place that still misses its block.
+ * The Stellarator: a whole ring as one smooth machine, with the twisted hull, the plasma behind its windows, the coils
+ * round it and the feet it stands on, and, while the ring is not whole, a small cube of light in every place that still
+ * misses its block. The blocks of a whole ring hide themselves ({@code StellaratorPartBlock}).
  *
- * <p>The lines come ready-made from {@link StellaratorTube}. Within 40 blocks they are drawn smooth (the largest ring:
- * about 1,300 quads of plasma and 2,300 of bands), to 96 blocks in a coarse form of a fifth of that, and not at all
- * beyond. The cubes show within 32 blocks, for the 160 nearest places at most.
+ * <p>The surfaces come ready-made from {@link StellaratorLook}, in three levels of detail. Only what faces the camera is
+ * handed on, which is about half of them: some 4,500 quads for the largest ring seen from nearby. The cubes show within
+ * 32 blocks, for the 160 nearest places at most.
  */
 public class StellaratorRenderer
         implements BlockEntityRenderer<StellaratorCoreBlockEntity, StellaratorRenderer.State> {
 
-    private static final Identifier BAND_TEX = PowerRenderHelper.texture("stellarator_band");
+    private static final Identifier CASE_TEX = PowerRenderHelper.texture("stellarator_case");
+    private static final Identifier HULL_TEX = PowerRenderHelper.texture("stellarator_hull");
     private static final Identifier PLASMA_TEX = PowerRenderHelper.texture("stellarator_plasma");
 
     private static final PowerRenderHelper.LampSocket SOCKET =
             PowerRenderHelper.LampSocket.model(13.0F, 12.0F, -0.5F, 15.0F, 14.0F, 0.0F);
 
-    private static final double NEAR = 40.0D;
-    private static final double FAR = 96.0D;
+    private static final double NEAR = 32.0D;
+    private static final double MIDDLE = 96.0D;
+    /** As far as anybody can see blocks: the ring has no blocks to show in its place. */
+    private static final int FAR = 512;
     private static final double MARKS = 32.0D;
     private static final int MOST_MARKS = 160;
     private static final int LOOK_EVERY = 20;
 
-    private static final int WARM_RGB = 0x9A8C86;
-    private static final int COLD_RGB = 0xC9E4F2;
+    private static final int HULL_RGB = 0xA3A9B8;
+    private static final int LINING_RGB = 0x5C616B;
+    private static final int FEET_RGB = 0x7B8089;
+    private static final int WARM_RGB = 0xA0774F;
+    private static final int COLD_RGB = 0xBFD9EA;
+    private static final int LINE_OFF_RGB = 0x2A2438;
+    /** Steps the light round the ring is worked out in. */
+    private static final int TINTS = 96;
     private static final int COIL_MARK_RGB = 0x9B7BFF;
     private static final int VESSEL_MARK_RGB = 0xB9C2CC;
 
@@ -60,8 +68,10 @@ public class StellaratorRenderer
     public static class State extends BlockEntityRenderState {
         final PowerRenderHelper.Lamp lamp = new PowerRenderHelper.Lamp();
         Direction facing = Direction.NORTH;
-        StellaratorTube.Set tubes;
-        boolean near;
+        StellaratorLook.Ring ring;
+        float eyeOut;
+        float eyeUp;
+        float eyeSide;
         float charge;
         float power;
         float cold;
@@ -82,7 +92,7 @@ public class StellaratorRenderer
 
     @Override
     public int getViewDistance() {
-        return (int) FAR + 16;
+        return FAR;
     }
 
     /** The whole ring. NeoForge asks for it before it draws. */
@@ -105,7 +115,7 @@ public class StellaratorRenderer
         state.facing = core.getBlockState().getValue(NeroTechMachineBlock.FACING);
         PowerRenderHelper.lampExtract(state.lamp, core.readoutCode(), false, level, partialTick);
         state.time = state.lamp.time;
-        state.tubes = null;
+        state.ring = null;
         state.marks = new int[0];
         int radius = StellaratorShape.plan(core.size()).radius();
         double dx = cameraPos.x - (pos.getX() + 0.5D - state.facing.getStepX() * radius);
@@ -113,13 +123,16 @@ public class StellaratorRenderer
         double dz = cameraPos.z - (pos.getZ() + 0.5D - state.facing.getStepZ() * radius);
         double away = Math.max(0.0D, Math.sqrt(dx * dx + dy * dy + dz * dz) - radius);
         if (core.formed()) {
-            if (away <= FAR) {
-                state.tubes = StellaratorTube.of(core.size());
-                state.near = away <= NEAR;
-                state.charge = core.shownCharge();
-                state.power = core.shownPower();
-                state.cold = 1.0F - core.shownWarmth();
-            }
+            state.ring = StellaratorLook.of(core.size(), away <= NEAR ? StellaratorLook.Detail.NEAR
+                    : away <= MIDDLE ? StellaratorLook.Detail.MIDDLE : StellaratorLook.Detail.FAR);
+            double ex = cameraPos.x - pos.getX() - 0.5D;
+            double ez = cameraPos.z - pos.getZ() - 0.5D;
+            state.eyeOut = (float) (ex * state.facing.getStepX() + ez * state.facing.getStepZ());
+            state.eyeUp = (float) dy;
+            state.eyeSide = (float) (ez * state.facing.getStepX() - ex * state.facing.getStepZ());
+            state.charge = core.shownCharge();
+            state.power = core.shownPower();
+            state.cold = 1.0F - core.shownWarmth();
         } else if (level != null && away <= MARKS) {
             state.marks = marks(core, level, state.facing);
         }
@@ -175,93 +188,90 @@ public class StellaratorRenderer
                         }
                     });
         }
-        StellaratorTube.Set tubes = state.tubes;
-        if (tubes == null) {
+        StellaratorLook.Ring ring = state.ring;
+        if (ring == null) {
             return;
         }
-        int ox = state.facing.getStepX();
-        int oz = state.facing.getStepZ();
         int light = state.lightCoords;
         float time = state.time;
         float charge = state.charge;
+        float power = state.power;
+        boolean burning = power > 0.0F;
+        int bright = PowerRenderHelper.FULL_BRIGHT;
+        int[] plasma = tints(along -> plasmaColor(power, along, time));
+        int[] lining = burning ? tints(along -> PowerRenderHelper.lerpColor(0.45F, plasmaColor(power, along, time), 0x1A0B33))
+                : tints(along -> LINING_RGB);
+        int[] line = tints(along -> charge <= 0.0F ? LINE_OFF_RGB : lineColor(charge, along, time));
         int metal = PowerRenderHelper.lerpColor(state.cold, WARM_RGB, COLD_RGB);
-        List<StellaratorTube> bands = state.near ? tubes.bands() : tubes.bandsFar();
-        collector.order(5).submitCustomGeometry(poseStack, RenderTypes.entityCutout(BAND_TEX), (pose, c) -> {
-            for (StellaratorTube band : bands) {
-                tube(c, pose, band, ox, oz, light, along -> charge <= 0.0F ? metal : metalOrField(metal, charge, along, time),
-                        charge);
-            }
+        collector.order(5).submitCustomGeometry(poseStack, RenderTypes.entityCutout(HULL_TEX), (pose, c) -> {
+            mesh(c, pose, state, ring.hull(), light, tints(along -> HULL_RGB), false);
+            mesh(c, pose, state, ring.lining(), burning ? bright : light, lining, burning);
         });
-        if (state.power > 0.0F) {
-            float power = state.power;
-            StellaratorTube plasma = state.near ? tubes.plasma() : tubes.plasmaFar();
-            collector.order(6).submitCustomGeometry(poseStack, RenderTypes.entityCutout(PLASMA_TEX), (pose, c) ->
-                    tube(c, pose, plasma, ox, oz, PowerRenderHelper.FULL_BRIGHT, along -> plasmaColor(power, along, time),
-                            0.0F));
-        }
+        collector.order(6).submitCustomGeometry(poseStack, RenderTypes.entityCutout(CASE_TEX), (pose, c) -> {
+            mesh(c, pose, state, ring.coils(), light, tints(along -> metal), false);
+            mesh(c, pose, state, ring.feet(), light, tints(along -> FEET_RGB), false);
+        });
+        collector.order(7).submitCustomGeometry(poseStack, RenderTypes.entityCutout(PLASMA_TEX), (pose, c) -> {
+            if (burning) {
+                mesh(c, pose, state, ring.plasma(), bright, plasma, true);
+            }
+            mesh(c, pose, state, ring.glow(), charge > 0.0F ? bright : light, line, charge > 0.0F);
+        });
     }
 
-    /** The colour of a line at a place from 0 to 1 round the ring. */
+    /** The colour of a place from 0 to 1 round the ring. */
     private interface Tint {
         int at(float along);
     }
 
-    private static int metalOrField(int metal, float charge, float along, float time) {
-        float crest = wave(along * 6.0F - time * 0.012F);
-        int field = PowerRenderHelper.lerpColor(crest * crest, PowerRenderHelper.ARC_RGB, PowerRenderHelper.ARC_GLOW_RGB);
-        return PowerRenderHelper.lerpColor(charge * (0.25F + 0.65F * crest * crest), metal, field);
+    private static int[] tints(Tint tint) {
+        int[] out = new int[TINTS + 1];
+        for (int i = 0; i <= TINTS; i++) {
+            out[i] = tint.at(i / (float) TINTS);
+        }
+        return out;
+    }
+
+    /** The light on the coils: it runs round the ring from coil to coil. */
+    private static int lineColor(float charge, float along, float time) {
+        float crest = wave(along * 5.0F - time * 0.012F);
+        int field = PowerRenderHelper.lerpColor(crest * crest, PowerRenderHelper.ARC_RGB, 0xF0E4FF);
+        return PowerRenderHelper.lerpColor(0.25F + 0.75F * charge, LINE_OFF_RGB, field);
     }
 
     /** Deep violet while the plasma is young, pink and then almost white at full output, with light running through it. */
     private static int plasmaColor(float power, float along, float time) {
         float run = 0.5F * wave(along * 9.0F + time * 0.03F) + 0.5F * wave(along * 4.0F - time * 0.021F);
-        int body = PowerRenderHelper.lerpColor(power, 0x7A3CFF, 0xFF7AD9);
-        return PowerRenderHelper.lerpColor(run * (0.3F + 0.5F * power), body, 0xFFF0FF);
+        int body = PowerRenderHelper.lerpColor(power, 0x7A3CFF, 0xFF5FD2);
+        return PowerRenderHelper.lerpColor(run * (0.25F + 0.35F * power), body, 0xFFE6FF);
     }
 
     private static float wave(float turns) {
         return 0.5F + 0.5F * (float) Math.sin(turns * Math.PI * 2.0D);
     }
 
-    /** Draws a tube's outside. Charged bands shine by themselves; the rest takes the light of the place. */
-    private static void tube(VertexConsumer c, PoseStack.Pose pose, StellaratorTube tube, int ox, int oz, int light,
-            Tint tint, float glow) {
-        int rings = tube.rings();
-        int sides = tube.sides();
-        float[] p = tube.xyz();
-        float[] axis = tube.axis();
-        int lit = glow >= 0.15F ? PowerRenderHelper.FULL_BRIGHT : light;
-        int color = tint.at(0.0F);
-        for (int i = 0; i < rings; i++) {
-            int next = (i + 1) % rings;
-            int nextColor = tint.at((i + 1) / (float) rings);
-            for (int j = 0; j < sides; j++) {
-                int k = (j + 1) % sides;
-                float v0 = j / (float) sides;
-                float v1 = (j + 1) / (float) sides;
-                point(c, pose, p, axis, i, j, sides, ox, oz, lit, color, 0.0F, v0);
-                point(c, pose, p, axis, i, k, sides, ox, oz, lit, color, 0.0F, v1);
-                point(c, pose, p, axis, next, k, sides, ox, oz, lit, nextColor, 1.0F, v1);
-                point(c, pose, p, axis, next, j, sides, ox, oz, lit, nextColor, 1.0F, v0);
+    /** Draws what of a mesh faces the camera. What glows is equally bright on every side, so it takes no shading. */
+    private static void mesh(VertexConsumer c, PoseStack.Pose pose, State state, StellaratorLook.Mesh mesh, int light,
+            int[] tints, boolean glows) {
+        float[] d = mesh.data();
+        int ox = state.facing.getStepX();
+        int oz = state.facing.getStepZ();
+        for (int quad = 0; quad < d.length; quad += StellaratorLook.QUAD) {
+            int face = quad + 4 * StellaratorLook.CORNER;
+            if ((state.eyeOut - d[quad]) * d[face] + (state.eyeUp - d[quad + 1]) * d[face + 1]
+                    + (state.eyeSide - d[quad + 2]) * d[face + 2] <= 0.0F) {
+                continue;
             }
-            color = nextColor;
+            for (int at = quad; at < face; at += StellaratorLook.CORNER) {
+                float out = d[at];
+                float side = d[at + 2];
+                float nOut = d[at + 3];
+                float nSide = d[at + 5];
+                PowerRenderHelper.vertex(c, pose, light, tints[Math.floorMod(Math.round(d[at + 8] * TINTS), TINTS)],
+                        0.5F + out * ox - side * oz, 0.5F + d[at + 1], 0.5F + out * oz + side * ox,
+                        d[at + 6], d[at + 7], glows ? 0.0F : nOut * ox - nSide * oz,
+                        glows ? 1.0F : d[at + 4], glows ? 0.0F : nOut * oz + nSide * ox);
+            }
         }
-    }
-
-    private static void point(VertexConsumer c, PoseStack.Pose pose, float[] p, float[] axis, int ring, int side,
-            int sides, int ox, int oz, int light, int rgb, float u, float v) {
-        int at = (ring * sides + side) * 3;
-        float out = p[at];
-        float up = p[at + 1];
-        float aside = p[at + 2];
-        float nOut = out - axis[ring * 3];
-        float nUp = up - axis[ring * 3 + 1];
-        float nSide = aside - axis[ring * 3 + 2];
-        float length = (float) Math.sqrt(nOut * nOut + nUp * nUp + nSide * nSide);
-        nOut /= length;
-        nUp /= length;
-        nSide /= length;
-        PowerRenderHelper.vertex(c, pose, light, rgb, 0.5F + out * ox - aside * oz, 0.5F + up, 0.5F + out * oz + aside * ox,
-                u, v, nOut * ox - nSide * oz, nUp, nOut * oz + nSide * ox);
     }
 }

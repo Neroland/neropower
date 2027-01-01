@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "ring=0": {
       "model": "neropower:block/stellarator_vessel"
+    },
+    "ring=1": {
+      "model": "neropower:block/stellarator_vessel_hidden"
+    },
+    "ring=2": {
+      "model": "neropower:block/stellarator_vessel_hidden"
     }
   }
 }

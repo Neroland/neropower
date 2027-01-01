@@ -1,7 +1,7 @@
 """Stellarator family (0.16.0): the core, the vessel cage and the coil block of the twisted ring.
 
-The band of every coil and the plasma are drawn by ``StellaratorRenderer`` once the ring is formed. They are tinted
-there, so ``stellarator_band`` and ``stellarator_plasma`` are painted in greys.
+A whole ring is drawn by ``StellaratorRenderer`` and its blocks hide themselves. Its hull, coils and plasma are tinted
+there, so ``stellarator_hull``, ``stellarator_case`` and ``stellarator_plasma`` are painted in greys.
 
 ``write_models()`` writes the models, block states and item definitions:
 
@@ -116,24 +116,58 @@ def _coil():
 
 
 def _render_sheets():
-    img = new_img()                                           # wound tape: ridges along the band
+    img = new_img()                                           # the case of a coil: a plate with raised rims
     px = img.load()
+    rng = rng_for("stellarator_case")
     for y in range(S):
         for x in range(S):
-            v = (236, 214, 190, 150)[y % 4]
-            if x in (0, 1, 16, 17):
-                v = 252 if x % 2 == 0 else 120
+            v = 214 - rng.randrange(10)
+            if y in (0, 1, S - 2, S - 1):
+                v = 246 if y in (0, S - 2) else 226
+            elif y in (2, S - 3):
+                v = 128
+            elif x in (0, 1):
+                v = 138 if x == 0 else 240
+            elif x in (8, 24) and y in (7, 8, 23, 24):
+                v = 120
             px[x, y] = _grey(v)
-    save(img, "block", "stellarator_band")
+    save(img, "block", "stellarator_case")
+
+    # The hull from one coil to the next (across) and once round the tube (down): four rows of windows.
+    img = new_img().resize((32, 128))
+    px = img.load()
+    rng = rng_for("stellarator_hull")
+    for y in range(128):
+        row = y % 32
+        for x in range(32):
+            v = 214 - rng.randrange(9)
+            dx, dy = max(6 - x, x - 25, 0), max(5 - row, row - 26, 0)
+            rim = max(dx, dy)
+            corner = (x in (6, 7, 24, 25)) + (row in (5, 6, 25, 26))
+            if rim == 0 and not (corner == 2 and (x in (6, 25) or row in (5, 26))):
+                px[x, y] = (0, 0, 0, 0)
+                continue
+            if rim <= 1:
+                v = 250 if (x < 7 or row < 6) else 176
+            elif rim == 2:
+                v = 148
+            if row == 0:
+                v = 132
+            elif row == 1:
+                v = 240
+            if x in (3, 28) and row in (9, 16, 23):
+                v = 116
+            px[x, y] = _grey(v)
+    save(img, "block", "stellarator_hull")
 
     img = new_img()                                           # fine field lines on a soft body
     px = img.load()
     rng = rng_for("stellarator_plasma")
     for y in range(S):
         for x in range(S):
-            d = (x + 2 * y) % 16
-            v = 255 if d < 2 else 228 if d < 5 else 200
-            px[x, y] = _grey(max(180, v - rng.randrange(12)))
+            slow = math.sin(2 * math.pi * (x + y) / S)
+            fine = math.sin(2 * math.pi * (x + 3 * y) / S + slow)
+            px[x, y] = _grey(int(216 + 16 * slow + 20 * fine) + rng.randrange(3))
     save(img, "block", "stellarator_plasma")
 
 
@@ -208,11 +242,15 @@ def write_models():
     _write_json("models/block/stellarator_vessel.json", _model({
         "particle": ns + "stellarator_vessel", "steel": ns + "stellarator_vessel",
         "joint": ns + "stellarator_joint"}, vessel_model()))
-    _write_json("blockstates/stellarator_vessel.json", {"variants": {"": {"model": ns + "stellarator_vessel"}}})
+    _write_json("models/block/stellarator_vessel_hidden.json", {"textures": {"particle": ns + "stellarator_vessel"}})
+    _write_json("blockstates/stellarator_vessel.json", {"variants": {
+        "ring=%d" % n: {"model": ns + "stellarator_vessel" + ("_hidden" if n else "")} for n in range(3)}})
     _write_json("models/block/stellarator_coil.json", _model({
         "particle": ns + "stellarator_coil", "wind": ns + "stellarator_coil",
         "cap": ns + "stellarator_coil_cap"}, coil_model()))
-    _write_json("blockstates/stellarator_coil.json", {"variants": {"": {"model": ns + "stellarator_coil"}}})
+    _write_json("models/block/stellarator_coil_hidden.json", {"textures": {"particle": ns + "stellarator_coil"}})
+    _write_json("blockstates/stellarator_coil.json", {"variants": {
+        "ring=%d" % n: {"model": ns + "stellarator_coil" + ("_hidden" if n else "")} for n in range(3)}})
     for block in ("stellarator_core", "stellarator_vessel", "stellarator_coil"):
         _write_json("models/item/%s.json" % block, {"parent": ns + block})
         _write_json("items/%s.json" % block, {"model": {"type": "minecraft:model", "model": ns + block}})

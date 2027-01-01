@@ -78,13 +78,21 @@ public final class StellaratorShape {
         return PLANS.computeIfAbsent(Math.max(0, Math.min(SIZES - 1, size)), StellaratorShape::build);
     }
 
+    /** The room the ring takes. */
+    public static Bounds bounds(int x, int y, int z, int ox, int oz, int size) {
+        int radius = plan(size).radius();
+        int cx = x - ox * radius;
+        int cz = z - oz * radius;
+        int reach = radius + 1;
+        return new Bounds(cx - reach, y - 1, cz - reach, cx + reach, y + 1, cz + reach);
+    }
+
     /** Check the ring of {@code size} whose core sits at {@code (x, y, z)} and looks along {@code (ox, oz)}. */
     public static ShapeResult evaluate(Probe probe, int x, int y, int z, int ox, int oz, int size) {
         Plan plan = plan(size);
         int cx = x - ox * plan.radius();
         int cz = z - oz * plan.radius();
-        int reach = plan.radius() + 1;
-        Bounds bounds = new Bounds(cx - reach, y - 1, cz - reach, cx + reach, y + 1, cz + reach);
+        Bounds bounds = bounds(x, y, z, ox, oz, size);
         if (!probe.loaded(bounds)) {
             return ShapeResult.unformed(x, y, z);
         }

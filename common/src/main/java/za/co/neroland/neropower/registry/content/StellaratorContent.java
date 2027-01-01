@@ -17,20 +17,21 @@ import za.co.neroland.neropower.registry.ModItems;
 import za.co.neroland.neropower.registry.ModMenuTypes;
 import za.co.neroland.neropower.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerotech.machine.NeroTechMachineBlockEntity;
-import za.co.neroland.neropower.multiblock.MultiblockPartBlock;
 import za.co.neroland.neropower.stellarator.StellaratorCoreBlock;
 import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.stellarator.StellaratorMenu;
+import za.co.neroland.neropower.stellarator.StellaratorPartBlock;
 
 /** Registrations of the Stellarator: its core, the vessel its plasma runs in and the coils round it. */
 public final class StellaratorContent {
 
     public static final RegistryEntry<StellaratorCoreBlock> CORE = ModBlocks.BLOCKS.register("stellarator_core",
             key -> new StellaratorCoreBlock(ModBlocks.machineProperties().noOcclusion().setId(key)));
-    public static final RegistryEntry<MultiblockPartBlock> VESSEL = ModBlocks.BLOCKS.register("stellarator_vessel",
-            key -> new MultiblockPartBlock(ModBlocks.machineProperties().noOcclusion().setId(key)));
-    public static final RegistryEntry<MultiblockPartBlock> COIL = ModBlocks.BLOCKS.register("stellarator_coil",
-            key -> new MultiblockPartBlock(ModBlocks.machineProperties().noOcclusion().setId(key)));
+    public static final RegistryEntry<StellaratorPartBlock> VESSEL = ModBlocks.BLOCKS.register("stellarator_vessel",
+            key -> new StellaratorPartBlock(ModBlocks.machineProperties().noOcclusion()
+                    .lightLevel(StellaratorPartBlock::emission).setId(key)));
+    public static final RegistryEntry<StellaratorPartBlock> COIL = ModBlocks.BLOCKS.register("stellarator_coil",
+            key -> new StellaratorPartBlock(ModBlocks.machineProperties().noOcclusion().setId(key)));
 
     public static final RegistryEntry<BlockItem> CORE_ITEM = blockItem("stellarator_core", CORE);
     public static final RegistryEntry<BlockItem> VESSEL_ITEM = blockItem("stellarator_vessel", VESSEL);

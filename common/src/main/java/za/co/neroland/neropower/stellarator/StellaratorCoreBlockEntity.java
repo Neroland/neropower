@@ -123,6 +123,13 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
 
     private boolean recheckDue = true;
     private boolean formed;
+    /** The ring was whole when it was saved, and not all of it has been loaded since. */
+    private boolean unsure;
+    /** What the blocks of the ring were last told to show, and for which ring. Never saved. */
+    private int dressed = -1;
+    private int dressedSize;
+    @Nullable
+    private Direction dressedOut;
     private boolean running;
     private int size;
     private int missingCoils;
@@ -278,6 +285,12 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
         this.recheckDue = false;
         Direction out = state.getValue(StellaratorCoreBlock.FACING);
         Probe probe = new LevelProbe(level, StellaratorCoreBlockEntity::cellOf);
+        this.dressed = -1;
+        this.unsure = this.formed && !probe.loaded(StellaratorShape.bounds(pos.getX(), pos.getY(), pos.getZ(),
+                out.getStepX(), out.getStepZ(), this.size));
+        if (this.unsure) {
+            return; // it stays what it was until all of it can be looked at
+        }
         ShapeResult result = StellaratorShape.evaluate(probe, pos.getX(), pos.getY(), pos.getZ(),
                 out.getStepX(), out.getStepZ(), this.size);
         boolean was = this.formed;
@@ -330,7 +343,7 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
 
     @Override
     protected void tickMachine(Level level, BlockPos pos, BlockState state) {
-        if (level.getGameTime() % 100 == Math.floorMod(this.phaseSeed, 100) && !this.formed) {
+        if (level.getGameTime() % 100 == Math.floorMod(this.phaseSeed, 100) && (!this.formed || this.unsure)) {
             this.recheckDue = true; // a ring whose far side was not loaded when it was looked at
         }
         revalidate(level, pos, state);
@@ -344,7 +357,40 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
         }
         updateReadout();
         updateShown(numbers);
-        setActive(this.core.phase() == StellaratorCore.Phase.BURNING);
+        boolean burning = this.core.phase() == StellaratorCore.Phase.BURNING;
+        setActive(burning);
+        dress(level, pos, state.getValue(StellaratorCoreBlock.FACING), !this.formed ? 0 : burning ? 2 : 1);
+    }
+
+    /** Tells the blocks of the ring what to show, once for every change. */
+    private void dress(Level level, BlockPos pos, Direction out, int ring) {
+        if (this.dressedOut != null && (this.dressedOut != out || this.dressedSize != this.size)) {
+            undress(level, pos);
+        }
+        if (ring == this.dressed) {
+            return;
+        }
+        this.dressed = ring;
+        this.dressedOut = out;
+        this.dressedSize = this.size;
+        showParts(level, pos, ring);
+    }
+
+    /** The core goes or looks another way: the blocks it drew show themselves again. */
+    void undress(Level level, BlockPos pos) {
+        if (this.dressedOut != null) {
+            showParts(level, pos, 0);
+            this.dressedOut = null;
+            this.dressed = -1;
+        }
+    }
+
+    private void showParts(Level level, BlockPos pos, int ring) {
+        Direction out = this.dressedOut;
+        for (StellaratorShape.Part part : StellaratorShape.plan(this.dressedSize).parts()) {
+            StellaratorPartBlock.show(level, pos.offset(part.dx(out.getStepX(), out.getStepZ()), part.up(),
+                    part.dz(out.getStepX(), out.getStepZ())), ring);
+        }
     }
 
     private void tickExhibit(StellaratorCore.Numbers numbers) {
@@ -593,6 +639,17 @@ public class StellaratorCoreBlockEntity extends StorageBlockEntity implements Mu
         this.helium3.load(input, "Helium3");
         this.recheckDue = true;
     }
+
+    //? if >=1.21.5 {
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        Level level = getLevel();
+        if (level != null && !level.isClientSide()) {
+            undress(level, pos);
+        }
+        super.preRemoveSideEffects(pos, state);
+    }
+    //?}
 
     @Override
     public void setRemoved() {

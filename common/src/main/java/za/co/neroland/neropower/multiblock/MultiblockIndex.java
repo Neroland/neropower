@@ -49,6 +49,12 @@ public final class MultiblockIndex {
         return entries != null && entries.containsKey(controller);
     }
 
+    /** Whether the position lies inside a registered structure. */
+    public static synchronized boolean covers(Object dimension, int x, int y, int z) {
+        Map<Long, Entry> entries = BY_DIMENSION.get(dimension);
+        return entries != null && entries.values().stream().anyMatch(entry -> entry.bounds().contains(x, y, z));
+    }
+
     /** Mark every structure whose bounds contain the position dirty; returns how many were marked. */
     public static int markDirty(Object dimension, int x, int y, int z) {
         List<Runnable> hits = new ArrayList<>(2);

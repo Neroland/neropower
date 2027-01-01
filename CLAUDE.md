@@ -37,7 +37,8 @@
   machine is the City Connection. Art: `tools/painters/city.py`. Link section `grids` (schema 3) never carries a district's typed name.
 - **Stellarator (0.16.0).** `stellarator/StellaratorCore` is the pure, tested state machine (cool, charge, burn, collapse), `multiblock/StellaratorShape`
   the ring in three widths, worked out from the radius alone: keep it stable, or rings that stand fall apart in an update. It never
-  explodes or breaks a block. `Phase` is saved and sent: append only. The plasma tube is `StellaratorTube` (pure). Art: `tools/painters/stellarator.py`.
+  explodes or breaks a block. `Phase` is saved and sent: append only. A whole ring hides its blocks (`StellaratorPartBlock.RING`, set by
+  the core and never in `setRemoved`) and is drawn as one machine from `StellaratorLook` (pure, three levels of detail). Art: `tools/painters/stellarator.py`.
 - Dependencies: **Neroland Core 1.41.1** (`nerolandcore_version`) and **NeroTech 0.23.0**
   (`nerotech_version`). Loader ranges are derived from the compiled pins, never hardcoded: NeoForge/Forge
   `[${nerolandcoreVersion},2.0)` and `[${nerotechVersion},1.0)`; Fabric `>=${nerolandcore_version} <2.0.0`

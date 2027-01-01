@@ -132,6 +132,8 @@ EXTRA_STATES = {
     "street_main": {"status": ("idle", "working", "starved", "tripped")},
     "city_connection": {"status": ("idle", "working", "starved", "tripped")},
     "street_lamp": {"light": tuple(str(i) for i in range(4)), "top": _BOOL},
+    "stellarator_vessel": {"ring": ("0", "1", "2")},
+    "stellarator_coil": {"ring": ("0", "1", "2")},
 }
 # Full cubes with no block entity: declared states are exactly EXTRA_STATES (or none).
 PLAIN_BLOCKS = {"graphite_moderator", "moderator_tank", "breeder_blanket", "europium_control_rod_assembly",
@@ -522,8 +524,10 @@ def check_textures(report: Report) -> None:
         except (OSError, ValueError, struct.error) as err:
             report.gap(f"{ctx}: unreadable PNG: {err}")
             continue
-        strip = height > width and height % width == 0
-        if height != width and not strip:
+        # One picture of 32x128 that the ring's renderer wraps round its hull, not an animation.
+        sheet = name == "stellarator_hull"
+        strip = height > width and height % width == 0 and not sheet
+        if height != width and not strip and not sheet:
             report.gap(f"{ctx}: {width}x{height} is neither a square nor a strip of square frames")
         has_meta = os.path.isfile(path + ".mcmeta")
         top = rel.split("/")[0]

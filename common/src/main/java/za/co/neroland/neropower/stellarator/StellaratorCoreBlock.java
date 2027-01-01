@@ -43,4 +43,16 @@ public class StellaratorCoreBlock extends NeroPowerMachineBlock {
     protected BlockEntityType<? extends AbstractMachineBlockEntity> machineType() {
         return StellaratorContent.CORE_BE.get();
     }
+
+    //? if <1.21.5 {
+    /*@Override
+    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState,
+            boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide()
+                && level.getBlockEntity(pos) instanceof StellaratorCoreBlockEntity core) {
+            core.undress(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+    *///?}
 }
