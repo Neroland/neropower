@@ -1273,5 +1273,5 @@
   "gui.neropower.power_guide.step.street_main": "Light the streets",
   "gui.neropower.power_guide.step.street_main.text": "A Street Main lights every Street Lamp around it from one district. Stack lamps to make a taller post. They dim when the grid runs short. Next: a City Connection.",
   "gui.neropower.power_guide.step.city_connection": "Power a colony",
-  "gui.neropower.power_guide.step.city_connection.text": "With NeroColonies, build the Grid Office. Bring a cable to the City Connection in it and the colony shares that power among its buildings."
+  "gui.neropower.power_guide.step.city_connection.text": "With NeroColonies, build the Grid Office. Bring a cable to the City Connection in it and the colony shares that power among its buildings. Next: more generators to feed the grid."
 }
