@@ -4,14 +4,14 @@
     {
       "slug": "plot",
       "camera": [
-        -3,
-        14,
-        26
+        22,
+        26,
+        50
       ],
       "target": [
-        18,
+        26,
         0,
-        16
+        14
       ],
       "settleTicks": 100
     },
@@ -82,6 +82,34 @@
         32.5,
         2.5,
         10
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "grid",
+      "camera": [
+        44.5,
+        6.5,
+        20
+      ],
+      "target": [
+        44.5,
+        1.5,
+        9
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "grid_street",
+      "camera": [
+        36.5,
+        3.5,
+        15.5
+      ],
+      "target": [
+        41,
+        1.5,
+        9
       ],
       "settleTicks": 60
     },
@@ -265,6 +293,105 @@
         4,
         3,
         30
+      ]
+    },
+    {
+      "slug": "substation_screen",
+      "camera": [
+        44.5,
+        3,
+        13
+      ],
+      "target": [
+        44.5,
+        1.8,
+        10
+      ],
+      "open": [
+        44,
+        1,
+        9
+      ]
+    },
+    {
+      "slug": "meter_screen",
+      "camera": [
+        38.5,
+        2.6,
+        11
+      ],
+      "target": [
+        41.2,
+        1.5,
+        9.5
+      ],
+      "open": [
+        41,
+        1,
+        9
+      ]
+    },
+    {
+      "slug": "feeder_screen",
+      "camera": [
+        46.5,
+        3,
+        12
+      ],
+      "target": [
+        46.5,
+        1.5,
+        9.5
+      ],
+      "open": [
+        46,
+        1,
+        9
+      ]
+    },
+    {
+      "slug": "booster_screen",
+      "camera": [
+        48.5,
+        3,
+        14.5
+      ],
+      "target": [
+        48.5,
+        1.5,
+        11.9
+      ],
+      "open": [
+        48,
+        1,
+        11
+      ]
+    },
+    {
+      "slug": "street_screen",
+      "camera": [
+        39.5,
+        3,
+        14.5
+      ],
+      "target": [
+        39.5,
+        1.5,
+        11.9
+      ],
+      "open": [
+        39,
+        1,
+        11
+      ]
+    },
+    {
+      "slug": "stellarator",
+      "camera": [40.5, 7.0, 18.5],
+      "target": [
+        44.5,
+        2.0,
+        26.5
       ]
     }
   ]

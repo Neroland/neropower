@@ -36,6 +36,11 @@ public final class NeroPowerDataExport {
     public static final String BEAM_LINKS_NOTE = "Beam Transmitters and Relays you linked store your player id "
             + "on the block itself. NeroPower keeps no list of them; erasing your data removes it from each one.";
 
+    /** What the export says about the grid blocks, whose owner lives on the block itself. */
+    public static final String GRID_NOTE = "Substations and Power Meters you placed, and Power Meters whose price "
+            + "you accepted, store your player id on the block itself. NeroPower keeps no list of them and no record "
+            + "of payments; erasing your data removes it from each one.";
+
     private NeroPowerDataExport() {
     }
 
@@ -52,6 +57,7 @@ public final class NeroPowerDataExport {
     public static JsonObject exportWith(BeamLinkSession session, UUID player, long now) {
         JsonObject out = new JsonObject();
         out.addProperty("beamLinks", BEAM_LINKS_NOTE);
+        out.addProperty("gridBlocks", GRID_NOTE);
         Optional<BeamLinkSession.Pending> pending = session.peek(player, now);
         pending.ifPresent(p -> {
             JsonObject link = new JsonObject();

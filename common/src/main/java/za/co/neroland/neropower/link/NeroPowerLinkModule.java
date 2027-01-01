@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,13 @@ import za.co.neroland.nerolandcore.link.LinkModuleInfo;
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 import za.co.neroland.nerolandcore.link.NeroLinkRegistry;
 
+import za.co.neroland.neropower.multiblock.StellaratorShape;
+import za.co.neroland.neropower.stellarator.StellaratorCore;
+import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.NeroPowerCommon;
+import za.co.neroland.neropower.city.GridLadder;
+import za.co.neroland.neropower.city.GridView;
+import za.co.neroland.neropower.city.SubstationBlockEntity;
 import za.co.neroland.neropower.beam.BeamEndpointBlockEntity;
 import za.co.neroland.neropower.beam.BeamTransmitterBlockEntity;
 import za.co.neroland.neropower.beam.PhasedArrayEmitterBlockEntity;
@@ -54,26 +61,26 @@ import za.co.neroland.neropower.storage.SurgeBankBlockEntity;
 import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 
 /**
- * NeroPower's NeroLink module, <b>link schema 2</b> — the one class that plugs NeroPower into Core's
+ * NeroPower's NeroLink module, <b>link schema 4</b> — the one class that plugs NeroPower into Core's
  * link SPI as a {@link LinkSnapshotProvider} (read side), a {@link LinkActionHandler} (write side) and a
  * publisher of live events, so the NeroLink bridge serves NeroPower to companion apps. Registered once
  * from {@code NeroPowerCommon.init()} via {@link #register()}.
  *
  * <p><b>Scoping (POPIA/GDPR; the pure rules live in {@link LinkScope} and {@link PlantScope}).</b> The
  * plant sections ({@code fission}, {@code turbines}, {@code storage}, {@code beams},
- * {@code generators}) list only what the asking <i>online</i> player could walk up to: loaded block
+ * {@code generators}, {@code grids}) list only what the asking <i>online</i> player could walk up to: loaded block
  * entities in their dimension within {@value LinkScope#PROXIMITY_CHUNKS} chunks on the chunk grid, each with a
  * coarse {@code band} only, and at most {@value SectionReadBudget#MAX_READS} fresh answers per section a
  * minute ({@link SectionReadBudget}). A machine that recorded
  * an owner (a beam transmitter / relay's link owner, a machine's NeroTech attribution owner) appears only
- * in that owner's answer. There is never a server-wide roster and {@code getNearestPlayer} is never used.
+ * in that owner's answer; a substation without an owner appears in nobody's. There is never a server-wide roster and {@code getNearestPlayer} is never used.
  * No entry carries a coordinate, a dimension, a distance, a direction, an owner or a name: each carries an
  * opaque handle {@code h} ({@link PlantHandles}) that only the asking player can use, for
  * {@value PlantHandles#TTL_MS} ms. The {@code catalogue} section is public and identical for everyone.
  *
  * <p><b>Compatibility.</b> Schema 2 is schema 1 minus location fields: every schema-1 section id and
  * non-location field keeps its name and meaning, so a schema-1 reader still gets a valid answer. A
- * schema-1 action call (with {@code dim/x/y/z} and no {@code h}) gets {@code update_required} — the same
+ * schema 3 only adds the {@code grids} section, schema 4 only the {@code stellarator} generators. A schema-1 action call (with {@code dim/x/y/z} and no {@code h}) gets {@code update_required} — the same
  * answer whether or not a machine stands there, so positions cannot be probed.
  *
  * <p><b>Actions</b> (online only; {@value LinkRateLimiter#MAX_ACTIONS} per
@@ -95,7 +102,7 @@ import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActionHandler {
 
     public static final String MODULE_ID = NeroPowerCommon.MOD_ID;
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 4;
     /** Shown in discovery when the loader cannot report NeroPower's version (tests, off-loader). */
     static final String FALLBACK_VERSION = "0.0.0";
 
@@ -104,6 +111,7 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
     public static final String SECTION_STORAGE = "storage";
     public static final String SECTION_BEAMS = "beams";
     public static final String SECTION_GENERATORS = "generators";
+    public static final String SECTION_GRIDS = "grids";
     public static final String SECTION_CATALOGUE = "catalogue";
     public static final String ACTION_ACKNOWLEDGE_ALARM = "acknowledge_alarm";
     public static final String ACTION_SCRAM = "scram";
@@ -118,7 +126,7 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
             + " handle (h); update the app";
 
     static final List<String> SECTIONS = List.of(SECTION_FISSION, SECTION_TURBINES, SECTION_STORAGE,
-            SECTION_BEAMS, SECTION_GENERATORS, SECTION_CATALOGUE);
+            SECTION_BEAMS, SECTION_GENERATORS, SECTION_GRIDS, SECTION_CATALOGUE);
     static final List<String> ACTIONS = List.of(ACTION_ACKNOWLEDGE_ALARM, ACTION_SCRAM, ACTION_TURBINE_TRIP);
 
     private static final NeroPowerLinkModule INSTANCE = new NeroPowerLinkModule();
@@ -226,6 +234,7 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
             case SECTION_STORAGE -> plantSection(playerId, section, NeroPowerLinkModule::storageEntry);
             case SECTION_BEAMS -> plantSection(playerId, section, NeroPowerLinkModule::beamEntry);
             case SECTION_GENERATORS -> plantSection(playerId, section, NeroPowerLinkModule::generatorEntry);
+            case SECTION_GRIDS -> plantSection(playerId, section, NeroPowerLinkModule::gridEntry);
             case SECTION_CATALOGUE -> PlantCatalogue.build(configuredTiers());
             default -> {
                 JsonObject obj = new JsonObject();
@@ -309,6 +318,9 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
      * machine owner (only set when per-player attribution is on). Compared, never emitted.
      */
     private static Optional<UUID> ownerOf(NeroPowerMachineBlockEntity machine) {
+        if (machine instanceof SubstationBlockEntity substation) {
+            return Optional.ofNullable(substation.gridOwner().id());
+        }
         return LinkScope.ownerOf(machine instanceof BeamTransmitterBlockEntity transmitter
                 ? transmitter.linkOwner() : Optional.empty(), machine.owner());
     }
@@ -452,6 +464,44 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
         return true;
     }
 
+    /** One substation: what it gets, what its districts ask for, and how long its stores last. Never a typed name. */
+    private static boolean gridEntry(BlockEntity be, JsonObject out) {
+        if (!(be instanceof SubstationBlockEntity substation) || !substation.gridOwner().present()) {
+            return false;
+        }
+        common(substation, out);
+        writeGrid(substation.shown(), out);
+        return true;
+    }
+
+    /** The grid figures of an entry, apart from the block so that a test can read them. */
+    static void writeGrid(GridView grid, JsonObject out) {
+        out.addProperty("formed", grid.formed());
+        out.addProperty("grid", grid.stage().name().toLowerCase(java.util.Locale.ROOT));
+        out.addProperty("reserve", grid.reserve());
+        out.addProperty("capacity", grid.capacity());
+        out.addProperty("supply", grid.supply());
+        out.addProperty("demand", grid.demand());
+        if (grid.seconds() != GridLadder.NEVER) {
+            out.addProperty("secondsLeft", grid.seconds());
+        }
+        JsonArray districts = new JsonArray();
+        for (int i = 0; i < grid.districts().length; i++) {
+            GridView.Line line = grid.districts()[i];
+            if (line.present()) {
+                JsonObject district = new JsonObject();
+                district.addProperty("slot", i + 1);
+                district.addProperty("priority", line.priority().name().toLowerCase(java.util.Locale.ROOT));
+                district.addProperty("on", line.on());
+                district.addProperty("cut", line.cut());
+                district.addProperty("demand", line.demand());
+                district.addProperty("flow", line.flow());
+                districts.add(district);
+            }
+        }
+        out.add("districts", districts);
+    }
+
     private static boolean generatorEntry(BlockEntity be, JsonObject out) {
         if (be instanceof RadioisotopeGeneratorBlockEntity rtg) {
             common(rtg, out);
@@ -459,6 +509,17 @@ public final class NeroPowerLinkModule implements LinkSnapshotProvider, LinkActi
             out.addProperty("fuelled", rtg.fuelled());
             out.addProperty("outputPermille", rtg.outputPermille());
             out.addProperty("daysRemaining", rtg.daysRemaining());
+            return true;
+        }
+        if (be instanceof StellaratorCoreBlockEntity ring) {
+            common(ring, out);
+            out.addProperty("kind", "stellarator");
+            out.addProperty("formed", ring.formed());
+            out.addProperty("width", StellaratorShape.plan(ring.size()).width());
+            out.addProperty("state", ring.core().phase().name().toLowerCase(java.util.Locale.ROOT));
+            out.addProperty("output", ring.core().lastOutput());
+            out.addProperty("fullOutput", ring.numbers().output());
+            out.addProperty("warmthPermille", ring.core().warmth() * 1000L / StellaratorCore.WARM);
             return true;
         }
         if (be instanceof StirlingGeneratorBlockEntity stirling) {

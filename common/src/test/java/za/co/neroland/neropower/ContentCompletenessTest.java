@@ -81,7 +81,21 @@ class ContentCompletenessTest {
             "load_bank",
             "power_monitor",
             "shielding_block",
-            "shielding_glass");
+            "shielding_glass",
+            // 0.16.0 power grids
+            "stellarator_core",
+            "stellarator_vessel",
+            "stellarator_coil",
+            "substation",
+            "substation_transformer",
+            "grid_feeder",
+            "grid_board",
+            "power_meter",
+            "backup_starter",
+            "field_booster",
+            "street_main",
+            "street_lamp",
+            "city_connection");
 
     /** Every plain (non-block) item id registered through {@code ModItems}. */
     static final List<String> ITEMS = List.of(
@@ -128,6 +142,7 @@ class ContentCompletenessTest {
      * list against it, so a new recipe cannot be forgotten here.
      */
     static final List<String> RECIPES = List.of(
+            "backup_starter",
             "battery_bank_controller",
             "battery_cell_advanced",
             "battery_cell_basic",
@@ -149,6 +164,7 @@ class ContentCompletenessTest {
             "chemical_processing_spent_fuel_rod",
             "cindersteel_vane_set",
             "circuit_breaker",
+            "city_connection",
             "condenser",
             "control_rod",
             "control_rod_assembly",
@@ -157,6 +173,7 @@ class ContentCompletenessTest {
             "dry_cask",
             "europium_control_rod",
             "europium_control_rod_assembly",
+            "field_booster",
             "fission_casing",
             "fission_core",
             "fuel_cell",
@@ -165,12 +182,15 @@ class ContentCompletenessTest {
             "geiger_counter",
             "governor_module",
             "graphite_moderator",
+            "grid_board",
+            "grid_feeder",
             "isotope_pellet",
             "load_bank",
             "momentum_wheel",
             "orbital_receiver",
             "pallurite_pellet",
             "phased_array_emitter",
+            "power_meter",
             "power_monitor",
             "radioisotope_generator",
             "reacting_decontaminant",
@@ -188,6 +208,13 @@ class ContentCompletenessTest {
             "spent_fuel_pool",
             "steel_vane_set",
             "stirling_generator",
+            "street_lamp",
+            "street_main",
+            "stellarator_core",
+            "stellarator_vessel",
+            "stellarator_coil",
+            "substation",
+            "substation_transformer",
             "superconducting_vane_set",
             "surge_bank",
             "turbine_helm",

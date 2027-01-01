@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "RBR",
+    "ISI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lever",
+    "R": "minecraft:redstone",
+    "B": "nerotech:circuit_board",
+    "S": "#nerotech:components/capacitors"
+  },
+  "result": {
+    "id": "neropower:backup_starter",
+    "count": 1
+  }
+}

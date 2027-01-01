@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 
+import za.co.neroland.neropower.city.CityLinking;
+import za.co.neroland.neropower.city.StreetMainBlockEntity;
 import za.co.neroland.neropower.link.NeroPowerLinkModule;
 
 /**
@@ -35,6 +37,9 @@ public final class ScorchTicker {
     /** Vertical reach of a zone below and above its centre, in addition to its radius. */
     private static final int VERTICAL_PAD = 2;
 
+    /** The server last ticked: a new one starts with empty grid session memory. */
+    private static java.lang.ref.WeakReference<MinecraftServer> lastServer = new java.lang.ref.WeakReference<>(null);
+
     private ScorchTicker() {
     }
 
@@ -44,6 +49,11 @@ public final class ScorchTicker {
         // server, so the NeroLink module can resolve the requesting player when the companion bridge
         // queries it (NeroTech does the same from PollutionManager.tick). Cheap volatile write.
         NeroPowerLinkModule.rememberServer(server);
+        if (lastServer.get() != server) {
+            lastServer = new java.lang.ref.WeakReference<>(server);
+            CityLinking.reset();
+            StreetMainBlockEntity.reset();
+        }
         // Chunk contamination decay rides the same per-loader tick (budgeted, off when radiation is off).
         za.co.neroland.neropower.radiation.ContaminationTicker.tick(server);
         za.co.neroland.neropower.command.BudgetProbe.serverTick(); // closes a /neropower budget window

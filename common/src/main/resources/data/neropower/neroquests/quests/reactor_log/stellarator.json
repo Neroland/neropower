@@ -1,0 +1,31 @@
+{
+  "title": "quest.neropower.reactor_log.stellarator.title",
+  "description": "quest.neropower.reactor_log.stellarator.desc",
+  "icon": "neropower:stellarator_core",
+  "prerequisites": [
+    "neropower:reactor_log/smes_charged"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "neropower:stellarator_core",
+      "count": 1
+    },
+    {
+      "type": "neroquests:collect_item",
+      "item": "neropower:stellarator_coil",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 500
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 400
+    }
+  ],
+  "scope": "player"
+}

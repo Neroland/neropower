@@ -52,7 +52,7 @@ neroland {
     rename("1.20.5", """stack\.get\((StorageContent\.CELL_ENERGY|FissionContent\.BURNUP)\.get\(\)\)""", "\$1.read(stack)")
     rename("1.20.5", """stack\.set\((StorageContent\.CELL_ENERGY|FissionContent\.BURNUP)\.get\(\), """, "\$1.write(stack, ")
     rename("1.20.5", """super\.useItemOn\(stack, state, level, pos, player, hand, hit\)""", "super.use(state, level, pos, player, hand, hit)")
-    rename("1.20.5", """\bprotected (void onPlace|boolean isSignalSource|int getSignal|void neighborChanged)\(""", "public \$1(")
+    rename("1.20.5", """\bprotected (void onPlace|boolean isSignalSource|int getSignal|void neighborChanged|void tick)\(""", "public \$1(")
     rename("1.20.5", """player\.hasInfiniteMaterials\(\)""", "player.getAbilities().instabuild")
     rename("1.20.3", """\bTransparentBlock\b""", "GlassBlock")
     rename("1.20.2", """mouseScrolled\(double mouseX, double mouseY, double scrollX, double scrollY\)""", "mouseScrolled(double mouseX, double mouseY, double scrollY)")

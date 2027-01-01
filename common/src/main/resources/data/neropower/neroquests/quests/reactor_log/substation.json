@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.substation.title",
+  "description": "quest.neropower.reactor_log.substation.desc",
+  "icon": "neropower:substation",
+  "prerequisites": ["neropower:reactor_log/tiered_storage"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "neropower:substation", "count": 1 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 300 },
+    { "type": "neroquests:currency", "amount": 250 }
+  ],
+  "scope": "player"
+}

@@ -47,6 +47,9 @@ import za.co.neroland.neropower.beam.BeamSplitterBlockEntity;
 import za.co.neroland.neropower.beam.BeamTarget;
 import za.co.neroland.neropower.beam.BeamTransmitterBlockEntity;
 import za.co.neroland.neropower.beam.PhasedArrayEmitterBlockEntity;
+import za.co.neroland.neropower.city.DistrictPriority;
+import za.co.neroland.neropower.city.GridFeederBlockEntity;
+import za.co.neroland.neropower.city.LinkedCityBlockEntity;
 import za.co.neroland.neropower.fission.FissionCoreBlockEntity;
 import za.co.neroland.neropower.fission.ReactorControlComputerBlockEntity;
 import za.co.neroland.neropower.fission.ReactorMode;
@@ -55,6 +58,7 @@ import za.co.neroland.neropower.grid.LoadBankBlockEntity;
 import za.co.neroland.neropower.machine.Exhibits;
 import za.co.neroland.neropower.registry.ModTags;
 import za.co.neroland.neropower.storage.BankControllerBlockEntity;
+import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.storage.SmesControllerBlockEntity;
 import za.co.neroland.neropower.turbine.TurbineHelmBlockEntity;
 
@@ -378,6 +382,11 @@ public final class GalleryStation {
                     computer.setAutoScramAt((int) s.count());
                 }
             }
+            case STELLARATOR -> {
+                if (be instanceof StellaratorCoreBlockEntity ring) {
+                    ring.exhibit((int) s.count());
+                }
+            }
             case CHARGE_PERMILLE -> {
                 if (be instanceof NeroTechMachineBlockEntity machine) {
                     charge(machine.getEnergy(), s.count());
@@ -406,6 +415,21 @@ public final class GalleryStation {
             case LOAD_RATE -> {
                 if (be instanceof LoadBankBlockEntity load) {
                     load.setRate(s.count());
+                }
+            }
+            case GRID_LINK -> {
+                if (be instanceof LinkedCityBlockEntity linked) {
+                    linked.linkTo(BeamTarget.of(target(origin, s), level));
+                }
+            }
+            case GRID_MACHINE -> {
+                if (be instanceof LinkedCityBlockEntity linked) {
+                    linked.addMachine(target(origin, s));
+                }
+            }
+            case DISTRICT -> {
+                if (be instanceof GridFeederBlockEntity feeder) {
+                    feeder.describe(s.arg(), DistrictPriority.byId((int) s.count()));
                 }
             }
             case SEALED -> {
@@ -510,6 +534,9 @@ public final class GalleryStation {
         }
         if (be instanceof SmesControllerBlockEntity ring) {
             return ring.core().formed();
+        }
+        if (be instanceof StellaratorCoreBlockEntity ring) {
+            return ring.formed();
         }
         return false;
     }

@@ -49,6 +49,8 @@ public final class ModBlockEntities {
         out.addAll(za.co.neroland.neropower.registry.content.GenerationContent.energyTypes());
         out.addAll(za.co.neroland.neropower.registry.content.StorageContent.energyTypes());
         out.addAll(za.co.neroland.neropower.registry.content.GridContent.energyTypes());
+        out.addAll(za.co.neroland.neropower.registry.content.CityContent.energyTypes());
+        out.addAll(za.co.neroland.neropower.registry.content.StellaratorContent.machineTypes());
         return List.copyOf(out);
     }
 
@@ -81,12 +83,16 @@ public final class ModBlockEntities {
         out.addAll(za.co.neroland.neropower.registry.content.TurbineContent.fluidTypes());
         out.addAll(za.co.neroland.neropower.registry.content.StorageContent.fluidTypes());
         out.addAll(za.co.neroland.neropower.registry.content.GenerationContent.fluidTypes());
+        out.addAll(za.co.neroland.neropower.registry.content.StellaratorContent.machineTypes());
         return List.copyOf(out);
     }
 
-    /** Every NeroPower machine on Core's gas surface: the fuel cell's hydrogen and oxygen inlets. */
+    /** Every NeroPower machine on Core's gas surface: the fuel cell's and the Stellarator's fuel inlets. */
     public static List<Supplier<BlockEntityType<? extends NeroTechMachineBlockEntity>>> gasMachineTypes() {
-        return List.copyOf(za.co.neroland.neropower.registry.content.GenerationContent.gasTypes());
+        List<Supplier<BlockEntityType<? extends NeroTechMachineBlockEntity>>> out = new ArrayList<>();
+        out.addAll(za.co.neroland.neropower.registry.content.GenerationContent.gasTypes());
+        out.addAll(za.co.neroland.neropower.registry.content.StellaratorContent.machineTypes());
+        return List.copyOf(out);
     }
 
     /**

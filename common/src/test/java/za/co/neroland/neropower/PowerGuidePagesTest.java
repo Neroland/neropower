@@ -51,7 +51,7 @@ class PowerGuidePagesTest {
         JsonObject lang = lang();
         Set<String> ids = registered();
         List<String> problems = new ArrayList<>();
-        assertEquals(8, guide.chapters().size(), "every chapter in index.json loads");
+        assertEquals(10, guide.chapters().size(), "every chapter in index.json loads");
         if (!lang.has(guide.titleKey())) {
             problems.add("no lang for " + guide.titleKey());
         }

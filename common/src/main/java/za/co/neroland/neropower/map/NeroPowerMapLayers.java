@@ -78,6 +78,8 @@ public final class NeroPowerMapLayers implements MapLayerProvider {
 
     private static final Identifier REACTOR_ICON = id("reactor");
     private static final Identifier BEAM_ICON = id("beam_link");
+    private static final Identifier SUBSTATION_ICON = id("substation");
+    private static final Identifier STELLARATOR_ICON = id("stellarator");
     private static final int SCORCH_FILL = 0x40D55E00;
     private static final int SCORCH_BORDER = 0xCCD55E00;
 
@@ -258,12 +260,23 @@ public final class NeroPowerMapLayers implements MapLayerProvider {
 
     private static MapMarker marker(NeroPowerMapSource.Machine machine, Identifier layer,
             ResourceKey<Level> dimension, boolean own) {
-        boolean reactor = machine.kind() == NeroPowerMapSource.Kind.REACTOR;
+        String kind = switch (machine.kind()) {
+            case REACTOR -> "reactor";
+            case BEAM -> "beam";
+            case SUBSTATION -> "substation";
+            case STELLARATOR -> "stellarator";
+        };
+        Identifier icon = switch (machine.kind()) {
+            case REACTOR -> REACTOR_ICON;
+            case BEAM -> BEAM_ICON;
+            case SUBSTATION -> SUBSTATION_ICON;
+            case STELLARATOR -> STELLARATOR_ICON;
+        };
         BlockPos p = machine.pos();
         MapMarker.Builder b = MapMarker.builder(
-                (reactor ? "reactor." : "beam.") + p.getX() + "." + p.getY() + "." + p.getZ(), layer, dimension, p)
-                .icon(reactor ? REACTOR_ICON : BEAM_ICON)
-                .label(MapLabel.translatable(reactor ? "map.marker.neropower.reactor" : "map.marker.neropower.beam"));
+                kind + "." + p.getX() + "." + p.getY() + "." + p.getZ(), layer, dimension, p)
+                .icon(icon)
+                .label(MapLabel.translatable("map.marker.neropower." + kind));
         if (own) {
             b.detail(MapLabel.translatable("map.detail.neropower.yours"));
         }

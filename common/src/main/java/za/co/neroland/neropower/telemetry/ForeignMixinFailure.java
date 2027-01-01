@@ -22,6 +22,13 @@ import io.sentry.protocol.SentryException;
  * <b>none</b> of those names is a Neroland one ({@code nero*}). A failure in one of our own mixin configs, or one
  * that names no owner at all, is still reported.
  *
+ * <p>Mixin also fails when a mixin's target or one of the types it names is missing from the game (MC-NEROSPACE-1B:
+ * a Valkyrien Skies addon built against another Valkyrien Skies core). Mixin then raises
+ * {@code ClassMetadataNotFoundException}, whose message is the missing class and names no owner. A missing class
+ * outside Neroland, Minecraft, the loaders, Mixin and the JDK can only belong to another mod, so that counts as
+ * foreign; a missing Neroland class still counts as ours, and a missing Minecraft, loader or JDK class decides
+ * nothing (it could be one of our own mixins targeting a class an update removed).
+ *
  * <p>One case names no owner because the JVM leaves it out (MC-NEROLAND-CORE-12). When a lambda or method
  * reference fails to link, the first call throws the whole cause chain, but every later call throws a fresh
  * {@link LinkageError} with the same message and no cause. All that is left is Fabric Loader's "Mixin
@@ -35,7 +42,15 @@ final class ForeignMixinFailure {
     private static final Pattern FROM_MOD = Pattern.compile("from mod ([A-Za-z0-9_.\\-]+?)(?:->|\\s|$|\\])");
     /** "... on modifiedbiomesource.mixins.json:MinecraftServerLMixin ..." */
     private static final Pattern CONFIG = Pattern.compile("([A-Za-z0-9_.\\-]+)\\.mixins?\\.json");
-
+    /** Mixin's "class not found" for a target or a type a mixin names; the message is that class's name. */
+    private static final String MISSING_CLASS = "ClassMetadataNotFoundException";
+    /** A Java class name, dotted or in internal (slashed) form. */
+    private static final Pattern CLASS_NAME =
+            Pattern.compile("[A-Za-z_$][A-Za-z0-9_$]*(?:[./][A-Za-z_$][A-Za-z0-9_$]*)+");
+    /** Packages whose missing class says nothing about whose mixin failed. */
+    private static final String[] NEUTRAL_PACKAGES = {"net.minecraft.", "com.mojang.", "net.minecraftforge.",
+        "net.neoforged.", "net.fabricmc.", "cpw.mods.", "org.spongepowered.", "java.", "javax.", "jdk.", "sun.",
+        "com.sun.", "org.objectweb.asm."};
     /** Fabric Loader's wrapper message: "Mixin transformation of net.minecraft.Foo failed". */
     private static final Pattern TRANSFORMATION =
             Pattern.compile("Mixin transformation of ([A-Za-z0-9_.$\\-]+) failed");
@@ -64,7 +79,7 @@ final class ForeignMixinFailure {
                         || (type != null && type.startsWith(MIXIN_PACKAGE));
                 if (mixin) {
                     named = true;
-                    int verdict = owners(ex.getValue());
+                    int verdict = verdict(type, ex.getValue());
                     if (verdict < 0) {
                         return false; // names one of our own mixin configs: a real Neroland bug
                     }
@@ -77,7 +92,7 @@ final class ForeignMixinFailure {
                 last = t, t = t.getCause()) {
             if (t.getClass().getName().startsWith(MIXIN_PACKAGE)) {
                 named = true;
-                int verdict = owners(t.getMessage());
+                int verdict = verdict(t.getClass().getName(), t.getMessage());
                 if (verdict < 0) {
                     return false;
                 }
@@ -106,6 +121,35 @@ final class ForeignMixinFailure {
         String target = m.group(1);
         return !target.startsWith("za.co.neroland.") && !INTERMEDIARY.matcher(target).find()
                 && !OWN_TARGETS.contains(target);
+    }
+
+    /** {@link #owners}, or for a missing class, {@link #missingClassOwner}. */
+    private static int verdict(String type, String message) {
+        if (type != null && type.endsWith(MISSING_CLASS)) {
+            return missingClassOwner(message);
+        }
+        return owners(message);
+    }
+
+    /** -1 if the missing class is a Neroland one, 1 if it belongs to another mod, 0 if that cannot be told. */
+    static int missingClassOwner(String message) {
+        if (message == null) {
+            return 0;
+        }
+        String name = message.trim();
+        if (!CLASS_NAME.matcher(name).matches()) {
+            return 0;
+        }
+        name = name.replace('/', '.');
+        if (name.startsWith("za.co.neroland.")) {
+            return -1;
+        }
+        for (String neutral : NEUTRAL_PACKAGES) {
+            if (name.startsWith(neutral)) {
+                return 0;
+            }
+        }
+        return 1;
     }
 
     /** -1 if the message names a Neroland owner, 1 if it names only foreign owners, 0 if it names none. */

@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.power_meter.title",
+  "description": "quest.neropower.reactor_log.power_meter.desc",
+  "icon": "neropower:power_meter",
+  "prerequisites": ["neropower:reactor_log/first_district"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "neropower:power_meter", "count": 1 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 }
+  ],
+  "scope": "player"
+}

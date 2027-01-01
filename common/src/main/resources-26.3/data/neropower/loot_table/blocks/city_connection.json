@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "neropower:city_connection"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "neropower:blocks/city_connection"
+}

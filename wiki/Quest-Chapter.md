@@ -1,7 +1,7 @@
 # Quest Chapter
 
 NeroPower ships a quest pack for **NeroQuests**: the chapter *Reactor Log* (`neropower:reactor_log`,
-18 quests). It appears in the quest book when NeroQuests is installed and is inert data otherwise —
+28 quests). It appears in the quest book when NeroQuests is installed and is inert data otherwise —
 NeroPower has **no dependency** on NeroQuests, and nothing in NeroPower is locked behind a quest.
 
 ## The chapter
@@ -26,12 +26,22 @@ NeroPower has **no dependency** on NeroQuests, and nothing in NeroPower is locke
 | First Breed | Criticality | A Breeder Blanket breeds the first Kindled Pellet |
 | Into Glass | First Burn | The first Vitrified Waste comes out of a Vitrifier |
 | Full Ring | Power Bank | A Storage Ring is fully charged |
+| Lights for everyone | Tiered Storage | Get a Substation |
+| The first district | Lights for everyone | Your Substation first supplies a district |
+| News of the day | The first district | Get a Grid Board |
+| Every unit counted | The first district | Get a Power Meter |
+| Street lights | The first district | Get a Street Main |
+| Just in time | The first district | A Backup Starter on your grid first starts a generator |
+| Twice as fast | The first district | A Field Booster on your grid speeds up ten machines at once |
+| A ring that twists | The Storage Ring is charged | Get a Stellarator Core and three Stellarator Coils |
+| A star in a ring | A ring that twists | Your Stellarator first lights its plasma |
+| Full shine | A star in a ring | Your Stellarator first reaches full output |
 
 Machine outputs (pellets, spent rods, reprocessed pellets) are *collect* objectives, not crafts.
 
 ## Milestone records
 
-Seven quests read **player-scope milestone gates** NeroPower opens through Neroland Core the first
+Twelve quests read **player-scope milestone gates** NeroPower opens through Neroland Core the first
 time something happens. They are records for the quest book, not locks: nothing in NeroPower checks
 them for access.
 
@@ -44,6 +54,13 @@ them for access.
 | `neropower:first_breed` | A Breeder Blanket breeds a Kindled Pellet |
 | `neropower:first_vitrified` | A Vitrifier makes Vitrified Waste |
 | `neropower:smes_charged` | A Storage Ring reaches full charge |
+| `neropower:first_district` | A Substation first supplies a district |
+| `neropower:backup_started` | A Backup Starter first starts a generator for its grid |
+| `neropower:field_boosted` | A Field Booster speeds up ten machines at once |
+| `neropower:stellarator_lit` | A Stellarator first lights its plasma |
+| `neropower:stellarator_full` | A Stellarator first reaches full output |
+
+The district, backup and booster records go to the player who placed the Substation.
 
 A machine record goes to the machine's owner (NeroTech's machine-owner field, which exists only when
 the server has NeroTech's per-player attribution on) and to the player operating the machine at that

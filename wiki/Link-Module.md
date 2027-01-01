@@ -2,7 +2,7 @@
 
 NeroPower registers a module with Neroland Core's NeroLink API, so the **NeroLink** companion app can
 show your power plant and send a few safe commands. The module id is `neropower` and it speaks **link
-schema 2** (since 0.4.0). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
+schema 4** (since 0.16.0, which added `grids` and Stellarators in `generators`). The NeroLink bridge mod serves it; NeroPower itself opens no network port.
 
 Everything here is scoped to the player who asks. The full privacy rules are on the
 [Privacy](Privacy.md) page.
@@ -11,7 +11,7 @@ Everything here is scoped to the player who asks. The full privacy rules are on 
 
 ### Reach and the band
 
-The five **plant sections** list only machines that the asking player could walk up to:
+The six **plant sections** list only machines that the asking player could walk up to:
 
 - the player is **online**,
 - the machine is in a **loaded** chunk in the player's **dimension**,
@@ -26,7 +26,7 @@ entry carries only a coarse **`band`**:
 | `near` | Within 2 chunks of you (about 32 blocks) |
 | `in_range` | Farther, but within reach |
 
-A machine that recorded an **owner** (a beam's link owner, or a machine's NeroTech attribution owner)
+A machine that recorded an **owner** (a beam's link owner, the player who placed a Substation, or a machine's NeroTech attribution owner)
 appears only in that owner's answer, marked `owned`. Machines with no owner appear by reach alone. Each
 section is shuffled and capped at **64 entries**, and is never a server-wide list.
 
@@ -50,10 +50,11 @@ nothing else.
 | `turbines` | Formed, length, rpm, output, steam fill, tripped, Governor Module fitted, state word |
 | `storage` | Battery banks (cells, stored and capacity, mode) and every other store kind (Surge Bank, Momentum Wheel, Storage Ring, battery cell): stored, capacity, fill, last in and out |
 | `beams` | Endpoint kind, beam status, linked, loss, last pass (Phased Array Emitter) |
-| `generators` | RTG (fuelled, output, days left), Stirling, Hydrogen Fuel Cell and Betavoltaic Cell state |
+| `grids` | Substations: formed, `grid` (`normal`, `warning`, `shedding`, `blackout`), reserve and capacity in NE, supply and demand in NE/t, `secondsLeft` while the reserve is shrinking, and `districts` with slot, priority, on, cut, demand and flow. A district's typed name is never sent |
+| `generators` | RTG (fuelled, output, days left), Stirling, Hydrogen Fuel Cell and Betavoltaic Cell state; Stellarator: formed, `width`, `state` (`off`, `cooling`, `charging`, `ready`, `burning`, `collapsed`), `output` and `fullOutput` in NE/t, `warmthPermille` of the coils |
 | `catalogue` | **Public**, the same for every player: every block by family and role, the fuel lines as step lists, and the storage tiers with this server's capacity and I/O |
 
-Section field names from schema 1 keep their names and meanings, so an older reader still gets a valid
+Section field names from schemas 1 to 3 keep their names and meanings, so an older reader still gets a valid
 answer. A player who is offline gets an empty section with a note.
 
 ### Actions
@@ -81,6 +82,9 @@ topic `alerts` and are **never pushed** to a phone. A push goes only to a machin
 owner, when it rises into *Unstable* or *Failure*, under the `neropower` notification category, which is
 off by default in the app. Event bodies name the machine type, the stage and whether it is rising,
 never a place or a player. At most five events per machine a minute.
+
+A grid that runs short puts an alert into its owner's NeroLink inbox, and nobody else's. It says what happens,
+never which grid or where.
 
 ### Memory
 

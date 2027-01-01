@@ -1,0 +1,9 @@
+{
+  "buildings": ["neropower:grid_office_2"],
+  "machines": [
+    {
+      "block": "neropower:city_connection",
+      "power": {"share": 100000}
+    }
+  ]
+}

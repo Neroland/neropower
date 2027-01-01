@@ -65,9 +65,9 @@ class LinkSchema2Test {
     }
 
     @Test
-    void discoveryAdvertisesSchema2WithEverySchema1SectionKept() {
+    void discoveryAdvertisesSchema3WithEverySchema1SectionKept() {
         LinkModuleInfo info = NeroLinkRegistry.module("neropower").orElseThrow();
-        assertEquals(2, info.schemaVersion());
+        assertEquals(4, info.schemaVersion());
         assertTrue(info.dataSections().containsAll(List.of("beams", "fission", "storage", "generators")),
                 "schema-1 section ids are kept");
         assertTrue(info.dataSections().containsAll(List.of("turbines", "catalogue")), "schema-2 additions");
@@ -122,7 +122,7 @@ class LinkSchema2Test {
         assertEquals("public", a.get("scope").getAsString());
         assertFalse(PlantScope.leaks(a), a.toString());
         assertFalse(a.has("asOf"), "no clock: identical answers");
-        assertEquals(41, a.getAsJsonArray("blocks").size(), "every NeroPower block");
+        assertEquals(54, a.getAsJsonArray("blocks").size(), "every NeroPower block");
         Set<String> lines = new java.util.HashSet<>();
         for (JsonElement l : a.getAsJsonArray("fuelLines")) {
             lines.add(l.getAsJsonObject().get("id").getAsString());
@@ -143,13 +143,13 @@ class LinkSchema2Test {
 
     @Test
     void schema1ReaderStillGetsTheSameEnvelope() {
-        for (String section : List.of("beams", "fission", "storage", "generators")) {
+        for (String section : List.of("beams", "fission", "storage", "generators", "grids")) {
             JsonObject out = provider().snapshot(UUID.randomUUID(), section, Map.of());
             for (String key : List.of("section", "asOf", "scope", "radius", "machines")) {
                 assertTrue(out.has(key), section + " keeps schema-1 key " + key);
             }
             assertEquals("proximity", out.get("scope").getAsString());
-            assertEquals(2, out.get("schema").getAsInt());
+            assertEquals(4, out.get("schema").getAsInt());
         }
     }
 

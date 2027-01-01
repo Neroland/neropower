@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PQP",
+    "SFS",
+    "PKP"
+  ],
+  "key": {
+    "P": "#c:plates/cindersteel",
+    "Q": "#nerotech:processors/quantum",
+    "S": "neropower:smes_coil",
+    "F": "nerotech:machine_frame",
+    "K": "#nerotech:coils/tier3"
+  },
+  "result": {
+    "id": "neropower:stellarator_core",
+    "count": 1
+  }
+}

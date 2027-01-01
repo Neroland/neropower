@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate NeroPower's colony building for NeroColonies: the Power House (a mod building that shares power).
+"""Generate NeroPower's colony buildings for NeroColonies: the Power House and the Grid Office, which share power.
 
 Run from the repository root:
 
@@ -18,6 +18,11 @@ the generator preset does not open to a face. Basic Battery Cells: plain storage
 into another storage block. Each RTG stands between two cells and pushes its energy into them by adjacency; the
 cells are the power sources. Every level holds both kinds, more of each at higher levels. Walls and roof are
 Shielding Block, windows Shielding Glass. No NeroTech block is placed.
+
+The Grid Office (0.16.0), levels I to III, brings power in from outside: one City Connection stands in its south
+wall beside the door, with its front to the street, where a player leads a cable to it. Each level lets the colony
+draw more from it in a colony cycle, so each level has a tending file of its own, and a morale file gives the
+colony a little more cheer a level. A City Connection keeps no owner and cannot fail.
 
 The rules checked (``check``): the mod-building purity rule NeroColonies applies (only ``neropower:``,
 ``nerolandcore:`` and ``nerocolonies:`` blocks plus air, only those namespaces as materials, at least one
@@ -42,6 +47,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "common", "src", "main", "resources")
 OUT_DIR = os.path.join(RES, "data", "neropower", "nerocolonies", "blueprints")
 TENDING_DIR = os.path.join(RES, "data", "neropower", "nerocolonies", "tending")
+MORALE_DIR = os.path.join(RES, "data", "neropower", "nerocolonies", "morale")
 LANG = os.path.join(RES, "assets", "neropower", "lang", "en_us.json")
 BLOCKSTATES = os.path.join(RES, "assets", "neropower", "blockstates")
 ITEMS = os.path.join(RES, "assets", "neropower", "items")
@@ -84,7 +90,8 @@ RTG = np_("radioisotope_generator[facing=south]")
 CELL = np_("battery_cell_basic[facing=south]")
 
 MACHINES = (np_("radioisotope_generator"), np_("battery_cell_basic"))
-BLOCK_ENTITIES = set(MACHINES)
+CONNECTION = np_("city_connection[facing=south]")
+BLOCK_ENTITIES = set(MACHINES) | {np_("city_connection")}
 
 # --------------------------------------------------------------------------- the chain
 
@@ -103,13 +110,22 @@ FITTINGS = [
     (3, 4, 2, CELL), (3, 5, 2, RTG), (3, 6, 2, CELL),
 ]
 
-NAMES = {1: "Power House I", 2: "Power House II", 3: "Power House III"}
+NAMES = {"power_house": "Power House", "grid_office": "Grid Office"}
+NUMERALS = {1: "I", 2: "II", 3: "III"}
+KINDS = ("power_house", "grid_office")
+PRIORITY = {"power_house": 50, "grid_office": 54}
 STAGE = {1: "settled", 2: "growing", 3: "thriving"}
 
 # The colony may draw this much energy from one Basic Battery Cell per colony cycle (NeroColonies caps the
 # colony's total by its own config). About what one RTG makes in a default cycle of 100 ticks (30 NE/t), so the
 # cells refill as fast as they are drawn; at 1,000 NE per call it takes four of NeroColonies' rounds.
 CELL_SHARE = 4000
+
+# The Grid Office: where its City Connection stands (plot x, z; layer 1, in the south wall of every level), what the
+# colony may draw from it in a cycle, and its morale bonus, by level. NeroColonies' own cap is 200,000 a cycle.
+CONNECTION_AT = (3, 10)
+OFFICE_SHARE = {1: 50000, 2: 100000, 3: 200000}
+OFFICE_MORALE = {1: 1, 2: 2, 3: 3}
 
 
 class B:
@@ -174,6 +190,40 @@ def house(level):
     return b
 
 
+def office(level):
+    """One level of the Grid Office, in its own coordinates: an alloy hall with tall windows, a skylight, and a
+    control desk under it."""
+    x0, z0, x1, z1 = FOOTPRINTS[level]
+    w, d = x1 - x0 + 1, z1 - z0 + 1
+    b = B(w, d)
+    glass = core("plasma_glass_block")
+    b.fill(0, 0, 0, w - 1, 0, d - 1, FLOOR)
+    b.fill(0, 1, 0, w - 1, 3, d - 1, AIR)
+    b.fill(0, 4, 0, w - 1, 4, d - 1, WALL)
+    for x in range(w):
+        for z in range(d):
+            if x not in (0, w - 1) and z not in (0, d - 1):
+                continue
+            along = x if z in (0, d - 1) else z
+            pillar = along % 2 == 0
+            for y in (1, 2, 3):
+                b.set(x, y, z, TRIM if pillar else (WINDOW if z != d - 1 or y == 3 else FLOOR))
+            b.set(x, 4, z, TRIM)
+    mid = w // 2
+    # the skylight and, under it, a desk of alloy with a glowing top: wider at every level
+    for x in rng(mid - level, mid + level):
+        b.set(x, 4, 2, glass)
+        b.set(x, 1, 2, glass if x % 2 else FLOOR)
+    for px in rng(*DOOR):
+        for y in (1, 2):
+            b.set(px - x0, y, d - 1, AIR)
+    b.set(CONNECTION_AT[0] - x0, 1, CONNECTION_AT[1] - z0, CONNECTION)
+    return b
+
+
+HOUSES = {"power_house": house, "grid_office": office}
+
+
 def y_window(x, z, w, d):
     """A window every other wall cell, never beside a corner and never in the south wall (the doorway's)."""
     if z == d - 1:
@@ -227,7 +277,7 @@ def cells(b):
     return grid
 
 
-def to_doc(level, b, lower_states):
+def to_doc(kind, level, b, lower_states):
     W, D = b.w, b.d
     grid = cells(b)
     states = sorted(set(grid.values()), key=lambda s: (s != AIR, s))
@@ -241,10 +291,10 @@ def to_doc(level, b, lower_states):
         for z in range(D):
             rows.append("".join(palette[grid[(x, y, z)]] if (x, y, z) in grid else "." for x in range(W)))
         layers.append(rows)
-    doc = {"name": "blueprint.neropower.power_house_%d" % level, "category": "industry", "stage": STAGE[level],
-           "priority": 50 + level, "max": 1, "level": level}
+    doc = {"name": "blueprint.neropower.%s_%d" % (kind, level), "category": "industry", "stage": STAGE[level],
+           "priority": PRIORITY[kind] + level, "max": 1, "level": level}
     if level < 3:
-        doc["upgrade_to"] = "neropower:power_house_%d" % (level + 1)
+        doc["upgrade_to"] = "neropower:%s_%d" % (kind, level + 1)
     doc["capacity"] = {"housing": 0, "storage": 0, "jobs": 0}
     doc["palette"] = {ch: s for s, ch in sorted(palette.items(), key=lambda kv: kv[1])}
     doc["layers"] = layers
@@ -302,6 +352,17 @@ def tending():
     }
 
 
+def office_tending(level):
+    """The Grid Office's City Connection is a power source; the higher the level, the more it may give."""
+    return {"buildings": ["neropower:grid_office_%d" % level],
+            "machines": [{"block": np_("city_connection"), "power": {"share": OFFICE_SHARE[level]}}]}
+
+
+def morale():
+    return {"buildings": [{"building": "neropower:grid_office_%d" % level, "bonus": OFFICE_MORALE[level]}
+                          for level in (1, 2, 3)]}
+
+
 def dumps_tending(doc):
     out = ["{", '  "buildings": %s,' % json.dumps(doc["buildings"]), '  "machines": [']
     for j, m in enumerate(doc["machines"]):
@@ -331,8 +392,8 @@ CORE_BLOCKS = {"nero_alloy_block", "starsteel_block", "plasma_glass_block", "voi
 COLONY_BLOCKS = {"storage_crate"}
 LIGHTS = {core("void_crystal_block"): 6, core("plasma_glass_block"): 4}
 STAGES = ("settled", "growing", "thriving")
-# Only these NeroPower blocks may stand in a Power House: the safe ones (see the module docstring).
-SAFE_OWN = {np_("radioisotope_generator"), np_("battery_cell_basic"), np_("shielding_block"),
+# Only these NeroPower blocks may stand in a colony building: the safe ones (see the module docstring).
+SAFE_OWN = {np_("city_connection"), np_("radioisotope_generator"), np_("battery_cell_basic"), np_("shielding_block"),
             np_("shielding_glass")}
 MAX_SHARE = 10000000
 
@@ -414,11 +475,11 @@ def dark_cells(doc, seen, g):
     return out
 
 
-def light_up(level, b, lower_states):
+def light_up(kind, level, b, lower_states):
     """Sets lights into the floor until no roofed walkable cell is dark, each time under the open cell nearest the
     darkest one."""
     for _ in range(200):
-        doc = to_doc(level, b, lower_states)
+        doc = to_doc(kind, level, b, lower_states)
         seen, g = walk(doc)
         dark = dark_cells(doc, seen, g)
         if not dark:
@@ -432,7 +493,7 @@ def light_up(level, b, lower_states):
             break
         _, fx, fz = min(spots)
         b.set(fx, 0, fz, LIGHT)
-    raise SystemExit("power_house_%d: could not light every roofed cell" % level)
+    raise SystemExit("%s_%d: could not light every roofed cell" % (kind, level))
 
 
 def check(bid, doc, lang, all_docs):
@@ -501,7 +562,7 @@ def check(bid, doc, lang, all_docs):
     if not seen:
         problems.append("no south (+Z) entrance")
     for (x, y, z), s in g.items():
-        if not (block_id(s).startswith("nerocolonies:") or block_id(s) in MACHINES):
+        if not (block_id(s).startswith("nerocolonies:") or block_id(s) in BLOCK_ENTITIES):
             continue
         near = any((x + dx, y + dy, z + dz) in seen for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
                    for dy in (-1, 0, 1))
@@ -527,23 +588,21 @@ def entity_cells(doc, plot_w, plot_d):
 
 def check_chain(docs):
     """A lower level's block-entity cells stand, in the same state, in every higher level (an upgrade never
-    replaces a block entity), and every level adds more of each machine."""
+    replaces a block entity), every Power House level adds more of each machine, and every Grid Office has one
+    City Connection with its front to the street."""
     problems = []
-    top = docs["power_house_3"]
-    pw, pd, _ = dims(top)
-    for lower in (1, 2):
-        for upper in range(lower + 1, 4):
-            a = entity_cells(docs["power_house_%d" % lower], pw, pd)
-            b = entity_cells(docs["power_house_%d" % upper], pw, pd)
-            if not a <= b:
-                problems.append("power_house_%d: block entities move in power_house_%d: %s"
-                                % (lower, upper, sorted(a - b)))
+    for kind in KINDS:
+        pw, pd, _ = dims(docs["%s_3" % kind])
+        for lower in (1, 2):
+            for upper in range(lower + 1, 4):
+                a = entity_cells(docs["%s_%d" % (kind, lower)], pw, pd)
+                b = entity_cells(docs["%s_%d" % (kind, upper)], pw, pd)
+                if not a <= b:
+                    problems.append("%s_%d: block entities move in %s_%d: %s"
+                                    % (kind, lower, kind, upper, sorted(a - b)))
     for level in (1, 2, 3):
         doc = docs["power_house_%d" % level]
-        counts = {m: 0 for m in MACHINES}
-        for s in grid_of(doc).values():
-            if block_id(s) in counts:
-                counts[block_id(s)] += 1
+        counts = {m: sum(1 for s in grid_of(doc).values() if block_id(s) == m) for m in MACHINES}
         for m in MACHINES:
             if counts[m] == 0:
                 problems.append("power_house_%d: no %s" % (level, m))
@@ -552,14 +611,18 @@ def check_chain(docs):
             for m in MACHINES:
                 if counts[m] <= sum(1 for s in grid_of(below).values() if block_id(s) == m):
                     problems.append("power_house_%d: no more %s than the level below" % (level, m))
+        doc = docs["grid_office_%d" % level]
+        found = [p for p, s in grid_of(doc).items() if s == CONNECTION]
+        if len(found) != 1 or found[0][2] != dims(doc)[1] - 1:
+            problems.append("grid_office_%d: needs one City Connection in the south wall, has %s" % (level, found))
     return problems
 
 
-def check_tending(doc, docs):
+def check_tending(doc, docs, expected, blocks):
     problems = []
     named = doc.get("buildings", [])
-    if sorted(named) != sorted("neropower:" + b for b in docs):
-        problems.append("tending names %s, not every Power House level" % named)
+    if sorted(named) != sorted("neropower:" + b for b in expected):
+        problems.append("tending names %s, not %s" % (named, expected))
     for rule in doc.get("machines", []):
         for b in named:
             bdoc = docs.get(b.split(":", 1)[1])
@@ -572,8 +635,8 @@ def check_tending(doc, docs):
                 problems.append("tending machine %s: power share %r (1 to %d)" % (rule["block"], share, MAX_SHARE))
         if not (rule.get("inputs") or rule.get("fuel") or rule.get("outputs") or power is not None):
             problems.append("tending machine %s has no line and no power" % rule["block"])
-    if sorted(r["block"] for r in doc.get("machines", [])) != sorted(MACHINES):
-        problems.append("tending does not cover exactly %s" % (MACHINES,))
+    if sorted(r["block"] for r in doc.get("machines", [])) != sorted(blocks):
+        problems.append("tending does not cover exactly %s" % (blocks,))
     return problems
 
 
@@ -588,18 +651,20 @@ def summary(docs):
         d = docs[bid]
         W, D, Hh = dims(d)
         g = grid_of(d).values()
-        m = ", ".join("%d %s" % (sum(1 for s in g if block_id(s) == k), k.split(":")[1]) for k in MACHINES)
+        m = ", ".join("%d %s" % (n, k.split(":")[1]) for k, n in
+                      ((k, sum(1 for s in g if block_id(s) == k)) for k in sorted(BLOCK_ENTITIES)) if n)
         print("%-14s %-8s %-8s %-7s %5d %s" % (bid, d["category"], d["stage"], "%dx%dx%d" % (W, D, Hh),
                                                sum(x["count"] for x in d["materials"]), m))
 
 
 def build():
     docs = {}
-    lower_states = []
-    for level in (1, 2, 3):
-        doc = light_up(level, house(level), lower_states)
-        docs["power_house_%d" % level] = doc
-        lower_states = list(grid_of(doc).values())
+    for kind in KINDS:
+        lower_states = []
+        for level in (1, 2, 3):
+            doc = light_up(kind, level, HOUSES[kind](level), lower_states)
+            docs["%s_%d" % (kind, level)] = doc
+            lower_states = list(grid_of(doc).values())
     return docs
 
 
@@ -609,20 +674,23 @@ def main(argv):
     tend = tending()
     texts = {os.path.join(OUT_DIR, bid + ".json"): dumps(doc) for bid, doc in docs.items()}
     texts[os.path.join(TENDING_DIR, "power_house.json")] = dumps_tending(tend)
+    for level in (1, 2, 3):
+        texts[os.path.join(TENDING_DIR, "grid_office_%d.json" % level)] = dumps_tending(office_tending(level))
+    texts[os.path.join(MORALE_DIR, "grid_office.json")] = dumps(morale())
     drift = 0
     if check_only:
         for path, text in sorted(texts.items()):
             if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
                 print("DRIFT %s" % os.path.relpath(path, ROOT))
                 drift += 1
-        for folder in (OUT_DIR, TENDING_DIR):
+        for folder in (OUT_DIR, TENDING_DIR, MORALE_DIR):
             if os.path.isdir(folder):
                 for f in sorted(os.listdir(folder)):
                     if f.endswith(".json") and os.path.join(folder, f) not in texts:
                         print("DRIFT %s (no longer generated)" % os.path.relpath(os.path.join(folder, f), ROOT))
                         drift += 1
     else:
-        for folder in (OUT_DIR, TENDING_DIR):
+        for folder in (OUT_DIR, TENDING_DIR, MORALE_DIR):
             os.makedirs(folder, exist_ok=True)
             for f in os.listdir(folder):
                 if f.endswith(".json") and os.path.join(folder, f) not in texts:
@@ -630,13 +698,14 @@ def main(argv):
         for path, text in texts.items():
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
-        print("wrote %d blueprints and 1 tending file" % len(docs))
+        print("wrote %d blueprints, 4 tending files and 1 morale file" % len(docs))
     for path in texts:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 json.load(f)
     lang = load_lang()
-    names = {"blueprint.neropower.power_house_%d" % level: NAMES[level] for level in (1, 2, 3)}
+    names = {"blueprint.neropower.%s_%d" % (kind, level): "%s %s" % (NAMES[kind], NUMERALS[level])
+             for kind in KINDS for level in (1, 2, 3)}
     missing = 0
     for k, v in sorted(names.items()):
         if lang.get(k) != v:
@@ -648,10 +717,14 @@ def main(argv):
         for p in check(bid, docs[bid], lang, docs):
             print("ERROR %s: %s" % (bid, p))
             failed += 1
-    for p in check_chain(docs) + check_tending(tend, docs):
+    tending_problems = check_tending(tend, docs, [b for b in docs if b.startswith("power_house")], MACHINES)
+    for level in (1, 2, 3):
+        tending_problems += check_tending(office_tending(level), docs, ["grid_office_%d" % level],
+                                          (np_("city_connection"),))
+    for p in check_chain(docs) + tending_problems:
         print("ERROR %s" % p)
         failed += 1
-    print("%d blueprints, 1 tending file, %d problems" % (len(docs), failed))
+    print("%d blueprints, 4 tending files, %d problems" % (len(docs), failed))
     return 1 if failed else 0
 
 

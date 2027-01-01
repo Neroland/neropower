@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.field_boosted.title",
+  "description": "quest.neropower.reactor_log.field_boosted.desc",
+  "icon": "neropower:field_booster",
+  "prerequisites": ["neropower:reactor_log/first_district"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neropower:field_boosted" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "scope": "player"
+}

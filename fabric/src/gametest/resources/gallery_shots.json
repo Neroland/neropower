@@ -159,6 +159,80 @@
       "commands": [
         "time set noon"
       ]
+    },
+    {
+      "slug": "power_grid",
+      "camera": [
+        28.5,
+        206.5,
+        15.0
+      ],
+      "yaw": -126.9,
+      "pitch": 21.8,
+      "settleTicks": 100,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "power_grid_at_night",
+      "camera": [
+        28.0,
+        205.0,
+        3.0
+      ],
+      "yaw": -65.0,
+      "pitch": 15.0,
+      "settleTicks": 100,
+      "commands": [
+        "time set midnight"
+      ]
+    },
+    {
+      "slug": "stellarator",
+      "camera": [
+        -33.5,
+        209.5,
+        6.5
+      ],
+      "yaw": -135.0,
+      "pitch": 26.0,
+      "settleTicks": 100,
+      "commands": [
+        "time set noon"
+      ]
+    },
+    {
+      "slug": "stellarator_at_night",
+      "camera": [
+        -33.5,
+        206.5,
+        -11.5
+      ],
+      "yaw": -45.0,
+      "pitch": 15.0,
+      "settleTicks": 60,
+      "commands": [
+        "time set midnight"
+      ]
+    },
+    {
+      "slug": "stellarator_screen",
+      "camera": [
+        -13.5,
+        202.0,
+        -2.5
+      ],
+      "yaw": 90.0,
+      "pitch": -8.1,
+      "open": [
+        -17,
+        202,
+        -3
+      ],
+      "commands": [
+        "time set noon"
+      ]
     }
   ]
 }

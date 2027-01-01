@@ -1,0 +1,14 @@
+{
+  "title": "quest.neropower.reactor_log.backup_started.title",
+  "description": "quest.neropower.reactor_log.backup_started.desc",
+  "icon": "neropower:backup_starter",
+  "prerequisites": ["neropower:reactor_log/first_district"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neropower:backup_started" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "scope": "player"
+}

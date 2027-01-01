@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "GGG",
+    "RBR"
+  ],
+  "key": {
+    "P": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "B": "nerotech:circuit_board"
+  },
+  "result": {
+    "id": "neropower:grid_board",
+    "count": 2
+  }
+}

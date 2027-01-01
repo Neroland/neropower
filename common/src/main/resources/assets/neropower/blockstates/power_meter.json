@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,status=idle": {
+      "model": "neropower:block/power_meter"
+    },
+    "facing=east,status=idle": {
+      "model": "neropower:block/power_meter",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "neropower:block/power_meter",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "neropower:block/power_meter",
+      "y": 270
+    },
+    "facing=north,status=working": {
+      "model": "neropower:block/power_meter_working"
+    },
+    "facing=east,status=working": {
+      "model": "neropower:block/power_meter_working",
+      "y": 90
+    },
+    "facing=south,status=working": {
+      "model": "neropower:block/power_meter_working",
+      "y": 180
+    },
+    "facing=west,status=working": {
+      "model": "neropower:block/power_meter_working",
+      "y": 270
+    },
+    "facing=north,status=starved": {
+      "model": "neropower:block/power_meter_starved"
+    },
+    "facing=east,status=starved": {
+      "model": "neropower:block/power_meter_starved",
+      "y": 90
+    },
+    "facing=south,status=starved": {
+      "model": "neropower:block/power_meter_starved",
+      "y": 180
+    },
+    "facing=west,status=starved": {
+      "model": "neropower:block/power_meter_starved",
+      "y": 270
+    },
+    "facing=north,status=tripped": {
+      "model": "neropower:block/power_meter_tripped"
+    },
+    "facing=east,status=tripped": {
+      "model": "neropower:block/power_meter_tripped",
+      "y": 90
+    },
+    "facing=south,status=tripped": {
+      "model": "neropower:block/power_meter_tripped",
+      "y": 180
+    },
+    "facing=west,status=tripped": {
+      "model": "neropower:block/power_meter_tripped",
+      "y": 270
+    }
+  }
+}

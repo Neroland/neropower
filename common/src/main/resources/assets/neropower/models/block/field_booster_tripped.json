@@ -1,0 +1,7 @@
+{
+  "parent": "neropower:block/field_booster",
+  "textures": {
+    "ring": "neropower:block/field_booster_ring_tripped",
+    "lamp": "neropower:block/city_lamp_tripped"
+  }
+}

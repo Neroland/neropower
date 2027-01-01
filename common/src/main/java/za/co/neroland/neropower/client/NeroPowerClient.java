@@ -21,6 +21,7 @@ import za.co.neroland.neropower.grid.client.CircuitBreakerScreen;
 import za.co.neroland.neropower.grid.client.LoadBankScreen;
 import za.co.neroland.neropower.grid.client.PowerMonitorScreen;
 import za.co.neroland.neropower.radiation.client.GeigerReadModel;
+import za.co.neroland.neropower.registry.content.CityContent;
 import za.co.neroland.neropower.registry.content.BackEndContent;
 import za.co.neroland.neropower.registry.content.FissionContent;
 import za.co.neroland.neropower.registry.content.GenerationContent;
@@ -76,6 +77,9 @@ public final class NeroPowerClient {
         sink.register(GridContent.CIRCUIT_BREAKER_MENU.get(), CircuitBreakerScreen::new);
         sink.register(GridContent.LOAD_BANK_MENU.get(), LoadBankScreen::new);
         sink.register(GridContent.POWER_MONITOR_MENU.get(), PowerMonitorScreen::new);
+        sink.register(CityContent.CITY_MENU.get(), za.co.neroland.neropower.city.client.CityScreen::new);
+        sink.register(za.co.neroland.neropower.registry.content.StellaratorContent.MENU.get(),
+                za.co.neroland.neropower.stellarator.client.StellaratorScreen::new);
     }
 
     /** End of every client tick. */

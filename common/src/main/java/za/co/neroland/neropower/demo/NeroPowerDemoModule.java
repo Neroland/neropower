@@ -26,15 +26,17 @@ import za.co.neroland.neropower.command.GalleryPlan.Kind;
 import za.co.neroland.neropower.command.GalleryPlan.Place;
 import za.co.neroland.neropower.command.GalleryPlan.Setup;
 import za.co.neroland.neropower.command.GalleryStation;
+import za.co.neroland.neropower.multiblock.Cell;
+import za.co.neroland.neropower.multiblock.StellaratorShape;
 import za.co.neroland.neropower.storage.SmesControllerBlockEntity;
 
-// NeroPower's exhibit in a Neroland Core Nero Mods Demo world: five stops facing the path through the middle of the
-// plot. North: a steam reactor with its turbine, a Storage Ring and the small generators. South: a beam line, a Load
-// Bank heating a Stirling Generator, and spent fuel under water. Every machine is a gallery exhibit: no owner, no
+// NeroPower's exhibit in a Neroland Core Nero Mods Demo world: eight stops facing the path through the middle of the
+// plot. North: a steam reactor with its turbine, a Storage Ring and the small generators and a town on its own grid. South: a beam line, a Load
+// Bank heating a Stirling Generator, spent fuel under water and a Stellarator. Every machine is a gallery exhibit: no owner, no
 // radiation, no meltdown. Every generator feeds a Load Bank, so nothing stops because it is full.
 public final class NeroPowerDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(38, 34);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(52, 34);
 
     private static final long RING_CHARGE = 700_000_000L;
 
@@ -91,6 +93,8 @@ public final class NeroPowerDemoModule implements DemoModule {
         beams();
         heat();
         spentFuel();
+        grid();
+        stellarator();
         GalleryStation.placeExhibit(ctx.level(), ctx.origin(), this.places, this.setups);
         // The slow preset makes the six rods last longer.
         if (ctx.level().getBlockEntity(ctx.at(11, 4, 10)) instanceof NeroTechMachineBlockEntity core) {
@@ -112,6 +116,8 @@ public final class NeroPowerDemoModule implements DemoModule {
         sign(ctx, "beams", 11, 4, 21);
         sign(ctx, "heat", 25, 4, 22);
         sign(ctx, "waste", 33, 4, 22);
+        sign(ctx, "grid", 44, 5, 12);
+        sign(ctx, "stellarator", 44, 5, 20);
     }
 
     private static void sign(DemoBuildContext ctx, String stop, int x, int y, int z) {
@@ -289,6 +295,82 @@ public final class NeroPowerDemoModule implements DemoModule {
         put(33, 1, 25, NP + "spent_fuel_pool", "facing", "north");
         setup(33, 1, 25, Kind.ITEMS, NP + "hot_spent_fuel_rod", 2);
         setup(33, 1, 25, Kind.ITEMS, NP + "spent_fuel_rod", 2);
+    }
+
+    // One Substation with four districts: a metered load, a booster between two machines, a town connection and a street
+    // of lamps. An endless battery keeps the reserve up, so the grid stays calm until a visitor breaks it.
+    private void grid() {
+        pad(38, 2, 50, 13);
+        for (int x = 43; x <= 45; x++) {
+            for (int y = 1; y <= 2; y++) {
+                for (int z = 8; z <= 9; z++) {
+                    if (x != 44 || y != 1 || z != 9) {
+                        put(x, y, z, NP + "substation_transformer", "facing", "south");
+                    }
+                }
+            }
+        }
+        controller(44, 1, 9, "substation", "south");
+        put(44, 1, 7, ENDLESS);
+        for (int x : new int[] {43, 45}) {
+            put(x, 1, 7, NP + "battery_cell_elite");
+            setup(x, 1, 7, Kind.CHARGE_PERMILLE, "", 700);
+        }
+        put(44, 3, 9, NP + "grid_board", "facing", "south");
+        gridLink(44, 3, 9, 44, 9);
+
+        feeder(42, 9, "west", "Workshops", 1);
+        put(41, 1, 9, NP + "power_meter", "facing", "west");
+        load(40, 1, 9, "south", 500);
+        put(39, 1, 9, RADIATOR);
+
+        feeder(46, 9, "east", "Factory", 1);
+        put(48, 1, 11, NP + "field_booster", "facing", "south");
+        gridLink(48, 1, 11, 46, 9);
+        for (int x : new int[] {47, 49}) {
+            put(x, 1, 11, "nerotech:ore_processor", "facing", "south");
+            this.setups.add(new Setup(48, 1, 11, Kind.GRID_MACHINE, "", 0, new int[] {x, 1, 11}));
+        }
+
+        feeder(46, 8, "east", "Town", 0);
+        put(49, 1, 7, NP + "city_connection", "facing", "south");
+        gridLink(49, 1, 7, 46, 8);
+
+        feeder(42, 8, "west", "Streets", 2);
+        put(39, 1, 11, NP + "street_main", "facing", "south");
+        gridLink(39, 1, 11, 42, 8);
+        for (int[] at : new int[][] {{38, 13}, {50, 13}, {38, 2}, {50, 2}}) {
+            for (int y = 1; y <= 3; y++) {
+                put(at[0], y, at[1], NP + "street_lamp", "top", y == 3 ? "true" : "false");
+            }
+        }
+
+        put(41, 1, 12, NP + "backup_starter", "facing", "south");
+        gridLink(41, 1, 12, 44, 9);
+        put(42, 1, 12, NP + "fuel_cell", "facing", "south");
+        this.setups.add(new Setup(41, 1, 12, Kind.GRID_MACHINE, "", 0, new int[] {42, 1, 12}));
+    }
+
+    // The smallest Stellarator, burning for show: as an exhibit it takes nothing and gives nothing.
+    private void stellarator() {
+        pad(38, 20, 50, 32);
+        for (StellaratorShape.Part part : StellaratorShape.plan(0).parts()) {
+            if (part.cell() != Cell.STELLARATOR_CORE) {
+                put(44 + part.dx(0, -1), 2 + part.up(), 22 + part.dz(0, -1),
+                        NP + (part.cell() == Cell.STELLARATOR_COIL ? "stellarator_coil" : "stellarator_vessel"));
+            }
+        }
+        controller(44, 2, 22, "stellarator_core", "north");
+        setup(44, 2, 22, Kind.STELLARATOR, "", 0);
+    }
+
+    private void feeder(int x, int z, String facing, String name, int priority) {
+        put(x, 1, z, NP + "grid_feeder", "facing", facing);
+        setup(x, 1, z, Kind.DISTRICT, name, priority);
+    }
+
+    private void gridLink(int x, int y, int z, int toX, int toZ) {
+        this.setups.add(new Setup(x, y, z, Kind.GRID_LINK, "", 0, new int[] {toX, 1, toZ}));
     }
 
     // --- plan helpers --------------------------------------------------------------------------------

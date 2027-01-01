@@ -271,5 +271,32 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "stellarator.hum": {
+    "subtitle": "subtitles.neropower.stellarator.hum",
+    "sounds": [
+      {
+        "name": "neropower:stellarator/hum",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "stellarator.ignite": {
+    "subtitle": "subtitles.neropower.stellarator.ignite",
+    "sounds": [
+      {
+        "name": "neropower:stellarator/ignite",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "stellarator.collapse": {
+    "subtitle": "subtitles.neropower.stellarator.collapse",
+    "sounds": [
+      {
+        "name": "neropower:stellarator/collapse",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }

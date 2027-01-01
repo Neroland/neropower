@@ -8,6 +8,7 @@ import za.co.neroland.nerolandcore.data.PlayerDataErasure;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
 import za.co.neroland.neropower.beam.BeamLinkSession;
+import za.co.neroland.neropower.city.CityLinking;
 
 /**
  * NeroPower's contribution to Core's shared per-player erasure (POPIA/GDPR, Stage 8): one
@@ -29,6 +30,10 @@ import za.co.neroland.neropower.beam.BeamLinkSession;
  *   <li><b>Beam link session</b> — the transient, in-memory "first endpoint picked" entry keyed by
  *       the linking player ({@link BeamLinkSession}, 30-second timeout, never persisted). Cleared
  *       outright.</li>
+ *   <li><b>Grid block owner and meter customer</b> — the UUID of the player who placed a Substation or a Power
+ *       Meter, and of the player who accepted a meter's price, in that block entity's NBT
+ *       ({@code city.CityOwner}). They drop by the same tombstones as a beam link's owner. The Configurator's
+ *       first pick when joining grid blocks is session memory and is cleared outright.</li>
  *   <li><b>Fission core owner</b> — a reactor's owner is NeroTech's {@code ownerId} on the shared
  *       machine base (only recorded when NeroTech's per-player pollution attribution is on). It is
  *       already erased by <i>NeroTech's</i> eraser through the same pending-set mechanism; NeroPower
@@ -56,6 +61,7 @@ public final class NeroPowerDataErasure {
     static void erase(MinecraftServer server, UUID player) {
         NeroPowerErasureState state = NeroPowerErasureState.get(server);
         eraseWith(BeamLinkSession.INSTANCE, state, player, NeroPowerErasureState.todayEpochDay());
+        CityLinking.forget(player);
         SavedDataRecovery.backupNow(server.overworld(), NeroPowerErasureState.TYPE, state, ID_LABEL);
     }
 

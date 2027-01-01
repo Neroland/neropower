@@ -1,0 +1,62 @@
+{
+  "chapter": "city_grid",
+  "title": "gui.neropower.power_guide.chapter.city_grid",
+  "steps": [
+    {
+      "id": "substation",
+      "icon": "neropower:substation",
+      "title": "gui.neropower.power_guide.step.substation",
+      "text": "gui.neropower.power_guide.step.substation.text",
+      "completed_by_item": "neropower:substation"
+    },
+    {
+      "id": "grid_feeder",
+      "icon": "neropower:grid_feeder",
+      "title": "gui.neropower.power_guide.step.grid_feeder",
+      "text": "gui.neropower.power_guide.step.grid_feeder.text",
+      "completed_by_item": "neropower:grid_feeder"
+    },
+    {
+      "id": "grid_board",
+      "icon": "neropower:grid_board",
+      "title": "gui.neropower.power_guide.step.grid_board",
+      "text": "gui.neropower.power_guide.step.grid_board.text",
+      "completed_by_item": "neropower:grid_board"
+    },
+    {
+      "id": "backup_starter",
+      "icon": "neropower:backup_starter",
+      "title": "gui.neropower.power_guide.step.backup_starter",
+      "text": "gui.neropower.power_guide.step.backup_starter.text",
+      "completed_by_item": "neropower:backup_starter"
+    },
+    {
+      "id": "power_meter",
+      "icon": "neropower:power_meter",
+      "title": "gui.neropower.power_guide.step.power_meter",
+      "text": "gui.neropower.power_guide.step.power_meter.text",
+      "completed_by_item": "neropower:power_meter"
+    },
+    {
+      "id": "field_booster",
+      "icon": "neropower:field_booster",
+      "title": "gui.neropower.power_guide.step.field_booster",
+      "text": "gui.neropower.power_guide.step.field_booster.text",
+      "completed_by_item": "neropower:field_booster"
+    },
+    {
+      "id": "street_main",
+      "icon": "neropower:street_main",
+      "title": "gui.neropower.power_guide.step.street_main",
+      "text": "gui.neropower.power_guide.step.street_main.text",
+      "completed_by_item": "neropower:street_main"
+    },
+    {
+      "id": "city_connection",
+      "icon": "neropower:city_connection",
+      "title": "gui.neropower.power_guide.step.city_connection",
+      "text": "gui.neropower.power_guide.step.city_connection.text",
+      "completed_by_item": "neropower:city_connection"
+    }
+  ]
+}

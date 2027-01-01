@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-01
+
+### Added
+
+- **Power grids.** A Substation takes in the power of your plant and hands it to up to eight districts through Grid
+  Feeders. Each district has a name and a priority: essential, normal or spare.
+- **Blackouts that make sense.** A grid that runs short warns first, then switches the spare districts off, and brings
+  them back one by one when power returns. Nothing breaks, and machines that are not joined to a grid are never affected.
+  Servers can turn this off with `gridBlackouts`.
+- **Grid Board:** the whole grid on a wall.
+- **Power Meter:** counts energy, closes the line at a daily limit, and sells power to other players for credits when
+  NeroEconomy is installed.
+- **Backup Starter:** keeps generators waiting until the grid runs short.
+- **Field Booster:** NeroTech machines around it work twice as fast for four times the energy.
+- **Street Main and Street Lamps** that dim when the grid runs short and go dark in a blackout.
+- **Grid Office** for NeroColonies, in three levels: it shares the power you bring to its City Connection with the whole
+  colony and lifts morale.
+- **Stellarator:** a twisted fusion ring 11, 15 or 19 blocks wide that makes up to 8,000, 16,000 or 32,000 NE/t. Once its last
+  part is in place it turns into one machine: a blocky steel hull with the plasma glowing behind its windows, inside yellow coil frames.
+  Cool its superconducting coils with Cryo Coolant, charge them from your stores, and feed it Deuterium and Helium-3.
+  The output starts at a quarter and climbs to full in ten minutes.
+- If the coils get too warm or the fuel runs out, the plasma goes out and the ring starts again from cold. It never
+  explodes and no block is damaged.
+- Coloured marks show where every part of the ring goes, and the screen counts what is missing.
+- Glowing plasma, sounds and effects while the ring runs.
+- Ten quests for NeroQuests and new chapters in the Power Guide.
+- Your Substations and Stellarators on the map and in the NeroLink app (link schema 4).
+- A grid corner and a running Stellarator in `/neropower gallery` and in the Nero Mods Demo world.
+- Settings for all of this, and five wiki pages.
+
+### Changed
+
+- Requires NeroTech 0.23.0 and Neroland Core 1.41.1.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.

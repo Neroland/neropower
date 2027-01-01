@@ -52,6 +52,7 @@ The files live in `data/neropower/nerocolonies/`: the three blueprints under `bl
 
 ## See also
 
+- [Colony Grid Office](Colony-Grid-Office.md) — power for a colony from your own grid
 - [RTG and Stirling](RTG-and-Stirling.md) — how the Radioisotope Generator and its pellets work
 - [Battery Banks](Battery-Banks.md) — the Battery Cell tiers
 - [Home](Home.md)

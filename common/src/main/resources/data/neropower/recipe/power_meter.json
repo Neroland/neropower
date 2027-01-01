@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "CBC",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:copper_ingot",
+    "B": "nerotech:circuit_board",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "neropower:power_meter",
+    "count": 1
+  }
+}

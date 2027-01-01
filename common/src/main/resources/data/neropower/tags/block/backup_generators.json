@@ -1,0 +1,39 @@
+{
+  "replace": false,
+  "values": [
+    "neropower:fuel_cell",
+    "neropower:betavoltaic_cell",
+    "neropower:turbine_helm",
+    "neropower:fission_core",
+    "neropower:stirling_generator",
+    "neropower:radioisotope_generator",
+    {
+      "id": "nerotech:nero_generator",
+      "required": false
+    },
+    {
+      "id": "nerotech:solar_array",
+      "required": false
+    },
+    {
+      "id": "nerotech:wind_turbine",
+      "required": false
+    },
+    {
+      "id": "nerotech:bio_generator",
+      "required": false
+    },
+    {
+      "id": "nerotech:geothermal_generator",
+      "required": false
+    },
+    {
+      "id": "nerotech:gas_turbine",
+      "required": false
+    },
+    {
+      "id": "nerotech:fusion_reactor",
+      "required": false
+    }
+  ]
+}

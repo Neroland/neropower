@@ -1,0 +1,6 @@
+{
+  "parent": "neropower:block/street_lamp",
+  "textures": {
+    "glass": "neropower:block/street_lamp_glass_3"
+  }
+}

@@ -30,5 +30,14 @@ public interface BlockEntityRenderer<T extends BlockEntity, S extends BlockEntit
     default AABB getRenderBoundingBox(T blockEntity) {
         return new AABB(blockEntity.getBlockPos());
     }
+
+    // 1.21.6 dropped the block entity argument; renderers override the no-arg form.
+    default boolean shouldRenderOffScreen() {
+        return false;
+    }
+
+    default int getViewDistance() {
+        return 64;
+    }
 }
 *///?}

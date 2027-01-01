@@ -1,0 +1,34 @@
+{
+  "chapter": "stellarator",
+  "title": "gui.neropower.power_guide.chapter.stellarator",
+  "steps": [
+    {
+      "id": "stellarator_core",
+      "icon": "neropower:stellarator_core",
+      "title": "gui.neropower.power_guide.step.stellarator_core",
+      "text": "gui.neropower.power_guide.step.stellarator_core.text",
+      "completed_by_item": "neropower:stellarator_core"
+    },
+    {
+      "id": "stellarator_ring",
+      "icon": "neropower:stellarator_coil",
+      "title": "gui.neropower.power_guide.step.stellarator_ring",
+      "text": "gui.neropower.power_guide.step.stellarator_ring.text",
+      "completed_by_item": "neropower:stellarator_coil"
+    },
+    {
+      "id": "stellarator_cooling",
+      "icon": "neropower:stellarator_vessel",
+      "title": "gui.neropower.power_guide.step.stellarator_cooling",
+      "text": "gui.neropower.power_guide.step.stellarator_cooling.text",
+      "completed_by_item": "neropower:stellarator_vessel"
+    },
+    {
+      "id": "stellarator_fuel",
+      "icon": "neropower:stellarator_core",
+      "title": "gui.neropower.power_guide.step.stellarator_fuel",
+      "text": "gui.neropower.power_guide.step.stellarator_fuel.text",
+      "completed_by_item": "neropower:stellarator_core"
+    }
+  ]
+}

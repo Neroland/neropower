@@ -17,9 +17,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 
+import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.beam.BeamEndpointBlockEntity;
 import za.co.neroland.neropower.beam.BeamTarget;
 import za.co.neroland.neropower.beam.BeamTransmitterBlockEntity;
+import za.co.neroland.neropower.city.SubstationBlockEntity;
 import za.co.neroland.neropower.fission.FissionCoreBlockEntity;
 import za.co.neroland.neropower.fission.ScorchZones;
 import za.co.neroland.neropower.link.LinkScope;
@@ -103,6 +105,13 @@ final class ServerMapSource implements NeroPowerMapSource {
     private static Machine machine(BlockEntity be) {
         if (be instanceof FissionCoreBlockEntity core) {
             return new Machine(Kind.REACTOR, core.getBlockPos(), ownerOf(core));
+        }
+        if (be instanceof StellaratorCoreBlockEntity ring) {
+            return new Machine(Kind.STELLARATOR, ring.getBlockPos(), ownerOf(ring));
+        }
+        if (be instanceof SubstationBlockEntity substation) {
+            return new Machine(Kind.SUBSTATION, substation.getBlockPos(),
+                    Optional.ofNullable(substation.gridOwner().id()));
         }
         if (be instanceof BeamEndpointBlockEntity endpoint) {
             return new Machine(Kind.BEAM, endpoint.getBlockPos(), ownerOf(endpoint));

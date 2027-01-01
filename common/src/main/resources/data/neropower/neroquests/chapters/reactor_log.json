@@ -20,6 +20,16 @@
     { "quest": "neropower:reactor_log/smes_charged", "x": 2, "y": -5 },
     { "quest": "neropower:reactor_log/turbine_spinup", "x": 10, "y": -1 },
     { "quest": "neropower:reactor_log/first_breed", "x": 12, "y": -1 },
-    { "quest": "neropower:reactor_log/first_vitrified", "x": 10, "y": 2 }
+    { "quest": "neropower:reactor_log/first_vitrified", "x": 10, "y": 2 },
+    { "quest": "neropower:reactor_log/substation", "x": 4, "y": -5 },
+    { "quest": "neropower:reactor_log/first_district", "x": 6, "y": -5 },
+    { "quest": "neropower:reactor_log/grid_board", "x": 6, "y": -7 },
+    { "quest": "neropower:reactor_log/power_meter", "x": 8, "y": -5 },
+    { "quest": "neropower:reactor_log/backup_started", "x": 8, "y": -7 },
+    { "quest": "neropower:reactor_log/field_boosted", "x": 10, "y": -5 },
+    { "quest": "neropower:reactor_log/street_main", "x": 10, "y": -7 },
+    { "quest": "neropower:reactor_log/stellarator", "x": 2, "y": -9 },
+    { "quest": "neropower:reactor_log/stellarator_lit", "x": 4, "y": -9 },
+    { "quest": "neropower:reactor_log/stellarator_full", "x": 6, "y": -9 }
   ]
 }
