@@ -15,7 +15,7 @@ import za.co.neroland.neropower.multiblock.StellaratorShape;
 
 /**
  * A vessel or coil of the Stellarator. In a whole ring it shows nothing of its own, because the core draws the ring as
- * one smooth machine, and a vessel gives light while the plasma burns. The core says so; a block that was left behind
+ * one machine, and a vessel gives light while the plasma burns. The core says so; a block that was left behind
  * without one finds out by itself.
  */
 public class StellaratorPartBlock extends MultiblockPartBlock {

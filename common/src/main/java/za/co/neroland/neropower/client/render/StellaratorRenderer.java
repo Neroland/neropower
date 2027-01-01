@@ -27,38 +27,39 @@ import za.co.neroland.neropower.stellarator.StellaratorCoreBlockEntity;
 import za.co.neroland.neropower.stellarator.StellaratorLook;
 
 /**
- * The Stellarator: a whole ring as one smooth machine, with the twisted hull, the plasma behind its windows, the coils
- * round it and the feet it stands on, and, while the ring is not whole, a small cube of light in every place that still
+ * The Stellarator: a whole ring as one machine of square parts, with the stepped hull, the plasma behind its windows, the
+ * coils round it and the feet it stands on, and, while the ring is not whole, a small cube of light in every place that still
  * misses its block. The blocks of a whole ring hide themselves ({@code StellaratorPartBlock}).
  *
- * <p>The surfaces come ready-made from {@link StellaratorLook}, in three levels of detail. Only what faces the camera is
- * handed on, which is about half of them: some 4,500 quads for the largest ring seen from nearby. The cubes show within
+ * <p>The surfaces come ready-made from {@link StellaratorLook}. Only what faces the camera is
+ * handed on, which is about half of them: some 1,300 quads for the largest ring. The cubes show within
  * 32 blocks, for the 160 nearest places at most.
  */
 public class StellaratorRenderer
         implements BlockEntityRenderer<StellaratorCoreBlockEntity, StellaratorRenderer.State> {
 
     private static final Identifier CASE_TEX = PowerRenderHelper.texture("stellarator_case");
+    private static final Identifier STEEL_TEX = PowerRenderHelper.texture("stellarator_steel");
     private static final Identifier HULL_TEX = PowerRenderHelper.texture("stellarator_hull");
     private static final Identifier PLASMA_TEX = PowerRenderHelper.texture("stellarator_plasma");
 
     private static final PowerRenderHelper.LampSocket SOCKET =
             PowerRenderHelper.LampSocket.model(13.0F, 12.0F, -0.5F, 15.0F, 14.0F, 0.0F);
 
-    private static final double NEAR = 32.0D;
-    private static final double MIDDLE = 96.0D;
     /** As far as anybody can see blocks: the ring has no blocks to show in its place. */
     private static final int FAR = 512;
     private static final double MARKS = 32.0D;
     private static final int MOST_MARKS = 160;
     private static final int LOOK_EVERY = 20;
 
-    private static final int HULL_RGB = 0xA3A9B8;
-    private static final int LINING_RGB = 0x5C616B;
-    private static final int FEET_RGB = 0x7B8089;
-    private static final int WARM_RGB = 0xA0774F;
-    private static final int COLD_RGB = 0xBFD9EA;
-    private static final int LINE_OFF_RGB = 0x2A2438;
+    /** The pictures have their own colours; these only shade them. */
+    private static final int AS_PAINTED = 0xFFFFFF;
+    private static final int LINING_RGB = 0x8C8C94;
+    /** Coils as cold as they get: the copper turns pale, as under frost. */
+    private static final int COLD_RGB = 0xF4F6FF;
+    private static final int LINE_RGB = 0x4FD8FF;
+    private static final int LINE_CREST_RGB = 0xEFFCFF;
+    private static final int LINE_OFF_RGB = 0x1B2634;
     /** Steps the light round the ring is worked out in. */
     private static final int TINTS = 96;
     private static final int COIL_MARK_RGB = 0x9B7BFF;
@@ -123,8 +124,7 @@ public class StellaratorRenderer
         double dz = cameraPos.z - (pos.getZ() + 0.5D - state.facing.getStepZ() * radius);
         double away = Math.max(0.0D, Math.sqrt(dx * dx + dy * dy + dz * dz) - radius);
         if (core.formed()) {
-            state.ring = StellaratorLook.of(core.size(), away <= NEAR ? StellaratorLook.Detail.NEAR
-                    : away <= MIDDLE ? StellaratorLook.Detail.MIDDLE : StellaratorLook.Detail.FAR);
+            state.ring = StellaratorLook.of(core.size());
             double ex = cameraPos.x - pos.getX() - 0.5D;
             double ez = cameraPos.z - pos.getZ() - 0.5D;
             state.eyeOut = (float) (ex * state.facing.getStepX() + ez * state.facing.getStepZ());
@@ -198,25 +198,32 @@ public class StellaratorRenderer
         float power = state.power;
         boolean burning = power > 0.0F;
         int bright = PowerRenderHelper.FULL_BRIGHT;
+        int lit = litBy(light, burning ? 15 : Math.round(12.0F * Math.min(1.0F, charge)));
         int[] plasma = tints(along -> plasmaColor(power, along, time));
-        int[] lining = burning ? tints(along -> PowerRenderHelper.lerpColor(0.45F, plasmaColor(power, along, time), 0x1A0B33))
-                : tints(along -> LINING_RGB);
+        int[] lining = tints(along -> burning
+                ? PowerRenderHelper.lerpColor(0.25F, plasmaColor(power, along, time), 0xC060FF) : LINING_RGB);
         int[] line = tints(along -> charge <= 0.0F ? LINE_OFF_RGB : lineColor(charge, along, time));
-        int metal = PowerRenderHelper.lerpColor(state.cold, WARM_RGB, COLD_RGB);
+        int[] painted = tints(along -> AS_PAINTED);
+        int metal = PowerRenderHelper.lerpColor(state.cold, AS_PAINTED, COLD_RGB);
         collector.order(5).submitCustomGeometry(poseStack, RenderTypes.entityCutout(HULL_TEX), (pose, c) -> {
-            mesh(c, pose, state, ring.hull(), light, tints(along -> HULL_RGB), false);
+            mesh(c, pose, state, ring.hull(), lit, painted, false);
             mesh(c, pose, state, ring.lining(), burning ? bright : light, lining, burning);
         });
-        collector.order(6).submitCustomGeometry(poseStack, RenderTypes.entityCutout(CASE_TEX), (pose, c) -> {
-            mesh(c, pose, state, ring.coils(), light, tints(along -> metal), false);
-            mesh(c, pose, state, ring.feet(), light, tints(along -> FEET_RGB), false);
-        });
-        collector.order(7).submitCustomGeometry(poseStack, RenderTypes.entityCutout(PLASMA_TEX), (pose, c) -> {
-            if (burning) {
-                mesh(c, pose, state, ring.plasma(), bright, plasma, true);
-            }
-            mesh(c, pose, state, ring.glow(), charge > 0.0F ? bright : light, line, charge > 0.0F);
-        });
+        collector.order(6).submitCustomGeometry(poseStack, RenderTypes.entityCutout(CASE_TEX),
+                (pose, c) -> mesh(c, pose, state, ring.coils(), lit, tints(along -> metal), false));
+        collector.order(7).submitCustomGeometry(poseStack, RenderTypes.entityCutout(STEEL_TEX),
+                (pose, c) -> mesh(c, pose, state, ring.steel(), lit, painted, false));
+        if (burning) {
+            collector.order(8).submitCustomGeometry(poseStack, RenderTypes.entityCutout(PLASMA_TEX),
+                    (pose, c) -> mesh(c, pose, state, ring.plasma(), bright, plasma, true));
+        }
+        collector.order(9).submitCustomGeometry(poseStack, RenderTypes.entityCutout(PowerRenderHelper.LAMP_TEX),
+                (pose, c) -> mesh(c, pose, state, ring.glow(), charge > 0.0F ? bright : light, line, charge > 0.0F));
+    }
+
+    /** The light of the world, or the ring's own light (0 to 15) where that is stronger. */
+    private static int litBy(int light, int own) {
+        return light & ~0xFF | Math.max(light & 0xFF, own << 4);
     }
 
     /** The colour of a place from 0 to 1 round the ring. */
@@ -235,15 +242,15 @@ public class StellaratorRenderer
     /** The light on the coils: it runs round the ring from coil to coil. */
     private static int lineColor(float charge, float along, float time) {
         float crest = wave(along * 5.0F - time * 0.012F);
-        int field = PowerRenderHelper.lerpColor(crest * crest, PowerRenderHelper.ARC_RGB, 0xF0E4FF);
+        int field = PowerRenderHelper.lerpColor(crest * crest, LINE_RGB, LINE_CREST_RGB);
         return PowerRenderHelper.lerpColor(0.25F + 0.75F * charge, LINE_OFF_RGB, field);
     }
 
-    /** Deep violet while the plasma is young, pink and then almost white at full output, with light running through it. */
+    /** Dim and violet while the plasma is young, in its own colours at full output, with waves of light running through it. */
     private static int plasmaColor(float power, float along, float time) {
         float run = 0.5F * wave(along * 9.0F + time * 0.03F) + 0.5F * wave(along * 4.0F - time * 0.021F);
-        int body = PowerRenderHelper.lerpColor(power, 0x7A3CFF, 0xFF5FD2);
-        return PowerRenderHelper.lerpColor(run * (0.25F + 0.35F * power), body, 0xFFE6FF);
+        int body = PowerRenderHelper.lerpColor(power, 0x8A7CFF, 0xFFFFFF);
+        return PowerRenderHelper.lerpColor(0.4F * (1.0F - run), body, 0x6A3CC8);
     }
 
     private static float wave(float turns) {

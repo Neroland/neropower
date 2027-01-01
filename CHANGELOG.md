@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Grid Office** for NeroColonies, in three levels: it shares the power you bring to its City Connection with the whole
   colony and lifts morale.
 - **Stellarator:** a twisted fusion ring 11, 15 or 19 blocks wide that makes up to 8,000, 16,000 or 32,000 NE/t. Once its last
-  part is in place it turns into one machine: a steel hull with the plasma glowing behind its windows, inside smooth coils.
+  part is in place it turns into one machine: a blocky steel hull with the plasma glowing behind its windows, inside yellow coil frames.
   Cool its superconducting coils with Cryo Coolant, charge them from your stores, and feed it Deuterium and Helium-3.
   The output starts at a quarter and climbs to full in ten minutes.
 - If the coils get too warm or the fuel runs out, the plasma goes out and the ring starts again from cold. It never

@@ -25,8 +25,8 @@ Every ring also needs one **Stellarator Core** and is three blocks high. A serve
    their colour. The coils wind around the tube, above it, beside it and below it.
 4. The screen counts the parts that are still missing. Once the last one is in place, the ring is complete.
 
-A complete ring turns into one machine: a twisted steel hull with windows, inside a row of smooth coils. The plasma glows
-behind the windows while it burns. Break a part and you see the single blocks again, so it is easy to find the gap.
+A complete ring turns into one machine: an eight-sided steel hull with windows, inside square yellow coil frames with
+bright blue light strips. The plasma glows purple and pink behind the windows while it burns. Break a part and you see the single blocks again, so it is easy to find the gap.
 
 ## Start it
 

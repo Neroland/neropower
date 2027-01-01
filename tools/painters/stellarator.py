@@ -1,7 +1,8 @@
 """Stellarator family (0.16.0): the core, the vessel cage and the coil block of the twisted ring.
 
-A whole ring is drawn by ``StellaratorRenderer`` and its blocks hide themselves. Its hull, coils and plasma are tinted
-there, so ``stellarator_hull``, ``stellarator_case`` and ``stellarator_plasma`` are painted in greys.
+A whole ring is drawn by ``StellaratorRenderer`` and its blocks hide themselves. The pictures of its surfaces are
+``stellarator_hull`` (dark blue steel, bright trim round the windows), ``stellarator_case`` (the yellow coils), ``stellarator_steel`` (coil
+corners and feet) and ``stellarator_plasma``; the renderer only darkens or cools them a little.
 
 ``write_models()`` writes the models, block states and item definitions:
 
@@ -15,8 +16,24 @@ from .kit import (A_DARK, A_LIGHT, GRAPHITE, S, SHIELD, SOCKET, V_ARC, V_DEEP, V
                   rng_for, save, tell)
 
 
-def _grey(v):
-    return (v, v, v, 255)
+def _shade(rgb, v):
+    """A colour at a brightness, where 214 is the colour itself."""
+    return tuple(min(255, int(c * v / 214.0)) for c in rgb) + (255,)
+
+
+def _ramp(stops, at):
+    """A colour between evenly spaced stops, for a place from 0 to 1."""
+    at = max(0.0, min(1.0, at)) * (len(stops) - 1)
+    i = min(int(at), len(stops) - 2)
+    return tuple(int(a + (b - a) * (at - i)) for a, b in zip(stops[i], stops[i + 1])) + (255,)
+
+
+HULL = (92, 110, 152)
+TRIM = (196, 206, 224)
+PAINT = (255, 192, 32)
+PAINT_EDGE = (255, 228, 110)
+STEEL = (64, 76, 106)
+PLASMA = ((62, 14, 150), (128, 28, 222), (226, 44, 206), (255, 112, 196), (255, 226, 246))
 
 
 def _core():
@@ -116,22 +133,34 @@ def _coil():
 
 
 def _render_sheets():
-    img = new_img()                                           # the case of a coil: a plate with raised rims
+    """What the renderer draws a whole ring with."""
+    img = new_img()                                           # the bars of a coil: yellow paint with lit edges
     px = img.load()
     rng = rng_for("stellarator_case")
     for y in range(S):
         for x in range(S):
             v = 214 - rng.randrange(10)
+            metal = PAINT
             if y in (0, 1, S - 2, S - 1):
-                v = 246 if y in (0, S - 2) else 226
+                v = 232 if y in (0, S - 2) else 206
+                metal = PAINT_EDGE
             elif y in (2, S - 3):
-                v = 128
+                v = 120
             elif x in (0, 1):
                 v = 138 if x == 0 else 240
             elif x in (8, 24) and y in (7, 8, 23, 24):
-                v = 120
-            px[x, y] = _grey(v)
+                v = 110
+            px[x, y] = _shade(metal, v)
     save(img, "block", "stellarator_case")
+
+    img = new_img()                                           # coil corners, feet and rail: dark steel, lit edges
+    px = img.load()
+    rng = rng_for("stellarator_steel")
+    for y in range(S):
+        for x in range(S):
+            edge = min(x % 16, 15 - x % 16, y, S - 1 - y)
+            px[x, y] = _shade(STEEL, (290 if edge < 2 else 160 if edge < 4 else 214) - rng.randrange(10))
+    save(img, "block", "stellarator_steel")
 
     # The hull from one coil to the next (across) and once round the tube (down): four rows of windows.
     img = new_img().resize((32, 128))
@@ -141,6 +170,7 @@ def _render_sheets():
         row = y % 32
         for x in range(32):
             v = 214 - rng.randrange(9)
+            metal = HULL
             dx, dy = max(6 - x, x - 25, 0), max(5 - row, row - 26, 0)
             rim = max(dx, dy)
             corner = (x in (6, 7, 24, 25)) + (row in (5, 6, 25, 26))
@@ -148,26 +178,29 @@ def _render_sheets():
                 px[x, y] = (0, 0, 0, 0)
                 continue
             if rim <= 1:
-                v = 250 if (x < 7 or row < 6) else 176
+                v = 236 if (x < 7 or row < 6) else 176
+                metal = TRIM
             elif rim == 2:
-                v = 148
+                v = 140
             if row == 0:
                 v = 132
             elif row == 1:
-                v = 240
+                v = 250
             if x in (3, 28) and row in (9, 16, 23):
                 v = 116
-            px[x, y] = _grey(v)
+            px[x, y] = _shade(metal, v)
     save(img, "block", "stellarator_hull")
 
-    img = new_img()                                           # fine field lines on a soft body
+    img = new_img()                                           # bright field lines on a deep violet body
     px = img.load()
-    rng = rng_for("stellarator_plasma")
-    for y in range(S):
-        for x in range(S):
+    for down in range(S):
+        for across in range(S):
+            x, y = across // 2 * 2, down // 2 * 2
             slow = math.sin(2 * math.pi * (x + y) / S)
             fine = math.sin(2 * math.pi * (x + 3 * y) / S + slow)
-            px[x, y] = _grey(int(216 + 16 * slow + 20 * fine) + rng.randrange(3))
+            thin = math.sin(2 * math.pi * (2 * x + 5 * y) / S - 1.4 * slow)
+            at = 0.42 + 0.13 * slow + 0.24 * fine + 0.1 * thin
+            px[across, down] = _ramp(PLASMA, round(7 * (at + 0.35 * max(0.0, at - 0.62))) / 7.0)
     save(img, "block", "stellarator_plasma")
 
 
