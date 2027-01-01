@@ -52,6 +52,16 @@ final class MachineScan {
         return List.copyOf(allowed);
     }
 
+    /** The places with one more at the end, unless it is there already or the list is full. */
+    static List<BlockPos> with(List<BlockPos> places, BlockPos at, int most) {
+        if (places.size() >= most || places.contains(at)) {
+            return places;
+        }
+        List<BlockPos> more = new ArrayList<>(places);
+        more.add(at.immutable());
+        return List.copyOf(more);
+    }
+
     static void save(SaveKeys.Writer out, List<BlockPos> places) {
         out.putInt("Machines", places.size());
         for (int i = 0; i < places.size(); i++) {

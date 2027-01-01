@@ -75,6 +75,12 @@ public class BackupStarterBlockEntity extends LinkedCityBlockEntity {
     }
 
     @Override
+    public void addMachine(BlockPos at) {
+        this.generators = MachineScan.with(this.generators, at, MAX_GENERATORS);
+        setChanged();
+    }
+
+    @Override
     protected void linkedBy(ServerLevel level, ServerPlayer player) {
         find(level, player);
     }

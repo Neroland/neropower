@@ -171,7 +171,7 @@ public abstract class CityBlockEntity extends NeroPowerMachineBlockEntity {
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("container.neropower." + machineId());
+        return Component.translatable("container." + machineId().replace(':', '.'));
     }
 
     @Nullable

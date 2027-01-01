@@ -81,6 +81,12 @@ public class FieldBoosterBlockEntity extends LinkedCityBlockEntity {
     }
 
     @Override
+    public void addMachine(BlockPos at) {
+        this.machines = MachineScan.with(this.machines, at, CityConfig.boosterMachines());
+        setChanged();
+    }
+
+    @Override
     protected void linkedBy(ServerLevel level, ServerPlayer player) {
         find(level, player);
     }

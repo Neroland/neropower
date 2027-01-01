@@ -47,6 +47,9 @@ import za.co.neroland.neropower.beam.BeamSplitterBlockEntity;
 import za.co.neroland.neropower.beam.BeamTarget;
 import za.co.neroland.neropower.beam.BeamTransmitterBlockEntity;
 import za.co.neroland.neropower.beam.PhasedArrayEmitterBlockEntity;
+import za.co.neroland.neropower.city.DistrictPriority;
+import za.co.neroland.neropower.city.GridFeederBlockEntity;
+import za.co.neroland.neropower.city.LinkedCityBlockEntity;
 import za.co.neroland.neropower.fission.FissionCoreBlockEntity;
 import za.co.neroland.neropower.fission.ReactorControlComputerBlockEntity;
 import za.co.neroland.neropower.fission.ReactorMode;
@@ -406,6 +409,21 @@ public final class GalleryStation {
             case LOAD_RATE -> {
                 if (be instanceof LoadBankBlockEntity load) {
                     load.setRate(s.count());
+                }
+            }
+            case GRID_LINK -> {
+                if (be instanceof LinkedCityBlockEntity linked) {
+                    linked.linkTo(BeamTarget.of(target(origin, s), level));
+                }
+            }
+            case GRID_MACHINE -> {
+                if (be instanceof LinkedCityBlockEntity linked) {
+                    linked.addMachine(target(origin, s));
+                }
+            }
+            case DISTRICT -> {
+                if (be instanceof GridFeederBlockEntity feeder) {
+                    feeder.describe(s.arg(), DistrictPriority.byId((int) s.count()));
                 }
             }
             case SEALED -> {

@@ -147,11 +147,11 @@ public class CityScreen extends PowerMachineScreen<CityMenu> {
         if (controls) {
             zone(LEFT, y, 9, 9, MenuButtons.encode(SubstationBlockEntity.ACTION_TOGGLE, index), state,
                     tr("district.switch.tip"));
-            button(121, y, 13, 8, roman(line.priority()), true,
+            button(121, y, 13, 8, rank(line.priority()), true,
                     MenuButtons.encode(SubstationBlockEntity.ACTION_PRIORITY, index), priority,
                     tr("priority." + id(line.priority()) + ".tip"), tr("priority.change"));
         } else {
-            text(122, y, roman(line.priority()), GridScreenKit.SUBTLE);
+            text(122, y, rank(line.priority()), GridScreenKit.SUBTLE);
             explain(120, y, 14, 9, priority);
         }
     }
@@ -304,8 +304,8 @@ public class CityScreen extends PowerMachineScreen<CityMenu> {
         return value.name().toLowerCase(java.util.Locale.ROOT);
     }
 
-    private static Component roman(DistrictPriority priority) {
-        return Component.literal("I".repeat(priority.ordinal() + 1));
+    private static Component rank(DistrictPriority priority) {
+        return Component.literal(Integer.toString(priority.ordinal() + 1));
     }
 
     private static String factor(int permille) {

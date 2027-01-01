@@ -152,6 +152,13 @@ public class GridFeederBlockEntity extends CityBlockEntity implements GridSource
         }
     }
 
+    /** Set a district's name and priority at once. */
+    public void describe(String written, DistrictPriority to) {
+        rename(written);
+        this.priority = to;
+        setChanged();
+    }
+
     void rename(String written) {
         this.name = DistrictNames.clean(written);
         setChanged();

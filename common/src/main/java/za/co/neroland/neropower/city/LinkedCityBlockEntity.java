@@ -43,6 +43,10 @@ public abstract class LinkedCityBlockEntity extends CityBlockEntity {
     protected void linkedBy(ServerLevel level, ServerPlayer player) {
     }
 
+    /** Put one more machine in this block's care, for blocks that look after machines. */
+    public void addMachine(BlockPos at) {
+    }
+
     /** The grid block this one is linked to, or null while it is unlinked, not loaded, gone or too far away. */
     @Nullable
     protected final GridSource source(ServerLevel level) {

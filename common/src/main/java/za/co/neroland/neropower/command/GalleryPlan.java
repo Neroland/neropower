@@ -24,7 +24,7 @@ public final class GalleryPlan {
 
     /** The box {@code gallery clear} wipes (inclusive offsets). */
     public static final int CLEAR_MIN_DX = -31;
-    public static final int CLEAR_MAX_DX = 31;
+    public static final int CLEAR_MAX_DX = 47;
     public static final int CLEAR_MIN_DY = 0;
     public static final int CLEAR_MAX_DY = 12;
     public static final int CLEAR_MIN_DZ = -45;
@@ -32,7 +32,7 @@ public final class GalleryPlan {
 
     /** Everything the plan places, labels included, lies in this box (inclusive offsets). */
     public static final int BUILD_MIN_DX = -30;
-    public static final int BUILD_MAX_DX = 30;
+    public static final int BUILD_MAX_DX = 46;
     public static final int BUILD_MAX_DY = 10;
     public static final int BUILD_MIN_DZ = -44;
     public static final int BUILD_MAX_DZ = 4;
@@ -71,7 +71,13 @@ public final class GalleryPlan {
         /** Load Bank rate {@code count} NE/t. */
         LOAD_RATE,
         /** Assert this cask has all six faces covered by radiation barriers. */
-        SEALED
+        SEALED,
+        /** Link a grid block to the Substation or Grid Feeder at {@code target}. */
+        GRID_LINK,
+        /** Hand the machine at {@code target} to a Field Booster or Backup Starter. */
+        GRID_MACHINE,
+        /** Name the district of a Grid Feeder {@code arg} and give it priority {@code count}. */
+        DISTRICT
     }
 
     /** One setup step at a block; {@code target} is used by the link kinds only. */
@@ -107,6 +113,7 @@ public final class GalleryPlan {
         p.testBench();
         p.beamYard();
         p.smallGenerators();
+        p.cityCorner();
         p.labels();
         p.tour();
         return p;
@@ -224,7 +231,8 @@ public final class GalleryPlan {
     // --- zones -------------------------------------------------------------------------------------
 
     private void floor() {
-        fill(-30, 30, 0, 0, -44, 4, "minecraft:gray_concrete");
+        fill(-30, 46, 0, 0, -44, 4, "minecraft:gray_concrete");
+        fill(32, 33, 0, 0, -25, 0, "minecraft:light_gray_concrete");
         fill(-1, 1, 0, 0, -42, 2, "minecraft:light_gray_concrete");
         fill(-7, 20, 0, 0, -17, -16, "minecraft:light_gray_concrete");
         fill(-7, 20, 0, 0, -30, -29, "minecraft:light_gray_concrete");
@@ -503,6 +511,73 @@ public final class GalleryPlan {
         put(14, 1, -1, NP + "battery_cell_elite");
     }
 
+    /** A small grid: one Substation, four districts, and everything a district can feed. */
+    private void cityCorner() {
+        for (int x = 37; x <= 38; x++) {
+            for (int y = 1; y <= 2; y++) {
+                for (int z = -13; z <= -11; z++) {
+                    if (x != 37 || y != 1 || z != -12) {
+                        put(x, y, z, NP + "substation_transformer", "facing", "west");
+                    }
+                }
+            }
+        }
+        put(37, 1, -12, NP + "substation", PHASE_CONTROLLERS, "facing", "west");
+        put(39, 1, -13, "nerolandcore:creative_battery");
+        put(39, 1, -12, NP + "battery_cell_elite");
+        put(39, 1, -11, NP + "battery_cell_elite");
+        setup(39, 1, -12, Kind.CHARGE_PERMILLE, "", 700);
+        setup(39, 1, -11, Kind.CHARGE_PERMILLE, "", 700);
+        put(37, 3, -12, NP + "grid_board", "facing", "west");
+        link(37, 3, -12, Kind.GRID_LINK, 37, 1, -12, 0);
+
+        // Workshops: a meter and a load
+        put(37, 1, -14, NP + "grid_feeder", "facing", "north");
+        setup(37, 1, -14, Kind.DISTRICT, "Workshops", 1);
+        put(37, 1, -15, NP + "power_meter", "facing", "north");
+        put(37, 1, -16, NP + "load_bank", "facing", "west");
+        setup(37, 1, -16, Kind.LOAD_RATE, "", 500);
+
+        // Town: the City Connection
+        put(38, 1, -14, NP + "grid_feeder", "facing", "north");
+        setup(38, 1, -14, Kind.DISTRICT, "Town", 0);
+        put(41, 1, -16, NP + "city_connection", "facing", "west");
+        link(41, 1, -16, Kind.GRID_LINK, 38, 1, -14, 0);
+
+        // Factory: the Field Booster between two machines
+        put(37, 1, -10, NP + "grid_feeder", "facing", "south");
+        setup(37, 1, -10, Kind.DISTRICT, "Factory", 1);
+        put(37, 1, -6, NP + "field_booster", "facing", "west");
+        link(37, 1, -6, Kind.GRID_LINK, 37, 1, -10, 0);
+        for (int z : new int[] {-7, -5}) {
+            put(37, 1, z, "nerotech:ore_processor", "facing", "west");
+            link(37, 1, -6, Kind.GRID_MACHINE, 37, 1, z, 0);
+        }
+
+        // Streets: the Street Main and its lamps
+        put(38, 1, -10, NP + "grid_feeder", "facing", "south");
+        setup(38, 1, -10, Kind.DISTRICT, "Streets", 2);
+        put(41, 1, -8, NP + "street_main", "facing", "west");
+        link(41, 1, -8, Kind.GRID_LINK, 38, 1, -10, 0);
+        for (int z : new int[] {-24, -18, -6, 0}) {
+            lamp(34, z);
+        }
+        lamp(43, -18);
+        lamp(43, -6);
+
+        // The Backup Starter and the generator it holds back
+        put(41, 1, -12, NP + "backup_starter", "facing", "west");
+        link(41, 1, -12, Kind.GRID_LINK, 37, 1, -12, 0);
+        put(41, 1, -11, NP + "fuel_cell", "facing", "west");
+        link(41, 1, -12, Kind.GRID_MACHINE, 41, 1, -11, 0);
+    }
+
+    private void lamp(int dx, int dz) {
+        for (int y = 1; y <= 3; y++) {
+            put(dx, y, dz, NP + "street_lamp", "top", y == 3 ? "true" : "false");
+        }
+    }
+
     private void label(double dx, double dy, double dz, String text) {
         this.labels.add(new Label(dx, dy, dz, text));
     }
@@ -538,6 +613,12 @@ public final class GalleryPlan {
         label(25, 6, -17, "Beam Splitter - 50 / 50 through a lens");
         label(25, 6, -26, "Phased Array Emitter - three receivers in turn");
         label(25, 6, -40, "Beam Receivers");
+        label(37, 6, -12, "Substation and Grid Board");
+        label(37, 3, -15, "Power Meter - counts what passes");
+        label(41, 4, -16, "City Connection - power for a colony");
+        label(37, 3, -6, "Field Booster - faster machines");
+        label(41, 3, -8, "Street Main - lights the lamps");
+        label(41, 3, -11.5, "Backup Starter - wakes a generator");
         label(23, 3, -6, "Orbital Receiver - space dimensions only");
         label(6, 3, -1, "Radioisotope Generator");
         label(8, 3, -1, "Betavoltaic Cell");
@@ -566,6 +647,7 @@ public final class GalleryPlan {
         stop(9.5, 3, -23.5, 180, 5);
         stop(19.5, 5, -1.5, -120, -5);
         stop(19.5, 5, -33.5, -90, -5);
+        stop(33.5, 2, -11.5, -90, 0);
         stop(4.5, 9, 3.5, 150, 20);
     }
 }

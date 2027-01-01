@@ -13,11 +13,11 @@ NeroPower has no data command of its own.
 | --- | --- |
 | `/neropower gallery` | Builds a walkable power station around you, with every NeroPower block on show and running |
 | `/neropower gallery tour` | Takes you to the first stop of the tour (same as `gallery tour 1`) |
-| `/neropower gallery tour <stop>` | Takes you to stop `<stop>` (1 to 16), shows its caption and the command for the next stop |
+| `/neropower gallery tour <stop>` | Takes you to stop `<stop>` (1 to 17), shows its caption and the command for the next stop |
 | `/neropower gallery clear` | Removes the gallery and only what it placed: empties its containers, removes every block it put down that is still there (machines only while they are still exhibits) and its label stands. Blocks and machines built there since stay |
 
-The station is built at your position, facing north, in a box from 31 blocks west to 31 blocks east,
-45 blocks north to 5 blocks south, and 12 blocks up from your feet (a 63 x 13 x 51 box; the build message
+The station is built at your position, facing north, in a box from 31 blocks west to 47 blocks east,
+45 blocks north to 5 blocks south, and 12 blocks up from your feet (a 79 x 13 x 51 box; the build message
 says so). The station's blocks replace whatever stood at their positions. One gallery per dimension:
 `gallery` refuses while one stands, so run `gallery clear` first. The server remembers where it was built
 (a block position, until the server stops), and `gallery tour` and `gallery clear` use that spot. After
@@ -38,6 +38,8 @@ What the station shows:
 - **A Load Bank test bench** feeding a Stirling Generator.
 - **A beam yard:** a Transmitter, a Relay, a Beam Splitter and a Phased Array Emitter serving several
   receivers, plus an Orbital Receiver.
+- **A grid corner:** a Substation with a Grid Board and four districts: workshops behind a Power Meter, a City
+  Connection, a Field Booster between two machines, and a Street Main with its lamps, plus a Backup Starter.
 - **The small generators:** an RTG, a Betavoltaic Cell, a Hydrogen Fuel Cell and the three Battery Cells.
 
 Gallery machines are **exhibits**. They record no owner and no operator, so using them opens no
